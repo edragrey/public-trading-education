@@ -72,7 +72,7 @@ const logo = `<img class="logo" src="/brand-logo.jpg" alt="" aria-hidden="true">
 // Runs before the page paints so a saved theme never flashes. "tb-theme" is light, dark, or unset (match device).
 const themeBoot = `(function(){try{var t=localStorage.getItem("tb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()`;
 
-const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about]];
+const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/briefings/", L.nav.briefings], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about]];
 const tagline = () => (L.code === "es" && cfg.es?.tagline) || cfg.tagline;
 const siteDesc = () => (L.code === "es" && cfg.es?.description) || cfg.description;
 const OTHER = { en: "es", es: "en" };
@@ -135,7 +135,8 @@ ${content}
 </footer>
 <script src="/theme.js" defer></script>
 <script src="/site.js" defer></script>
-${urlPath === '/glossary/' ? '<script type="module" src="/concept-progress.js"></script>' : ''}
+${urlPath === "/glossary/" ? '<script type="module" src="/concept-progress.js"></script>' : ""}
+${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" src="/briefings.js"></script>' : ""}
 </body>
 </html>`;
   // Spanish pages live under /es/ with the same paths. Internal links in templates and lesson text are written
@@ -168,6 +169,14 @@ const oneFile = (rel) => {
   return fs.existsSync(es) ? { file: es, fallback: false } : { file: en, fallback: true };
 };
 const notice = (x) => (x.fallback ? `<p class="notice">${icon("info", "icon sm")}<span>${L.fallback}</span></p>` : "");
+const briefLabelsJson = () => JSON.stringify({ daily: L.briefDaily, weekly: L.briefWeekly, ...L.briefTopics }).replace(/</g, "\\u003c");
+const briefDataAttrs = () => {
+  const attrs = [["loading", L.briefingsLoading], ["error", L.briefingsError], ["retry", L.briefingsRetry], ["missing-title", L.briefingsMissingTitle], ["missing", L.briefingsMissing], ["back", L.briefingsBack], ["minutes", L.briefMinutes], ["note", L.briefNote], ["section", L.briefings], ["home-empty", L.briefHomeEmpty], ["home-error", L.briefHomeError]];
+  if (L.code === "es") attrs.push(["english", L.briefEnglish]);
+  return attrs.map(([key, value]) => `data-${key}="${esc(value)}"`).join(" ");
+};
+const briefCardTemplate = () => `<template data-card><li class="brief-card"><a class="card" href=""><span class="chip" data-slot="when"></span><span class="card-title" data-slot="title"></span><span class="card-sum" data-slot="sum"></span><span class="brief-tags" data-slot="tags"></span><span class="card-meta"><span data-slot="meta"></span><span class="go">${L.read} ${icon("arrow", "icon xs")}</span></span></a></li></template>`;
+const briefPagerTemplate = () => `<template data-pager><nav class="pager"><a class="pager-card" href=""><span class="eyebrow" data-slot="eye"></span><span class="pager-title" data-slot="title"></span>${icon("arrow")}</a></nav></template>`;
 const csv = (v) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
 
 function buildSite(lang) {
@@ -349,6 +358,14 @@ function buildSite(lang) {
   <ol class="steps">${modsHtml}</ol>
 </section>
 ${latest.length ? `<section class="block"><div class="block-head"><h2>${L.startWith}</h2><a href="/course/">${L.seeAll} ${icon("arrow", "icon xs")}</a></div><ul class="cards${latest.length === 1 ? " solo" : ""}">${latest.map((l) => card(l, { chip: modOf(l.module)?.title, chipIcon: modIcon(l.module) })).join("")}</ul></section>` : ""}
+<section class="block" data-briefings-home ${briefDataAttrs()}>
+  <div class="block-head"><h2>${L.briefingsHome}</h2><a href="/briefings/">${L.briefingsAll} ${icon("arrow", "icon xs")}</a></div>
+  <p class="brief-status" data-brief-status role="status">${L.briefingsLoading}</p>
+  <ul class="cards" data-brief-list hidden></ul>
+  ${briefCardTemplate()}
+  <script type="application/json">${briefLabelsJson()}</script>
+  <noscript><p class="muted">${L.briefNoscript}</p></noscript>
+</section>
 ${market}`, { wide: true, description: h.meta.description });
   }
 
@@ -439,6 +456,38 @@ ${market}`, { wide: true, description: h.meta.description });
   for (const a of articles) {
     page(a.url, a.meta.title, `<article class="prose"><p class="crumb"><a href="/articles/">${L.articles}</a></p><h1>${esc(a.meta.title)}</h1><p class="meta-row"><span>${esc(fmtDate(a.meta.date))}</span><span>${readTime(a.body)}</span></p>${a.meta.summary ? `<p class="lead">${esc(a.meta.summary)}</p>` : ""}${notice(a)}${enhanceProse(a.html)}<nav class="pager"><a class="pager-card" href="/articles/"><span class="eyebrow">${L.keepReading}</span><span class="pager-title">${L.allArticles}</span>${icon("arrow")}</a></nav></article>`, { description: a.meta.summary });
   }
+
+  page("/briefings/", L.nav.briefings, `
+<div data-briefings ${briefDataAttrs()}>
+  <div data-brief-index>
+    ${pageHead(L.briefings, L.briefingsTitle, L.briefingsLead)}
+    ${L.code === "es" ? `<p class="notice">${icon("info", "icon sm")}<span>${esc(L.briefEnglish)}</span></p>` : ""}
+    <div class="brief-filters" data-brief-filters>
+      <div class="brief-periods" data-brief-periods role="group" aria-label="${esc(L.briefPeriod)}">
+        <button type="button" data-period="" aria-pressed="true">${esc(L.briefAll)}</button>
+        <button type="button" data-period="daily">${esc(L.briefDaily)}</button>
+        <button type="button" data-period="weekly">${esc(L.briefWeekly)}</button>
+      </div>
+      <label class="brief-field">${esc(L.briefDesk)}
+        <select data-agent><option value="">${esc(L.briefAllDesks)}</option></select>
+      </label>
+      <label class="brief-field">${esc(L.briefTopic)}
+        <select data-category><option value="">${esc(L.briefAllTopics)}</option></select>
+      </label>
+      <button type="button" class="text-button" data-brief-clear hidden>${esc(L.briefingsClear)}</button>
+    </div>
+    <p class="brief-status" data-brief-status role="status">${esc(L.briefingsLoading)}</p>
+    <p class="muted brief-cap" data-brief-cap hidden>${esc(L.briefCap)}</p>
+    <ul class="cards" data-brief-list hidden></ul>
+    <p class="brief-none" data-brief-none hidden>${esc(L.briefingsNone)}</p>
+    <div class="empty" data-brief-empty hidden><span class="band-icon">${icon("calendar")}</span><h2>${esc(L.briefingsEmptyTitle)}</h2><p>${esc(L.briefingsEmpty)}</p></div>
+    ${briefCardTemplate()}
+    ${briefPagerTemplate()}
+  </div>
+  <div data-brief-reader hidden></div>
+  <script type="application/json">${briefLabelsJson()}</script>
+</div>
+<noscript><p class="notice">${icon("info", "icon sm")}<span>${esc(L.briefNoscript)}</span></p></noscript>`, { wide: true, description: L.briefingsLead });
 
   // Glossary: each "## Term" section becomes a card, grouped by first letter.
   {
@@ -559,5 +608,5 @@ L = STR.en;
 page("/404-tmp/", "Page not found", `<div class="empty"><span class="band-icon">${icon("search")}</span><h1>Page not found</h1><p>That page doesn't exist, or it moved.</p><p><a class="btn" href="/">Go to the home page</a></p></div>`);
 fs.renameSync(path.join(out, "404-tmp/index.html"), path.join(out, "404.html"));
 fs.rmSync(path.join(out, "404-tmp"), { recursive: true });
-for (const f of ["style.css", "site.js", "theme.js", "logo.jpg", "brand-logo.jpg", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["style.css", "site.js", "theme.js", "logo.jpg", "brand-logo.jpg", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}.`);
