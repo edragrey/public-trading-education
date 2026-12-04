@@ -78,9 +78,9 @@ h3 { font-size: 1.15rem; }
 .theme-pick button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
 .brand:hover { color: var(--ink); }
-.logo { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; background: #f7f0e5; }
+.logo { width: 32px; height: 32px; flex: none; object-fit: contain; }
 .brand.small { font-size: 1.05rem; }
-.brand.small .logo { width: 26px; height: 26px; }
+.brand.small .logo { width: 28px; height: 28px; }
 nav[aria-label="Main"] { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 2px; max-width: calc(100% + 20px); }
 nav[aria-label="Main"]::-webkit-scrollbar { display: none; }
 nav[aria-label="Main"] a { padding: 7px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; white-space: nowrap; }
@@ -547,3 +547,7 @@ main.wrap { padding-top: 28px; padding-bottom: 72px; }
   @keyframes fig-draw { 0% { stroke-dashoffset: 500; } 50%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 500; } }
   @keyframes fig-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 }
+
+/* Vendara mark is dark teal: give it a light tile on the dark theme */
+:root[data-theme="dark"] .logo { background: #f1ece0; border-radius: 8px; padding: 3px; box-sizing: content-box; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .logo { background: #f1ece0; border-radius: 8px; padding: 3px; box-sizing: content-box; } }
