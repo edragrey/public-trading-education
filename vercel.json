@@ -286,9 +286,9 @@
     }
   ],
   "rewrites": [
-    { "source": "/briefings/:id", "destination": "/briefings/index.html" },
-    { "source": "/briefings/:id/", "destination": "/briefings/index.html" },
-    { "source": "/es/briefings/:id", "destination": "/es/briefings/index.html" },
-    { "source": "/es/briefings/:id/", "destination": "/es/briefings/index.html" }
+    { "source": "/briefings/:id", "destination": "/briefings/" },
+    { "source": "/briefings/:id/", "destination": "/briefings/" },
+    { "source": "/es/briefings/:id", "destination": "/es/briefings/" },
+    { "source": "/es/briefings/:id/", "destination": "/es/briefings/" }
   ]
 }
