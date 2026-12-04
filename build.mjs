@@ -103,8 +103,8 @@ function page(urlPath, title, content, { description = siteDesc(), wide = false 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/explainer.css">' : ''}
-<link rel="icon" href="/vendara-logo.png" type="image/png">
-<link rel="apple-touch-icon" href="/vendara-logo.png">
+<link rel="icon" href="/vendara-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/vendara-icon.png">
 </head>
 <body>
 <a class="skip" href="#main">${L.skip}</a>
@@ -142,7 +142,7 @@ ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" 
 </html>`;
   // Spanish pages live under /es/ with the same paths. Internal links in templates and lesson text are written
   // as plain /course/... paths and get the prefix here, except assets and the API.
-  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|style\.css|explainer\.css|site\.js|theme\.js|vendara-logo)/g, `href="${L.prefix}/`);
+  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|style\.css|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
   const alt = ["en", "es"].map((c) => `<link rel="alternate" hreflang="${c}" href="${STR[c].prefix}${urlPath}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${urlPath}">`;
   html = html.replace("@@ALT@@", alt).replace("@@SWITCH@@", `${other.prefix}${urlPath}`);
   const dir = path.join(out, L.prefix, urlPath);
@@ -609,5 +609,5 @@ L = STR.en;
 page("/404-tmp/", "Page not found", `<div class="empty"><span class="band-icon">${icon("search")}</span><h1>Page not found</h1><p>That page doesn't exist, or it moved.</p><p><a class="btn" href="/">Go to the home page</a></p></div>`);
 fs.renameSync(path.join(out, "404-tmp/index.html"), path.join(out, "404.html"));
 fs.rmSync(path.join(out, "404-tmp"), { recursive: true });
-for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}.`);
