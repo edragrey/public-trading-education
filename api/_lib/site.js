@@ -3,7 +3,7 @@ import path from "node:path";
 let name;
 export function siteName() {
   if (!name) {
-    try { name = JSON.parse(fs.readFileSync(path.join(process.cwd(), "site.config.json"), "utf8")).name; } catch { name = "Trading Basics"; }
+    try { name = JSON.parse(fs.readFileSync(path.join(process.cwd(), "site.config.json"), "utf8")).name; } catch { name = "Vendara"; }
   }
   return name;
 }

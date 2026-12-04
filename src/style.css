@@ -1,4 +1,4 @@
-/* Trading Basics: calm, warm-paper look. All colours are tokens. Theme: Light, Dark or Match device (saved as "tb-theme"). */
+/* Vendara: calm, warm-paper look. All colours are tokens. Theme: Light, Dark or Match device (saved as "tb-theme"). */
 :root {
   --bg: #f6f3ec; --bg-2: #efeadf; --surface: #ffffff; --ink: #18211d; --muted: #5a6560; --line: #e5dfd2;
   --accent: #1f5f4a; --accent-2: #2c7a60; --accent-ink: #ffffff; --accent-soft: #e2eee8;

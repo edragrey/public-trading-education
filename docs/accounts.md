@@ -16,7 +16,7 @@ Until then lessons stay open, progress stays on the device, and there's no Sign 
 | --- | --- |
 | `DATABASE_URL` | Neon Postgres connection string. Added for you when you connect a Neon database to the project. |
 | `RESEND_API_KEY` | API key from resend.com, used only to send the sign-in email. |
-| `EMAIL_FROM` | Sender, for example `Trading Basics <hello@mail.yourdomain.com>`. Must be on a domain verified in Resend. |
+| `EMAIL_FROM` | Sender, for example `Vendara <hello@mail.yourdomain.com>`. Must be on a domain verified in Resend. |
 | `AUTH_SECRET` | A long random string that signs the sign-in cookie. Make one with `openssl rand -base64 32`. Changing it signs everyone out. |
 
 ## Set-up steps (once)
