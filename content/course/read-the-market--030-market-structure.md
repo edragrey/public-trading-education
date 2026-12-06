@@ -31,6 +31,128 @@ A **break of structure** is when the pattern fails. In an uptrend, the first low
 
 This is a useful way to use structure: not to predict, but to know **when your idea is wrong**. If you bought because of higher lows, a break below the last higher low is a natural place to admit you were wrong.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Higher highs, higher lows, then a break",
+ "alt": "Animation of the hypothetical coin: swing lows at $50, $54 and $58, swing highs at $60, $65 and $70: an uptrend. Then the price falls to $55, below the last swing low at $58: the structure breaks.",
+ "y": {
+  "min": 45,
+  "max": 75,
+  "unit": "$",
+  "ticks": 4
+ },
+ "levels": [
+  {
+   "y": 58,
+   "tone": "loss",
+   "label": "Last swing low $58",
+   "align": "left",
+   "below": true,
+   "step": 2
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 52],
+    [1, 50],
+    [2, 55],
+    [3, 60],
+    [4, 57],
+    [5, 54],
+    [6, 59],
+    [7, 65],
+    [8, 61],
+    [9, 58],
+    [10, 63],
+    [11, 70],
+    [12, 64],
+    [13, 59],
+    [14, 55]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [11]
+  }
+ ],
+ "marks": [
+  {
+   "x": 1,
+   "y": 50,
+   "dir": "up",
+   "len": 14,
+   "label": "$50",
+   "anchor": "middle",
+   "tone": "blue",
+   "step": 1
+  },
+  {
+   "x": 5,
+   "y": 54,
+   "dir": "up",
+   "len": 14,
+   "label": "$54",
+   "anchor": "middle",
+   "tone": "blue",
+   "step": 1
+  },
+  {
+   "x": 9,
+   "y": 58,
+   "dir": "up",
+   "len": 14,
+   "label": "$58",
+   "anchor": "middle",
+   "tone": "blue",
+   "step": 1
+  },
+  {
+   "x": 3,
+   "y": 60,
+   "dir": "down",
+   "len": 14,
+   "label": "$60",
+   "anchor": "middle",
+   "step": 1
+  },
+  {
+   "x": 7,
+   "y": 65,
+   "dir": "down",
+   "len": 14,
+   "label": "$65",
+   "anchor": "middle",
+   "step": 1
+  },
+  {
+   "x": 11,
+   "y": 70,
+   "dir": "down",
+   "len": 14,
+   "label": "$70",
+   "anchor": "middle",
+   "step": 1
+  }
+ ],
+ "steps": [
+  {
+   "note": "Each low is higher than the last, and so is each high: an **uptrend**."
+  },
+  {
+   "note": "The price falls to **$55**, below the last swing low at $58. The uptrend's structure is **broken**."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Structure depends on timeframe
 
 The same chart can show an uptrend on the daily chart and a downtrend on the 15-minute chart. Always say which timeframe you mean. A common habit is to read the bigger timeframe first, then look closer.

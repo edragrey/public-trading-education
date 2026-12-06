@@ -27,6 +27,32 @@ Los tipos más altos hacen que el ahorro «seguro» pague más. Así que los act
 
 > **Ejemplo hipotético.** Una cuenta de ahorro paga el 1 %. Un activo de riesgo espera rendir el 8 %. El 7 % extra parece valer el riesgo. Si la cuenta de ahorro paga el 5 %, el extra baja al 3 % y algunos inversores mueven dinero a lo seguro.
 
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "title": "Lo que ofrece un activo de riesgo por encima del ahorro",
+ "alt": "Gráfico de barras: con el ahorro al 1 %, un activo de riesgo que espera un 8 % ofrece un 7 % extra. Con el ahorro al 5 %, el extra baja al 3 %.",
+ "rows": [
+  {
+   "label": "El ahorro paga 1 %: extra por el riesgo",
+   "value": 7,
+   "tone": "blue"
+  },
+  {
+   "label": "El ahorro paga 5 %: extra por el riesgo",
+   "value": 3,
+   "tone": "blue"
+  }
+ ],
+ "caption": "El mismo 8 % esperado. Cuando el dinero seguro paga más, a mucha gente el riesgo le compensa menos.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los números son inventados."
+ }
+}
+```
+
 ## El dólar
 
 Muchos activos, incluida la mayoría de las criptomonedas, el petróleo y el oro, se cotizan en dólares estadounidenses. Cuando el dólar se **fortalece**, esos activos pueden parecer más baratos en dólares y a menudo sufren presión. Cuando el dólar se debilita, ocurre lo contrario. El vínculo es flojo y cambia con el tiempo.

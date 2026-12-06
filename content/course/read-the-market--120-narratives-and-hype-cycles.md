@@ -26,6 +26,47 @@ Not every narrative follows this neatly, but many go through something like it.
 4. **Peak attention.** Friends and family ask about it. Your feed is full of it. Volume is huge.
 5. **Fade.** New buyers dry up. Early holders sell. Prices fall, often fast. Attention moves on to the next story.
 
+```viz
+{
+ "type": "flow",
+ "title": "The usual stages of a story",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Quiet start",
+   "tone": "ink",
+   "text": "Few people notice.",
+   "label": "1"
+  },
+  {
+   "title": "Discovery",
+   "tone": "ink",
+   "text": "Main coins rise, posts appear.",
+   "label": "2"
+  },
+  {
+   "title": "Excitement",
+   "tone": "blue",
+   "text": "Big daily moves, copycat tokens.",
+   "label": "3"
+  },
+  {
+   "title": "Peak attention",
+   "tone": "blue",
+   "text": "Friends and family ask about it.",
+   "label": "4"
+  },
+  {
+   "title": "Fade",
+   "tone": "loss",
+   "text": "Buyers dry up, prices fall fast.",
+   "label": "5"
+  }
+ ],
+ "caption": "Nobody sees the stage clearly in real time. Size it like any other trade."
+}
+```
+
 ## The uncomfortable truth
 
 By the time a narrative is **all over your feed**, most of its early move has often already happened. The people posting loudest are frequently those who bought earlier. That's not always a scam (see the staying safe lesson in Survive first), but it means the person excited on your screen and you may be on very different points of the same cycle.

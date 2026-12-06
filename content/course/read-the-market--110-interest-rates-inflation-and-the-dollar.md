@@ -27,6 +27,32 @@ Higher rates make "safe" savings pay more. So risky assets like growth stocks an
 
 > **Hypothetical example.** A savings account pays 1%. A risky asset hopes to return 8%. The extra 7% looks worth the risk. If the savings account pays 5%, the extra shrinks to 3%, and some investors move money to safety.
 
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "title": "What a risky asset offers on top of savings",
+ "alt": "Bar chart: with savings at 1%, a risky asset hoping for 8% offers 7% extra. With savings at 5%, the extra shrinks to 3%.",
+ "rows": [
+  {
+   "label": "Savings pay 1%: extra for the risk",
+   "value": 7,
+   "tone": "blue"
+  },
+  {
+   "label": "Savings pay 5%: extra for the risk",
+   "value": 3,
+   "tone": "blue"
+  }
+ ],
+ "caption": "Same hoped-for 8%. When safe money pays more, the risk is worth less to many people.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the numbers are made up."
+ }
+}
+```
+
 ## The dollar
 
 Many assets, including most crypto, oil and gold, are priced in US dollars. When the dollar gets **stronger**, those assets can look cheaper in dollars and often come under pressure. When the dollar weakens, the opposite. The link is loose and changes over time.

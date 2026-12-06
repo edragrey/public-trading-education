@@ -32,6 +32,86 @@ Un **patrón gráfico** es una forma reconocible en el precio, hecha de máximos
 
 > **Ejemplo hipotético.** Una moneda forma un doble techo cerca de 80 $. Un trader vende y pone un stop justo por encima de 80 $. Si rompe al alza, sale con una pérdida pequeña. Si cae, gana. El patrón le dio un lugar claro donde equivocarse, y ese es su uso real.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Un posible doble techo, con la salida decidida antes",
+ "alt": "Gráfico hipotético: el precio llega dos veces a unos 80 $ y se da la vuelta las dos. Un trader vende tras el segundo techo, con un stop justo por encima de 80 $.",
+ "y": {
+  "min": 62,
+  "max": 86,
+  "unit": "$",
+  "ticks": 4
+ },
+ "levels": [
+  {
+   "y": 81.5,
+   "tone": "loss",
+   "label": "Stop justo encima de 80 $: aquí falla la idea",
+   "align": "left"
+  }
+ ],
+ "compact": {
+  "levels": [
+   {
+    "y": 81.5,
+    "tone": "loss",
+    "label": "Stop sobre 80 $",
+    "align": "left"
+   }
+  ]
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 66],
+    [1, 69],
+    [2, 73],
+    [3, 77],
+    [4, 79.5],
+    [5, 76],
+    [6, 72.5],
+    [7, 74.5],
+    [8, 77.5],
+    [9, 79.7],
+    [10, 76.5],
+    [11, 73],
+    [12, 71.5],
+    [13, 69],
+    [14, 66]
+   ],
+   "tone": "ink"
+  }
+ ],
+ "marks": [
+  {
+   "x": 4,
+   "y": 79.5,
+   "dir": "up",
+   "len": 50,
+   "label": "Techo 1",
+   "anchor": "middle"
+  },
+  {
+   "x": 9,
+   "y": 79.7,
+   "dir": "up",
+   "len": 50,
+   "label": "Techo 2",
+   "anchor": "middle"
+  }
+ ],
+ "caption": "Si rompe por encima de 80 $, el trader sale con una pérdida pequeña y planificada. El patrón es un motivo para mirar, no una promesa.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Una forma mejor de usar un patrón
 
 1. Ves un posible patrón.

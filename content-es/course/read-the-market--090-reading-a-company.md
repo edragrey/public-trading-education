@@ -18,6 +18,34 @@ Las empresas que cotizan publican informes periódicos con tres estados principa
 - **Balance:** ¿qué posee y qué debe ahora mismo?
 - **Estado de flujos de caja:** ¿cuánto dinero real entró y salió?
 
+```viz
+{
+ "type": "flow",
+ "title": "Tres informes, tres preguntas",
+ "arrows": false,
+ "items": [
+  {
+   "title": "¿Ganó dinero?",
+   "tone": "blue",
+   "text": "En un periodo: ingresos, costes, beneficio.",
+   "label": "Cuenta de resultados"
+  },
+  {
+   "title": "¿Qué tiene y qué debe?",
+   "tone": "ink",
+   "text": "Ahora mismo: activos, deuda.",
+   "label": "Balance"
+  },
+  {
+   "title": "¿Cuánto efectivo se movió de verdad?",
+   "tone": "ink",
+   "text": "Efectivo que entra y sale, no beneficio contable.",
+   "label": "Estado de flujos de efectivo"
+  }
+ ]
+}
+```
+
 ## Las palabras que conviene conocer
 
 - **Ingresos (ventas):** todo el dinero que llega de los clientes.
