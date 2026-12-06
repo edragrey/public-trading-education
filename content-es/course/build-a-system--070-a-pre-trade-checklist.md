@@ -48,6 +48,48 @@ No persiguiendo una pérdida, no operando por una publicación que acabas de ver
 
 **Resultado: no hay operación.** Cinco de seis no es un aprobado. La operación aún podría haber funcionado. Está bien. La lista no intenta encontrar todas las ganadoras; intenta mantener cada operación dentro de tus reglas.
 
+```viz
+{
+ "type": "flow",
+ "title": "La operación hipotética, puerta a puerta",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Configuración: sí",
+   "tone": "gain",
+   "label": "1"
+  },
+  {
+   "title": "Stop: sí, 47,50 $",
+   "tone": "gain",
+   "label": "2"
+  },
+  {
+   "title": "Tamaño: sí, 20 $ en riesgo",
+   "tone": "gain",
+   "label": "3"
+  },
+  {
+   "title": "Recompensa: no, 1,6:1",
+   "tone": "loss",
+   "text": "El plan pide al menos 2:1.",
+   "label": "4"
+  },
+  {
+   "title": "Condiciones: sí",
+   "tone": "gain",
+   "label": "5"
+  },
+  {
+   "title": "Yo: sí",
+   "tone": "gain",
+   "label": "6"
+  }
+ ],
+ "caption": "Cinco síes y un no: **no hay operación**."
+}
+```
+
 ## Cómo hacer que se quede
 
 - **Escríbela en papel o en una nota** junto a tu pantalla.

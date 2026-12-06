@@ -40,6 +40,29 @@ None of those feelings are information about the market. They're information abo
 
 Same result. Only Alex knows what to fix. That's the point of a system: it turns your trades into **evidence**.
 
+```viz
+{
+ "type": "flow",
+ "title": "Same result, different lesson",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Down 6%. No idea why.",
+   "tone": "loss",
+   "text": "Each trade was different, for different reasons.",
+   "label": "Sam: traded on feel"
+  },
+  {
+   "title": "Down 6%. Knows what to fix.",
+   "tone": "gain",
+   "text": "Trades that followed the rules: about break even. Four rule-breaks: most of the loss.",
+   "label": "Alex: followed a written system"
+  }
+ ],
+ "caption": "The hypothetical example from above. A written system turns your trades into evidence."
+}
+```
+
 ## What a basic system contains
 
 The rest of this module builds each part. In short:

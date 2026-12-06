@@ -51,6 +51,41 @@ No hay un número mágico, pero **10 son muy pocas** y **30 es un mínimo sensat
 
 Un camino habitual: mirar atrás → 30 operaciones en papel → dinero real en tamaño pequeño durante 30 operaciones → tamaño normal. Sube un paso solo si **seguiste el plan** y los resultados son al menos razonables. Baja un paso si falla cualquiera de las dos cosas.
 
+```viz
+{
+ "type": "flow",
+ "title": "Subir por escalones",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Mira atrás",
+   "tone": "ink",
+   "text": "Backtest manual en gráficos pasados.",
+   "label": "1"
+  },
+  {
+   "title": "30 operaciones en papel",
+   "tone": "ink",
+   "text": "En tiempo real, dinero ficticio.",
+   "label": "2"
+  },
+  {
+   "title": "Dinero real pequeño, 30 operaciones",
+   "tone": "blue",
+   "text": "Por ejemplo 0,25 % de riesgo en lugar del 1 %.",
+   "label": "3"
+  },
+  {
+   "title": "Tamaño normal",
+   "tone": "gain",
+   "text": "Solo si seguiste el plan.",
+   "label": "4"
+  }
+ ],
+ "caption": "Sube un escalón solo si seguiste el plan y los resultados son al menos razonables."
+}
+```
+
 ## Errores comunes
 
 - Juzgar una regla con diez operaciones.

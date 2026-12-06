@@ -43,6 +43,51 @@ Una cosa que noté: _________
 
 **¿Seguí mi plan?** Esta pregunta divide tus operaciones en dos grupos: los resultados del sistema y tus errores. La lección de expectativa en Survive first y la primera lección de este módulo dependen de ella.
 
+```viz
+{
+ "type": "bars",
+ "title": "Cinco operaciones, medidas en R",
+ "alt": "Gráfico de barras de cinco operaciones hipotéticas en R: +2R, menos 1R, +0,5R, menos 1R, +3R.",
+ "rows": [
+  {
+   "label": "Operación 1: arriesgó 20 $, ganó 40 $",
+   "value": 2,
+   "text": "+2R",
+   "tone": "gain"
+  },
+  {
+   "label": "Operación 2: arriesgó 20 $, perdió 20 $",
+   "value": -1,
+   "text": "−1R",
+   "tone": "loss"
+  },
+  {
+   "label": "Operación 3: arriesgó 50 $, ganó 25 $",
+   "value": 0.5,
+   "text": "+0,5R",
+   "tone": "gain"
+  },
+  {
+   "label": "Operación 4: arriesgó 50 $, perdió 50 $",
+   "value": -1,
+   "text": "−1R",
+   "tone": "loss"
+  },
+  {
+   "label": "Operación 5: arriesgó 10 $, ganó 30 $",
+   "value": 3,
+   "text": "+3R",
+   "tone": "gain"
+  }
+ ],
+ "caption": "Resultado ÷ riesgo. Importes distintos, una sola escala: así las operaciones se pueden comparar.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: las operaciones son inventadas."
+ }
+}
+```
+
 ## Rellena el «antes» antes
 
 Escribe la parte del «antes» **antes** de entrar. Es tentador rellenarlo todo después, pero para entonces ya conoces el resultado, y el resultado cambia cómo recuerdas tus razones.

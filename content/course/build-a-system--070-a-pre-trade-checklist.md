@@ -48,6 +48,48 @@ Not chasing a loss, not trading because of a post you just saw, not over today's
 
 **Result: no trade.** Five out of six isn't a pass. The trade might still have worked. That's fine. The checklist isn't trying to find every winner; it's trying to keep every trade inside your rules.
 
+```viz
+{
+ "type": "flow",
+ "title": "The hypothetical trade, gate by gate",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Setup: yes",
+   "tone": "gain",
+   "label": "1"
+  },
+  {
+   "title": "Stop: yes, $47.50",
+   "tone": "gain",
+   "label": "2"
+  },
+  {
+   "title": "Size: yes, $20 at risk",
+   "tone": "gain",
+   "label": "3"
+  },
+  {
+   "title": "Reward: no, 1.6:1",
+   "tone": "loss",
+   "text": "The plan says at least 2:1.",
+   "label": "4"
+  },
+  {
+   "title": "Conditions: yes",
+   "tone": "gain",
+   "label": "5"
+  },
+  {
+   "title": "Me: yes",
+   "tone": "gain",
+   "label": "6"
+  }
+ ],
+ "caption": "Five yeses and one no: **no trade**."
+}
+```
+
 ## Making it stick
 
 - **Write it on paper or a note** next to your screen.

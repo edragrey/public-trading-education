@@ -55,6 +55,28 @@ Version: ___   Date: ________
 
 Notice every line links back to an earlier lesson: timeframes, support, stops, risk and reward, risk per trade, big events.
 
+```viz
+{
+ "type": "flow",
+ "title": "A rule someone else could follow",
+ "arrows": false,
+ "items": [
+  {
+   "title": "“When it looks good”",
+   "tone": "loss",
+   "text": "A mood, not a rule. Two people would take different trades.",
+   "label": "Vague"
+  },
+  {
+   "title": "“When a daily candle closes back above the area”",
+   "tone": "gain",
+   "text": "Anyone reading it takes the same trade.",
+   "label": "Specific"
+  }
+ ]
+}
+```
+
 ## Rules for the rules
 
 - **Specific beats vague.** "When it looks good" isn't a rule. "When a daily candle closes back above the area" is.

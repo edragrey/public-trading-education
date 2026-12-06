@@ -55,6 +55,37 @@ This is the whole module in one page. It's a **made-up example** to show what a 
 **10. When I may change a rule**
 - Only after at least 30 trades, never mid-week, and only one change at a time.
 
+```viz
+{
+ "type": "flow",
+ "title": "Slow Swing, the order of decisions",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Context",
+   "tone": "ink",
+   "text": "Above the 50-day average, higher highs and lows."
+  },
+  {
+   "title": "Entry and stop",
+   "tone": "ink",
+   "text": "Pullback holds, daily close back up. Stop below the swing low."
+  },
+  {
+   "title": "Size and exits",
+   "tone": "blue",
+   "text": "1% risk. Half off at 2R, trail the rest."
+  },
+  {
+   "title": "Review",
+   "tone": "gain",
+   "text": "Journal every trade, review weekly, change rules only after 30 trades."
+  }
+ ],
+ "caption": "A made-up example system, not a recommendation."
+}
+```
+
 ## Why this works as a model
 
 - It's **written**, so decisions are made calmly in advance.

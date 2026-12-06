@@ -55,6 +55,37 @@ Este es todo el módulo en una página. Es un **ejemplo inventado** para mostrar
 **10. Cuándo puedo cambiar una regla**
 - Solo tras al menos 30 operaciones, nunca a mitad de semana, y solo un cambio cada vez.
 
+```viz
+{
+ "type": "flow",
+ "title": "Slow Swing, el orden de las decisiones",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Contexto",
+   "tone": "ink",
+   "text": "Por encima de la media de 50 días, máximos y mínimos crecientes."
+  },
+  {
+   "title": "Entrada y stop",
+   "tone": "ink",
+   "text": "El retroceso aguanta y la vela diaria cierra al alza. Stop bajo el mínimo."
+  },
+  {
+   "title": "Tamaño y salidas",
+   "tone": "blue",
+   "text": "1 % de riesgo. Mitad fuera a 2R, el resto con stop dinámico."
+  },
+  {
+   "title": "Revisión",
+   "tone": "gain",
+   "text": "Diario de cada operación, revisión semanal, reglas cambiadas solo tras 30 operaciones."
+  }
+ ],
+ "caption": "Un sistema de ejemplo inventado, no una recomendación."
+}
+```
+
 ## Por qué funciona como modelo
 
 - Está **escrito**, así que las decisiones se toman con calma de antemano.

@@ -18,6 +18,41 @@ Before you write rules, decide **what kind of trader you're trying to be**. The 
 | **Swing trading** | Days to weeks | 4 hours to daily | A few a week |
 | **Position trading / investing** | Months to years | Daily to weekly | A few a year |
 
+```viz
+{
+ "type": "flow",
+ "title": "Four styles, from fastest to slowest",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Scalping",
+   "tone": "ink",
+   "text": "Seconds to minutes. Dozens of trades a day.",
+   "label": "1 to 5 min charts"
+  },
+  {
+   "title": "Day trading",
+   "tone": "ink",
+   "text": "Minutes to hours, closed by the end of the day.",
+   "label": "5 min to 1 hour"
+  },
+  {
+   "title": "Swing trading",
+   "tone": "blue",
+   "text": "Days to weeks. A few trades a week.",
+   "label": "4 hours to daily"
+  },
+  {
+   "title": "Position trading",
+   "tone": "ink",
+   "text": "Months to years. A few trades a year.",
+   "label": "Daily to weekly"
+  }
+ ],
+ "caption": "Faster styles need more screen time and pay more in fees. Swing trading is often the easiest to fit around a job."
+}
+```
+
 ## What changes with each style
 
 - **Time:** scalping and day trading need you at the screen. Swing trading can fit around a job. Investing needs the least time.

@@ -44,6 +44,37 @@ Solo una de cada. No una lista.
 
 La semana fue a la baja. Pero las operaciones del sistema fueron al alza, y toda la pérdida vino de dos operaciones impulsivas. Es una lección muy distinta de «mi estrategia no funciona».
 
+```viz
+{
+ "type": "bars",
+ "title": "De dónde salió la pérdida de la semana",
+ "alt": "Gráfico de barras: 4 operaciones que siguieron el plan ganaron +0,9R, 2 que lo rompieron perdieron 2,3R y la semana terminó en menos 1,4R.",
+ "rows": [
+  {
+   "label": "4 operaciones, plan seguido",
+   "value": 0.9,
+   "text": "+0,9R",
+   "tone": "gain"
+  },
+  {
+   "label": "2 operaciones, plan roto",
+   "value": -2.3,
+   "text": "−2,3R"
+  },
+  {
+   "label": "Toda la semana",
+   "value": -1.4,
+   "text": "−1,4R"
+  }
+ ],
+ "caption": "Las operaciones del sistema ganaron. Toda la pérdida vino de dos operaciones impulsivas.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: las operaciones son inventadas."
+ }
+}
+```
+
 ## No reacciones de más a una sola semana
 
 Una semana es una muestra diminuta. Una mala semana **siguiendo tu plan** no es motivo para cambiar el plan. Una buena semana **rompiendo tu plan** no es motivo para seguir rompiéndolo. La lección sobre cambiar tus reglas cubre cuándo están justificados los cambios.

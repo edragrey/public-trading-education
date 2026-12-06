@@ -38,6 +38,93 @@ Recorre el gráfico vela a vela (tapa el lado derecho). Anota cada operación: e
 
 Resta los costes. Si las comisiones y el deslizamiento promedian 0,1R por operación, la expectativa baja a unos **+0,23R**. Si los costes fueran 0,4R, sería negativa.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "padRight": 70,
+ "compact": {
+  "padRight": 60,
+  "padLeft": 44
+ },
+ "xTicks": [
+  {
+   "x": 0,
+   "label": "0"
+  },
+  {
+   "x": 3,
+   "label": "3"
+  },
+  {
+   "x": 6,
+   "label": "6"
+  },
+  {
+   "x": 9,
+   "label": "9"
+  },
+  {
+   "x": 12,
+   "label": "12"
+  }
+ ],
+ "xLabel": "Operaciones",
+ "yLabel": "Total acumulado, en R",
+ "title": "Las 12 operaciones hipotéticas, sumadas",
+ "alt": "Total acumulado en R de las 12 operaciones hipotéticas del backtest. Empieza en 0, baja de cero tras las primeras pérdidas, salta con la sexta operación de +3,5R y termina en +3,9R.",
+ "y": {
+  "min": -2,
+  "max": 6,
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 0,
+   "tone": "muted"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 0],
+    [1, 2.1],
+    [2, 1.1],
+    [3, 0.1],
+    [4, 0.5],
+    [5, -0.5],
+    [6, 3.0],
+    [7, 2.0],
+    [8, 1.4],
+    [9, 3.2],
+    [10, 2.2],
+    [11, 1.2],
+    [12, 3.9]
+   ],
+   "tone": "blue",
+   "end": "+3,9R",
+   "endTone": "gain"
+  }
+ ],
+ "marks": [
+  {
+   "x": 6,
+   "y": 3.0,
+   "dir": "down",
+   "len": 20,
+   "tone": "gain",
+   "label": "Operación 6: +3,5R"
+  }
+ ],
+ "caption": "Sin la operación 6, el total sería +0,4R. Una sola operación pesa mucho en el resultado.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: las operaciones son inventadas."
+ }
+}
+```
+
 ## Paso 5: mira la forma, no solo el total
 
 - **Racha perdedora más larga:** aquí, 3 seguidas al principio y 2 después. ¿Podrías mantener la calma durante eso?

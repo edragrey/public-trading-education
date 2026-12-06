@@ -21,6 +21,90 @@ A **trailing stop** is a stop that moves **up** behind the price as it rises, an
 
 The stop only ever goes up. If price turns, you are out with most of the move.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 92,
+ "compact": {
+  "padRight": 80,
+  "padLeft": 48
+ },
+ "title": "A stop that only moves up",
+ "alt": "Animation: buy at $100 with a stop at $95. At $110 the stop moves to $104, at $125 it moves to $118. The price then falls and the stop sells at $118, a gain of $18 per unit.",
+ "y": {
+  "min": 90,
+  "max": 130,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 100,
+   "tone": "muted",
+   "label": "Entry $100",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 102],
+    [2, 101],
+    [3, 104],
+    [4, 107],
+    [5, 110],
+    [6, 108],
+    [7, 112],
+    [8, 116],
+    [9, 114],
+    [10, 119],
+    [11, 123],
+    [12, 125],
+    [13, 122],
+    [14, 120],
+    [15, 118]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [5, 12]
+  },
+  {
+   "kind": "step",
+   "data": [
+    [0, 95],
+    [5, 104],
+    [12, 118],
+    [15, 118]
+   ],
+   "tone": "blue",
+   "step": 1,
+   "breaks": [1, 2],
+   "end": "Sold $118: +$18",
+   "endTone": "gain"
+  }
+ ],
+ "steps": [
+  {
+   "note": "Buy at **$100**, stop at **$95**."
+  },
+  {
+   "note": "The price reaches $110: the stop moves up to **$104**. The trade can no longer lose."
+  },
+  {
+   "note": "At $125 the stop moves to **$118**. The price turns and the stop sells there: **+$18** a unit, more than the first target."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Ways to trail
 
 - **Under swing lows:** move the stop below each new higher low. It follows the structure of the trend (see the market structure lesson).
