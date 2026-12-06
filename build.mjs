@@ -9,6 +9,8 @@ import { COPY as EXPLAINER } from "./src/explainer-copy.js";
 import { explainerPage } from "./src/explainer-page.js";
 import { concepts } from "./lib/concepts.js";
 import { CONCEPT_COPY } from "./src/concept-copy.js";
+import { LEARN } from "./src/learn-copy.js";
+const SCENARIOS = JSON.parse(fs.readFileSync(new URL("./content/scenarios.json", import.meta.url), "utf8")).scenarios;
 // Accounts are on only when every env var is set in Vercel (see docs/accounts.md). Changing them needs a redeploy.
 const ACCOUNTS = accountsEnabled(process.env);
 
@@ -72,7 +74,7 @@ const logo = `<img class="logo" src="/vendara-logo.png" alt="" aria-hidden="true
 // Runs before the page paints so a saved theme never flashes. "tb-theme" is light, dark, or unset (match device).
 const themeBoot = `(function(){try{var t=localStorage.getItem("tb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()`;
 
-const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/briefings/", L.nav.briefings], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about]];
+const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/learn/", LEARN[L.code].nav], ["/briefings/", L.nav.briefings], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about]];
 const tagline = () => (L.code === "es" && cfg.es?.tagline) || cfg.tagline;
 const siteDesc = () => (L.code === "es" && cfg.es?.description) || cfg.description;
 const OTHER = { en: "es", es: "en" };
@@ -137,6 +139,7 @@ ${content}
 <script src="/theme.js" defer></script>
 <script src="/site.js" defer></script>
 ${urlPath === "/glossary/" ? '<script type="module" src="/concept-progress.js"></script>' : ""}
+${urlPath === "/learn/" || urlPath === "/" || urlPath === "/course/" ? '<script type="module" src="/learn.js"></script>' : ""}
 ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" src="/briefings.js"></script>' : ""}
 </body>
 </html>`;
@@ -291,6 +294,8 @@ function buildSite(lang) {
     return `<section class="warmup"><h2>${L.warmupTitle}</h2><p class="muted">${L.warmupNote}</p>${items.map((x) => `<details><summary>${enhanceInline(x.q)}</summary>${x.a}<p class="warm-from">${L.warmupFrom} <a href="${x.from.url}">${esc(x.from.meta.title)}</a></p></details>`).join("")}</section>`;
   };
   const enhanceInline = (s) => s.replace(/<\/?p>/g, "");
+  const LC = LEARN[L.code];
+  const learnBand = () => `<section class="learn-band" data-learn-band><span class="band-icon">${icon("calendar")}</span><div><h2>${esc(LC.title)}</h2><p data-learn-band-state>${esc(LC.homeBand)}</p></div><a class="btn" href="/learn/">${esc(LC.start)} ${icon("arrow", "icon xs")}</a></section>`;
 
   // A content card: chip, title, summary, meta, arrow.
   const card = (l, { chip, chipIcon, meta } = {}) => `<li><a class="card" href="${l.url}">
@@ -353,6 +358,7 @@ function buildSite(lang) {
   ${heroChart}
 </section>
 <section class="promises"><ul>${promises}</ul></section>
+${learnBand()}
 <section class="explain-home"><div><h2>${EXPLAINER[L.code].title}</h2><p>${EXPLAINER[L.code].intro}</p></div><a class="btn ghost" href="/explain/">${EXPLAINER[L.code].nav} ${icon("arrow", "icon xs")}</a></section>
 <section class="block">
   <div class="block-head"><h2>${L.glance}</h2><a href="/course/">${L.allModules} ${icon("arrow", "icon xs")}</a></div>
@@ -393,6 +399,7 @@ ${market}`, { wide: true, description: h.meta.description });
       : mods.map(moduleHtml).join("");
     page("/course/", L.nav.course, `${pageHead(L.courseWord, L.courseTitle, L.courseLead(mods.length),
       `<ul class="facts"><li>${icon("book", "icon sm")}${L.modules(mods.length)}</li><li>${icon("pen", "icon sm")}${L.lessonsSoFar(total)}</li><li>${icon("check", "icon sm")}${ACCOUNTS ? L.freeAccount : L.freeNoSignup}</li></ul>`)}
+${learnBand()}
 <div class="course-progress" data-course-progress data-total="${total}"><div><strong data-course-progress-label>${L.lessonsComplete(0, total)}</strong><span data-progress-where>${L.savedDevice}</span></div><span class="progress-track"><span data-course-progress-bar></span></span><button type="button" class="text-button" data-reset-progress>${L.resetProgress}</button></div>
 <div class="modules">${sections}</div>`, { wide: true });
     for (const l of lessons) {
@@ -425,6 +432,87 @@ ${market}`, { wide: true, description: h.meta.description });
         : `<a class="pager-card" href="/course/"><span class="eyebrow">${L.endCourse}</span><span class="pager-title">${L.backCourse}</span>${icon("arrow")}</a>`)}</nav>
 </article>`, { description: l.meta.summary });
     }
+  }
+
+  // Daily session data (/learn-data.json per language) and the /learn/ page. Questions come from each lesson's
+  // "Check yourself" (answer in your head, then self-rate) and the quick-check quizzes of its step file (auto-graded).
+  // Real-world cases come from content/scenarios.json. Progress is kept in the browser; see docs/learning-sessions.md.
+  {
+    const P = L.prefix;
+    const NUMBERS = /[$€£]\s?\d|\d\s?[$€£]/; // money amounts in a question = a practice example
+    const keyOf = (l) => {
+      const m = l.body.match(new RegExp(`\\*\\*${L.keyIdeaMarker}\\*\\*\\s*([^\\n]+)`));
+      return m ? marked.parseInline(m[1].trim().replace(/^\p{Ll}/u, (c) => c.toUpperCase())) : "";
+    };
+    const mcOf = (l) => {
+      const cur = steps[l.slug];
+      if (!cur) return [];
+      const out = [];
+      for (const sp of cur.parts) {
+        const html = marked.parse(sp);
+        const quizzes = [...html.matchAll(/<div class="quiz" data-answer="([a-z])">([\s\S]*?)<\/div>/g)];
+        if (quizzes.length !== 1) continue; // only screens with one clear question
+        const q = (sp.match(/^[^<#>\n][^\n]*\?\s*$/m) || sp.match(/^#+\s+(.*\?)\s*$/m) || [])[1] || (sp.match(/^[^<#>\n][^\n]*\?\s*$/m) || [])[0];
+        if (!q) continue;
+        const [, ansKey, inner] = quizzes[0];
+        const opts = [...inner.matchAll(/<button[^>]*data-opt="([a-z])"[^>]*>([\s\S]*?)<\/button>/g)];
+        const why = (inner.match(/<p class="quiz-why"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "";
+        const ans = opts.findIndex((o) => o[1] === ansKey);
+        if (opts.length < 2 || ans < 0) continue;
+        out.push({ q: marked.parseInline(q.trim().replace(/^\d+\.\s*/, "")), opts: opts.map((o) => o[2].trim()), ans, why: why.trim() });
+      }
+      return out;
+    };
+    const learnLessons = coreAll.map((l) => {
+      const mod = modOf(l.module);
+      const recall = questionsOf(l).map((x, n) => ({ id: `${l.slug}#c${n}`, type: "recall", q: enhanceInline(x.q), a: x.a, constructed: NUMBERS.test(x.q + x.a) }));
+      const mc = mcOf(l).map((x, n) => ({ id: `${l.slug}#m${n}`, type: "mc", ...x, constructed: NUMBERS.test(x.q + x.opts.join(" ")) }));
+      return {
+        slug: l.slug, module: l.module, moduleTitle: mod?.title || l.module, title: l.meta.title, summary: l.meta.summary || "",
+        url: P + l.url, guided: walkFor(l) ? P + stepsUrl(l) : "", mins: Math.max(1, Math.round(l.body.split(/\s+/).length / 200)),
+        key: keyOf(l), cards: [...mc, ...recall],
+      };
+    });
+    const scen = SCENARIOS.map((x) => {
+      const t = x[L.code];
+      if (!t || !t.title || !t.question || t.options?.length !== 3 || !(x.answer >= 0 && x.answer < 3) || !x.sources?.length) throw new Error(`Scenario incomplete (${L.code}): ${x.id}`);
+      if (x.constructed && !t.constructedNote) throw new Error(`Scenario ${x.id} is partly constructed but has no constructedNote (${L.code})`);
+      return {
+        id: x.id, date: x.date, dateLabel: new Date(x.date + "T12:00:00Z").toLocaleDateString(L.locale, { day: "numeric", month: "long", year: "numeric" }),
+        answer: x.answer, sources: x.sources, title: t.title, situation: t.situation, question: t.question, options: t.options, why: t.why, constructedNote: t.constructedNote || "",
+        lessons: x.lessons.map((slug) => { const l = lessonBySlug(slug); if (!l) throw new Error(`Scenario ${x.id}: unknown lesson ${slug}`); return { slug, title: l.meta.title, url: P + l.url }; }),
+      };
+    });
+    const learnData = {
+      lessons: learnLessons,
+      modules: mods.map((m) => ({ slug: m.slug, title: m.title, url: `${P}/course/#${m.slug}` })),
+      stages: stages.map((st) => ({ title: st.title, modules: st.modules })),
+      scenarios: scen,
+    };
+    fs.mkdirSync(path.join(out, P), { recursive: true });
+    fs.writeFileSync(path.join(out, P, "learn-data.json"), JSON.stringify(learnData));
+    const goalOpts = [1, 2, 3, 4, 5, 6, 7].map((n) => `<option value="${n}">${n}</option>`).join("");
+    page("/learn/", LC.title, `${pageHead(LC.eyebrow, LC.title, LC.lead)}
+<div class="learn" data-learn data-src="${P}/learn-data.json">
+  <section class="learn-today" data-learn-today>
+    <p class="learn-status" data-learn-status role="status">${esc(LC.loading)}</p>
+    <ul class="learn-plan" data-learn-plan hidden></ul>
+    <p class="cta"><button type="button" class="btn" data-learn-start hidden>${esc(LC.start)} ${icon("arrow", "icon xs")}</button><button type="button" class="btn ghost" data-learn-again hidden>${esc(LC.again)}</button></p>
+    <p class="fine">${esc(LC.skipHint)}</p>
+  </section>
+  <section class="learn-session" data-learn-session hidden aria-live="polite"></section>
+  <div class="learn-grid" data-learn-hub>
+    <section class="learn-box"><h2>${esc(LC.week)}</h2><div data-learn-week></div>
+      <label class="learn-goal">${esc(LC.goal)} <select data-learn-goal>${goalOpts}</select></label><p class="fine">${esc(LC.goalNote)}</p></section>
+    <section class="learn-box"><h2>${esc(LC.weak)}</h2><p class="fine">${esc(LC.weakNote)}</p><ul class="learn-weak" data-learn-weak></ul></section>
+    <section class="learn-box wide"><h2>${esc(LC.topics)}</h2><p class="fine">${esc(LC.topicsNote)}</p><ul class="learn-topics" data-learn-topics></ul></section>
+    <section class="learn-box wide" id="map"><h2>${esc(LC.map)}</h2><p class="fine">${esc(LC.mapNote)}</p><ul class="map-legend" data-learn-legend></ul><div class="learn-map" data-learn-map></div></section>
+    <section class="learn-save wide">${icon("info", "icon sm")}<div><p>${esc(LC.saved)}</p>
+      <p class="learn-save-tools"><button type="button" class="text-button" data-learn-export>${esc(LC.exportBtn)}</button><button type="button" class="text-button" data-learn-import>${esc(LC.importBtn)}</button><button type="button" class="text-button" data-learn-reset>${esc(LC.resetBtn)}</button><input type="file" accept="application/json,.json" data-learn-import-file hidden></p>
+      <p class="fine" data-learn-save-msg role="status"></p></div></section>
+  </div>
+  <noscript><p class="notice">${esc(LC.noscript)}</p></noscript>
+</div>`, { wide: true, description: LC.lead });
   }
 
   // Step-by-step pages: one short screen at a time (all screens show stacked without JavaScript).
@@ -609,5 +697,5 @@ L = STR.en;
 page("/404-tmp/", "Page not found", `<div class="empty"><span class="band-icon">${icon("search")}</span><h1>Page not found</h1><p>That page doesn't exist, or it moved.</p><p><a class="btn" href="/">Go to the home page</a></p></div>`);
 fs.renameSync(path.join(out, "404-tmp/index.html"), path.join(out, "404.html"));
 fs.rmSync(path.join(out, "404-tmp"), { recursive: true });
-for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}.`);
