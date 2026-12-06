@@ -27,6 +27,61 @@ Un **shock** es un hecho repentino y sorprendente, como el inicio de una guerra 
 
 > **Ejemplo hipotético.** Un conflicto se agrava de la noche a la mañana. Las acciones y la cripto caen con fuerza, el petróleo salta y el dólar se fortalece. Dos semanas después, sin más escalada, los precios se han recuperado en parte. La primera reacción fue miedo; la posterior fue una reevaluación.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Un shock: la primera reacción y después una segunda mirada",
+ "alt": "Animación de un activo hipotético en 100: un conflicto se agrava de noche y cae a 88; después, en dos semanas sin más escalada, se recupera en parte hasta 95.",
+ "y": {
+  "min": 80,
+  "max": 105,
+  "ticks": 6
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 100.3],
+    [2, 99.8],
+    [3, 100.1],
+    [4, 91],
+    [5, 88],
+    [6, 89.5],
+    [7, 91],
+    [8, 92.5],
+    [9, 93],
+    [10, 94.5],
+    [11, 94],
+    [12, 95]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [3, 5]
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Antes:** calma, cerca de 100."
+  },
+  {
+   "note": "**De noche:** el conflicto se agrava. Miedo, libros finos y ventas forzadas: **−12 %**."
+  },
+  {
+   "note": "**Dos semanas después:** sin más escalada. Una recuperación parcial hasta 95 al reevaluar."
+  }
+ ],
+ "caption": "A veces el efecto real resulta mayor y la caída sigue. Nadie lo sabe en la primera hora.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: una trayectoria de precio inventada, no un suceso real."
+ }
+}
+```
+
 ## Por qué la primera reacción suele ser errónea
 
 Los primeros movimientos los mueven el miedo, la poca liquidez y las ventas forzadas (las lecciones de liquidez y apalancamiento). Los precios suelen **pasarse de largo** y luego se asientan cuando el efecto real está más claro. A veces el efecto es mayor de lo que se pensó y a veces menor. Nadie lo sabe en la primera hora.

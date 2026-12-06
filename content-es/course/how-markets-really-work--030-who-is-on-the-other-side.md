@@ -26,6 +26,45 @@ Un creador de mercado quiere el **diferencial** y una rotación rápida. Un fond
 
 Objetivos distintos significan comportamientos distintos, lo que explica en parte por qué los precios se mueven como lo hacen.
 
+```viz
+{
+ "type": "flow",
+ "title": "Cómo gana el spread un creador de mercado",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Publica los dos precios",
+   "tone": "ink",
+   "text": "Compra a 99,95 $, vende a 100,05 $.",
+   "label": "1"
+  },
+  {
+   "title": "Alguien le vende",
+   "tone": "ink",
+   "text": "A 99,95 $.",
+   "label": "2"
+  },
+  {
+   "title": "Otro le compra",
+   "tone": "ink",
+   "text": "A 100,05 $.",
+   "label": "3"
+  },
+  {
+   "title": "+0,10 $ por moneda",
+   "tone": "gain",
+   "text": "Haga lo que haga el precio después.",
+   "label": "4"
+  }
+ ],
+ "caption": "El spread lo paga quien opera con prisa, con órdenes a mercado.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los precios son inventados."
+ }
+}
+```
+
 ## Qué significa esto para ti
 
 - Alguien suele tener **más información, rapidez o tamaño** que tú. No necesitas ganarles. Necesitas evitar operar cuando estás en desventaja.

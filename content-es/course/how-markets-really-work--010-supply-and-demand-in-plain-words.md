@@ -23,6 +23,60 @@ La **oferta** es cuánto hay disponible para comprar (o se ofrece a la venta) a 
 
 > **Ejemplo hipotético.** Una moneda pequeña mueve 1000 tokens al día a 10 $. Llega una buena noticia y el doble de gente quiere comprar, pero los vendedores siguen ofreciendo lo mismo. Los compradores tienen que ofrecer más para conseguir sus tokens, así que el precio sube hasta que algunos vendedores nuevos se animan, o algunos compradores se retiran.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "El doble de compradores, los mismos vendedores",
+ "alt": "Animación de la moneda hipotética: cotiza cerca de 10 $, la demanda se duplica, el precio sube hasta unos 12,80 $ y después se estabiliza cuando aparecen vendedores nuevos y algunos compradores se retiran.",
+ "y": {
+  "min": 8,
+  "max": 14,
+  "unit": "$",
+  "ticks": 4
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 10],
+    [1, 10.1],
+    [2, 9.9],
+    [3, 10],
+    [4, 10.6],
+    [5, 11.4],
+    [6, 12.1],
+    [7, 12.6],
+    [8, 12.8],
+    [9, 12.7],
+    [10, 12.8],
+    [11, 12.75]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [3, 8]
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Antes:** compradores y vendedores coinciden cerca de **10 $**."
+  },
+  {
+   "note": "**Buena noticia:** el doble de compradores, los mismos vendedores. Los compradores pujan entre sí y el precio sube."
+  },
+  {
+   "note": "**Un nuevo equilibrio:** el precio más alto atrae vendedores nuevos y echa a algunos compradores. El precio se estabiliza, aquí cerca de 12,80 $."
+  }
+ ],
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los precios son inventados."
+ }
+}
+```
+
 ## Qué desplaza la demanda
 
 - Noticias, historias y entusiasmo (la lección de narrativas)
