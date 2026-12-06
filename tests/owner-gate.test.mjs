@@ -50,8 +50,22 @@ test('owner cookie opens everything, marked private', async () => {
   const cookie = set.split(';')[0];
   for (const p of PRIVATE) {
     const res = await ownerGate(req(p, { cookie }), env);
-    assert.ok(isPass(res), p);
+    if (p === '/desk' || p.startsWith('/desk/')) {
+      const to = res.headers.get('x-middleware-rewrite');
+      assert.ok(to && to.startsWith('https://crypto-command-center-steel.vercel.app/desk/'), p + ' -> ' + to);
+    } else assert.ok(isPass(res), p);
+    assert.equal(res.headers.get('cache-control'), 'private, no-store', p);
   }
+});
+
+test('signed-in /desk paths are proxied to the Desk project, keeping path and query', async () => {
+  const cookie = (await ownerCookie(req('/'), env)).split(';')[0];
+  const to = (p) => ownerGate(req(p, { cookie }), env).then((r) => r.headers.get('x-middleware-rewrite'));
+  assert.equal(await to('/desk'), 'https://crypto-command-center-steel.vercel.app/desk/');
+  assert.equal(await to('/desk/'), 'https://crypto-command-center-steel.vercel.app/desk/');
+  assert.equal(await to('/desk/trades/?a=1'), 'https://crypto-command-center-steel.vercel.app/desk/trades/?a=1');
+  assert.equal(await to('/desk/api/vendara-progress'), 'https://crypto-command-center-steel.vercel.app/desk/api/vendara-progress');
+  assert.equal(await to('/desktop/'), null);
 });
 
 test('sign-in: wrong password sets no cookie; right one does; next stays on this site', async () => {
