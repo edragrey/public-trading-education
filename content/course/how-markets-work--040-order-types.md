@@ -35,6 +35,99 @@ A **stop order** waits until the price reaches a trigger, then becomes an order.
 - A **stop-market** turns into a market order when triggered, so it fills fast but may slip in a quick drop.
 - A **stop-limit** turns into a limit order when triggered, so you control the price but it may not fill if the price falls through it.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Where each order waits",
+ "alt": "Price at $100. A buy limit waits below at $98, a stop-loss further below at $95, and a take-profit above at $110.",
+ "y": {
+  "min": 93,
+  "max": 112,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 110,
+   "tone": "gain",
+   "label": "Take-profit: sell limit $110",
+   "align": "left"
+  },
+  {
+   "y": 98,
+   "tone": "blue",
+   "label": "Buy limit $98: fills only if the price comes down",
+   "align": "right",
+   "below": true
+  },
+  {
+   "y": 95,
+   "tone": "loss",
+   "label": "Stop-loss $95: sells if the idea is wrong",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "compact": {
+  "levels": [
+   {
+    "y": 110,
+    "tone": "gain",
+    "label": "Take-profit $110",
+    "align": "left"
+   },
+   {
+    "y": 98,
+    "tone": "blue",
+    "label": "Buy limit $98",
+    "align": "right",
+    "below": true
+   },
+   {
+    "y": 95,
+    "tone": "loss",
+    "label": "Stop-loss $95",
+    "align": "left",
+    "below": true
+   }
+  ]
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 99.2],
+    [2, 98.4],
+    [3, 98.0],
+    [4, 99.1],
+    [5, 100.6],
+    [6, 101.8],
+    [7, 101.2],
+    [8, 102.5]
+   ],
+   "tone": "ink"
+  }
+ ],
+ "marks": [
+  {
+   "x": 3,
+   "y": 98,
+   "dir": "up",
+   "len": 30,
+   "label": "Filled at $98",
+   "anchor": "middle"
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Which one when?
 
 | Situation | Common choice |

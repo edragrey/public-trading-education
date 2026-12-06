@@ -24,6 +24,37 @@ Every trade has someone on the other side. Knowing who they might be changes how
 | **Long-term holders** | People and companies who buy and hold for years | Vary |
 | **Large holders** | In crypto, people holding very large amounts, often called "whales" | Large |
 
+```viz
+{
+ "type": "flow",
+ "title": "Who might be on the other side",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Retail traders",
+   "tone": "blue",
+   "text": "Individuals. Small each, large together."
+  },
+  {
+   "title": "Funds and professionals",
+   "tone": "ink",
+   "text": "Large, with teams and data."
+  },
+  {
+   "title": "Market makers",
+   "tone": "ink",
+   "text": "Quote buy and sell all day, mostly automated."
+  },
+  {
+   "title": "Large holders",
+   "tone": "ink",
+   "text": "In crypto, “whales”. One sale can move a small coin."
+  }
+ ],
+ "caption": "Your edge is not speed or size. It is patience, small size and a plan."
+}
+```
+
 ## Why it matters
 
 - **Size moves price.** A large order eats through the order book and pushes price. You, trading small, rarely do.

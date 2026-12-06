@@ -27,6 +27,31 @@ A price on a chart looks the same whether millions of dollars changed hands or a
 
 Both charts show "$1". But in coin B, just getting in and out could cost you several percent, before the price has moved at all. And your stop might fill far below where you set it, because there's nobody waiting to buy.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "dec": 2,
+ "title": "Selling $2,000 straight away: what it can cost",
+ "alt": "Bar chart: in coin A the spread costs about $0.20 on $2,000. In coin B the spread and the price impact can cost $100 or more.",
+ "rows": [
+  {
+   "label": "Coin A: $500 million traded a day, spread 0.01%",
+   "value": -0.2
+  },
+  {
+   "label": "Coin B: $40,000 traded a day, spread 3%",
+   "value": -100,
+   "text": "−$100 or more"
+  }
+ ],
+ "caption": "Both charts say $1. Only one lets you get out near that price.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## What thin markets do to your plan
 
 Thin markets cause three problems (Survive first looks at the costs in detail):
