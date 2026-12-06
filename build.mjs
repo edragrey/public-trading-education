@@ -140,6 +140,7 @@ ${content}
 </footer>
 <script src="/theme.js" defer></script>
 <script src="/site.js" defer></script>
+${OWNER_GATE ? '<script type="module" src="/owner-sync.js"></script>' : ""}
 ${urlPath === "/glossary/" ? '<script type="module" src="/concept-progress.js"></script>' : ""}
 ${urlPath === "/learn/" || urlPath === "/" || urlPath === "/course/" ? '<script type="module" src="/learn.js"></script>' : ""}
 ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" src="/briefings.js"></script>' : ""}
@@ -509,7 +510,7 @@ ${learnBand()}
     <section class="learn-box"><h2>${esc(LC.weak)}</h2><p class="fine">${esc(LC.weakNote)}</p><ul class="learn-weak" data-learn-weak></ul></section>
     <section class="learn-box wide"><h2>${esc(LC.topics)}</h2><p class="fine">${esc(LC.topicsNote)}</p><ul class="learn-topics" data-learn-topics></ul></section>
     <section class="learn-box wide" id="map"><h2>${esc(LC.map)}</h2><p class="fine">${esc(LC.mapNote)}</p><ul class="map-legend" data-learn-legend></ul><div class="learn-map" data-learn-map></div></section>
-    <section class="learn-save wide">${icon("info", "icon sm")}<div><p>${esc(LC.saved)}</p>
+    <section class="learn-save wide">${icon("info", "icon sm")}<div><p>${esc(OWNER_GATE ? LC.savedOwner : LC.saved)}</p>
       <p class="learn-save-tools"><button type="button" class="text-button" data-learn-export>${esc(LC.exportBtn)}</button><button type="button" class="text-button" data-learn-import>${esc(LC.importBtn)}</button><button type="button" class="text-button" data-learn-reset>${esc(LC.resetBtn)}</button><input type="file" accept="application/json,.json" data-learn-import-file hidden></p>
       <p class="fine" data-learn-save-msg role="status"></p></div></section>
   </div>
@@ -733,5 +734,5 @@ if (OWNER_GATE) {
 </html>`);
 }
 fs.writeFileSync(path.join(out, "robots.txt"), OWNER_GATE ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n");
-for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "owner-sync.js", "progress-merge.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}. Owner gate ${OWNER_GATE ? "ON (whole site private)" : "off"}.`);
