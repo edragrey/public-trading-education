@@ -17,6 +17,47 @@ A partir del **9 de mayo de 2022**, UST empezó a perder su paridad de 1 $. A me
 
 Antes del colapso, se informó de que el **Anchor Protocol** vinculado pagaba cerca de un **19,45 %** de rendimiento a quienes depositaban UST. Eso está muy por encima de los tipos de ahorro normales.
 
+```viz
+{
+ "type": "flow",
+ "title": "El círculo que giró al revés",
+ "arrows": true,
+ "items": [
+  {
+   "title": "UST cae por debajo de 1 $",
+   "tone": "loss",
+   "text": "Los que lo tienen se preocupan.",
+   "label": "1"
+  },
+  {
+   "title": "La gente cambia UST por LUNA",
+   "tone": "ink",
+   "text": "Para salir a casi 1 $.",
+   "label": "2"
+  },
+  {
+   "title": "Se crea más LUNA",
+   "tone": "ink",
+   "text": "La oferta crece rápido.",
+   "label": "3"
+  },
+  {
+   "title": "El precio de LUNA cae",
+   "tone": "loss",
+   "text": "Cada cambio vale menos.",
+   "label": "4"
+  },
+  {
+   "title": "Defender el 1 $ es más difícil",
+   "tone": "loss",
+   "text": "Más gente huye. Vuelta al paso 1.",
+   "label": "5"
+  }
+ ],
+ "caption": "El mismo cambio que debía sostener UST en 1 $ alimentó la caída cuando se rompió la confianza. No había activos debajo que la frenaran."
+}
+```
+
 ## De qué dependía el diseño
 
 Una moneda estable respaldada por activos se puede canjear por esos activos. Esta se sostenía por la **confianza y por el precio de su token hermano**. Si la confianza se rompía, no había nada debajo. Un bucle así puede funcionar a la inversa muy rápido, un evento tipo corrida bancaria sin banco.
@@ -32,6 +73,23 @@ Son cosas que un principiante puede comprobar **antes** de comprar nada, usando 
 - **Gran concentración:** buena parte del ecosistema dependía de una sola moneda.
 
 No toda señal de alarma significa fracaso, y muchos proyectos con estos rasgos sobreviven un tiempo. Pero cuando hay varias a la vez, el tamaño debería ser cero o diminuto.
+
+```viz
+{
+ "type": "image",
+ "kind": "source",
+ "src": "/visuals/sec-terra-2023-32.webp",
+ "width": 700,
+ "height": 605,
+ "alt": "Captura del comunicado de prensa 2023-32 de la SEC, del 16 de febrero de 2023: «SEC Charges Terraform and CEO Do Kwon with Defrauding Investors in Crypto Schemes». El texto dice que Terra USD se presentaba como una stablecoin algorítmica que supuestamente mantenía su paridad al poder cambiarse por LUNA.",
+ "caption": "Un registro oficial. El 16 de febrero de 2023 la Comisión de Bolsa y Valores de EE. UU. (SEC) acusó de fraude a Terraform Labs y a su consejero delegado. Son acusaciones de la SEC, tal como figuran en su demanda.",
+ "credit": {
+  "text": "Comisión de Bolsa y Valores de EE. UU. (SEC), comunicado 2023-32, 16 feb 2023. Captura tomada el 6 dic 2026.",
+  "licence": "Dominio público (obra del Gobierno federal de EE. UU.)",
+  "url": "https://www.sec.gov/newsroom/press-releases/2023-32"
+ }
+}
+```
 
 ## Lecciones para un trader
 

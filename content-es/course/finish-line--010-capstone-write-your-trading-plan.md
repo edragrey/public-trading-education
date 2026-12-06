@@ -11,6 +11,40 @@ Ya has aprendido las piezas. Ahora reúnelas en **una página que de verdad pued
 
 Escribe tus respuestas en una nota del móvil o en papel. Usa números inventados mientras practicas. Mantén el plan corto: si necesita tres páginas, es demasiado complicado.
 
+```viz
+{
+ "type": "flow",
+ "title": "Tu plan en cuatro partes",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Por qué y cuánto",
+   "tone": "ink",
+   "text": "Objetivo, parte para operar, riesgo por operación, stop diario.",
+   "label": "Parte 1"
+  },
+  {
+   "title": "Qué opero",
+   "tone": "ink",
+   "text": "Mercados, marco temporal, lo que no toco.",
+   "label": "Parte 2"
+  },
+  {
+   "title": "La operación",
+   "tone": "ink",
+   "text": "Entrada, stop, tamaño, salida, beneficio/riesgo mínimo.",
+   "label": "Parte 3"
+  },
+  {
+   "title": "Yo",
+   "tone": "blue",
+   "text": "Señales de alarma, tras una gran ganancia o pérdida, revisión.",
+   "label": "Parte 4"
+  }
+ ]
+}
+```
+
 ## Parte 1: Por qué y cuánto
 
 1. **Mi objetivo.** ¿Por qué hago esto? (Aprender, ingresos extra, crecimiento a largo plazo, o simple curiosidad.) Sé honesto.

@@ -36,6 +36,35 @@ If you've reached this page, you've worked through a lot. Take a moment to notic
 
 At any point, stopping is a good decision too. Learning how markets work and how you behave under pressure is valuable even if you never trade.
 
+```viz
+{
+ "type": "flow",
+ "title": "Your next ninety days",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Paper trade your plan",
+   "tone": "ink",
+   "text": "Keep the journal. No real money.",
+   "label": "Weeks 1 to 4"
+  },
+  {
+   "title": "Review every week",
+   "tone": "ink",
+   "text": "Change one rule at a time.",
+   "label": "Weeks 5 to 8"
+  },
+  {
+   "title": "Maybe a very small real amount",
+   "tone": "gain",
+   "text": "Only if you followed the plan. Same rules.",
+   "label": "Weeks 9 to 12"
+  }
+ ],
+ "caption": "Stopping at any point is a good decision too."
+}
+```
+
 ## Keep learning
 
 - Re-read the module cheat sheets once a month.
