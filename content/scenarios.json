@@ -1,0 +1,289 @@
+{
+  "_note": "Real-world scenario questions for the daily session. Every fact in 'situation' must come from a listed source. Any made-up part (for example a hypothetical trader) goes in 'constructed' so the page labels it. answer is the index of the right option (0-2). lessons are course lesson slugs.",
+  "scenarios": [
+    {
+      "id": "sp500-covid-2020",
+      "date": "2020-03-23",
+      "lessons": ["percentages-and-percent-change", "losing-streaks-and-drawdowns"],
+      "answer": 1,
+      "sources": [
+        { "name": "Reuters via Investing.com: \"Say goodbye to the shortest bear market in S&P 500 history\"", "url": "https://www.investing.com/news/stock-market-news/say-goodbye-to-the-shortest-bear-market-in-sp-500-history-2270085" }
+      ],
+      "en": {
+        "title": "The 2020 COVID crash in the S&P 500",
+        "situation": "The S&P 500, an index of 500 large US companies, fell 34% from its record high on 19 February 2020 to its low on 23 March 2020. Reuters reported that this bear market lasted only 33 days.",
+        "question": "From that low, how much did the index need to rise just to get back to its February high?",
+        "options": ["About 34%", "About 52%", "About 68%"],
+        "why": "A fall and the rise that undoes it are not the same size. After a 34% fall, 100 becomes 66. Getting from 66 back to 100 takes 34 ÷ 66 ≈ 52%."
+      },
+      "es": {
+        "title": "La caída del S&P 500 por la COVID en 2020",
+        "situation": "El S&P 500, un índice de 500 grandes empresas de EE. UU., cayó un 34 % desde su máximo histórico del 19 de febrero de 2020 hasta su mínimo del 23 de marzo de 2020. Reuters informó de que este mercado bajista duró solo 33 días.",
+        "question": "Desde ese mínimo, ¿cuánto tenía que subir el índice solo para volver a su máximo de febrero?",
+        "options": ["Alrededor de un 34 %", "Alrededor de un 52 %", "Alrededor de un 68 %"],
+        "why": "Una caída y la subida que la deshace no tienen el mismo tamaño. Tras caer un 34 %, 100 se convierte en 66. Volver de 66 a 100 exige 34 ÷ 66 ≈ 52 %."
+      }
+    },
+    {
+      "id": "btc-2021-2022-drawdown",
+      "date": "2022-11-21",
+      "lessons": ["percentages-and-percent-change", "losing-streaks-and-drawdowns", "market-cycles"],
+      "answer": 2,
+      "sources": [
+        { "name": "Nasdaq: \"Cryptos: Why Did Spot Bitcoin ETF Approval Cause Prices to Decline?\"", "url": "https://www.nasdaq.com/articles/cryptos:-why-did-spot-bitcoin-etf-approval-cause-prices-to-decline" }
+      ],
+      "en": {
+        "title": "Bitcoin from its 2021 high to its 2022 low",
+        "situation": "Bitcoin reached a record of about $68,906 in November 2021. A year later, in November 2022, it touched about $15,517, a fall of about 77.5% (figures as reported by Nasdaq).",
+        "question": "From that low, how much did bitcoin need to rise to return to the 2021 high?",
+        "options": ["About 77%", "About 177%", "About 344%"],
+        "why": "$68,906 ÷ $15,517 ≈ 4.44, so the price had to multiply by about 4.4, a rise of about 344%. Deep falls need very large rises to recover, which is why the course puts limiting losses first."
+      },
+      "es": {
+        "title": "Bitcoin, de su máximo de 2021 a su mínimo de 2022",
+        "situation": "Bitcoin alcanzó un récord de unos 68.906 $ en noviembre de 2021. Un año después, en noviembre de 2022, tocó unos 15.517 $, una caída de alrededor del 77,5 % (cifras publicadas por Nasdaq).",
+        "question": "Desde ese mínimo, ¿cuánto tenía que subir bitcoin para volver al máximo de 2021?",
+        "options": ["Alrededor de un 77 %", "Alrededor de un 177 %", "Alrededor de un 344 %"],
+        "why": "68.906 $ ÷ 15.517 $ ≈ 4,44: el precio tenía que multiplicarse por unas 4,4 veces, una subida de alrededor del 344 %. Las caídas profundas necesitan subidas enormes para recuperarse; por eso el curso pone primero limitar las pérdidas."
+      }
+    },
+    {
+      "id": "crypto-liquidations-oct-2025",
+      "date": "2025-10-10",
+      "lessons": ["leverage-in-plain-words", "what-happens-when-you-get-liquidated", "leverage-as-a-price-force"],
+      "answer": 0,
+      "constructed": true,
+      "sources": [
+        { "name": "CoinGecko Learn: \"The October 10 crypto crash explained\" (liquidation total from CoinGlass)", "url": "https://www.coingecko.com/learn/october-10-crypto-crash-explained" },
+        { "name": "Yahoo Finance: \"Record $19bn crypto crash exposes dark side of leverage boom\"", "url": "https://finance.yahoo.com/news/record-19bn-crypto-crash-exposes-194741410.html" }
+      ],
+      "en": {
+        "title": "The record liquidation day of 10 October 2025",
+        "situation": "On 10 October 2025, after a US announcement of an extra 100% tariff on Chinese imports, crypto prices dropped fast. CoinGecko reports that bitcoin fell from a high of $122,574 to $104,782 by 11 October, about 14.5%, and that forced closures of leveraged positions passed $19 billion (CoinGlass data).",
+        "constructedNote": "The trader in the question is a constructed example. The price move is real.",
+        "question": "A trader bought bitcoin near that high using 10x leverage, with no stop. Roughly what happens to their position during a 14.5% fall?",
+        "options": ["It is liquidated: at 10x, a fall of about 10% (less after fees) can wipe out the margin", "It loses about 14.5% of the margin and stays open", "Nothing, as long as they don't sell"],
+        "why": "At 10x, every 1% price move is about 10% of your margin. Around a 10% fall (less once fees and maintenance margin count) uses up the margin, and the exchange closes the position for you. Thousands of forced sells at once also push the price down further, which is how a cascade happens."
+      },
+      "es": {
+        "title": "El día récord de liquidaciones del 10 de octubre de 2025",
+        "situation": "El 10 de octubre de 2025, tras el anuncio en EE. UU. de un arancel adicional del 100 % a las importaciones chinas, los precios cripto cayeron rápido. CoinGecko informa de que bitcoin bajó de un máximo de 122.574 $ a 104.782 $ el 11 de octubre, alrededor de un 14,5 %, y de que los cierres forzosos de posiciones apalancadas superaron los 19.000 millones de dólares (datos de CoinGlass).",
+        "constructedNote": "El trader de la pregunta es un ejemplo inventado. El movimiento del precio es real.",
+        "question": "Un trader compró bitcoin cerca de ese máximo con apalancamiento 10x y sin stop. Más o menos, ¿qué le pasa a su posición con una caída del 14,5 %?",
+        "options": ["Se liquida: con 10x, una caída de alrededor del 10 % (menos tras comisiones) puede borrar el margen", "Pierde alrededor del 14,5 % del margen y sigue abierta", "Nada, mientras no venda"],
+        "why": "Con 10x, cada 1 % que se mueve el precio es alrededor de un 10 % de tu margen. Una caída de cerca del 10 % (menos si cuentas comisiones y margen de mantenimiento) agota el margen y el exchange cierra la posición por ti. Miles de ventas forzosas a la vez empujan además el precio aún más abajo: así se produce una cascada."
+      }
+    },
+    {
+      "id": "snb-franc-2015",
+      "date": "2015-01-15",
+      "lessons": ["stop-losses", "the-hidden-costs", "order-types"],
+      "answer": 1,
+      "sources": [
+        { "name": "Swiss National Bank press release, 15 January 2015: \"Swiss National Bank discontinues minimum exchange rate and lowers interest rate to –0.75%\"", "url": "https://www.snb.ch/en/publications/communication/press-releases/2015/pre_20150115" },
+        { "name": "swissinfo.ch: \"Swiss National Bank scraps exchange rate ceiling\"", "url": "https://www.swissinfo.ch/eng/euro-floor_swiss-national-bank-scraps-exchange-rate-ceiling/41217364" }
+      ],
+      "en": {
+        "title": "The Swiss franc shock of January 2015",
+        "situation": "Since 2011 the Swiss National Bank had kept the franc from getting stronger than 1.20 francs per euro. On 15 January 2015 it ended that minimum rate without warning. swissinfo.ch reported that the franc rose by almost 30% against the euro within minutes.",
+        "question": "Many traders had stop orders resting just past the old 1.20 level. What does an event like this teach about stops?",
+        "options": ["A stop guarantees you exit at exactly your stop price", "In a sudden jump, a stop becomes a market order and can be filled far beyond its price", "Stops are useless and should never be used"],
+        "why": "A stop order is triggered at your price but then fills at the next price available. When the market jumps with almost no buyers or sellers in between, that next price can be very far away (slippage). Stops still limit damage in normal markets; size your trade so a bad fill is survivable."
+      },
+      "es": {
+        "title": "El choque del franco suizo de enero de 2015",
+        "situation": "Desde 2011 el Banco Nacional Suizo impedía que el franco se apreciara por encima de 1,20 francos por euro. El 15 de enero de 2015 eliminó ese tipo mínimo sin avisar. swissinfo.ch informó de que el franco subió casi un 30 % frente al euro en cuestión de minutos.",
+        "question": "Muchos traders tenían órdenes stop justo pasado el antiguo nivel de 1,20. ¿Qué enseña un suceso así sobre los stops?",
+        "options": ["Un stop garantiza que sales exactamente a tu precio", "En un salto brusco, el stop se convierte en orden a mercado y puede ejecutarse muy lejos de su precio", "Los stops no sirven y nunca deberían usarse"],
+        "why": "Una orden stop se activa en tu precio, pero se ejecuta al siguiente precio disponible. Cuando el mercado salta casi sin compradores ni vendedores en medio, ese precio puede estar muy lejos (deslizamiento). En mercados normales los stops siguen limitando el daño; dimensiona la operación para poder sobrevivir a una mala ejecución."
+      }
+    },
+    {
+      "id": "usdc-svb-2023",
+      "date": "2023-03-11",
+      "lessons": ["defi-stablecoins-and-nfts", "where-you-trade"],
+      "answer": 2,
+      "sources": [
+        { "name": "CNBC: \"Stablecoin USDC breaks dollar peg after firm reveals it has $3.3 billion in SVB exposure\"", "url": "https://www.cnbc.com/2023/03/11/stablecoin-usdc-breaks-dollar-peg-after-firm-reveals-it-has-3point3-billion-in-svb-exposure.html" }
+      ],
+      "en": {
+        "title": "USDC loses its dollar peg after Silicon Valley Bank fails",
+        "situation": "In March 2023 Silicon Valley Bank collapsed. Circle, the company behind the USDC stablecoin, said $3.3 billion of its reserves were at that bank, about 8% of roughly $40 billion. CNBC reported that USDC, meant to be worth $1, fell under 87 cents (CoinDesk data).",
+        "question": "What does this show about holding a stablecoin?",
+        "options": ["A stablecoin is exactly the same as a dollar in an insured bank", "Its price can only move up", "It is only as safe as the reserves and banks behind it, so its price can slip below $1"],
+        "why": "A stablecoin is a promise by an issuer, backed by reserves held somewhere. If people doubt those reserves can be reached, the price can fall below $1. It is a lower-volatility tool, not a risk-free one."
+      },
+      "es": {
+        "title": "USDC pierde su paridad con el dólar tras la caída de Silicon Valley Bank",
+        "situation": "En marzo de 2023 quebró Silicon Valley Bank. Circle, la empresa detrás de la stablecoin USDC, dijo que 3.300 millones de dólares de sus reservas estaban en ese banco, alrededor del 8 % de unos 40.000 millones. CNBC informó de que USDC, que debe valer 1 $, cayó por debajo de 87 céntimos (datos de CoinDesk).",
+        "question": "¿Qué muestra esto sobre tener una stablecoin?",
+        "options": ["Una stablecoin es exactamente igual que un dólar en un banco con garantía de depósitos", "Su precio solo puede subir", "Es tan segura como las reservas y los bancos que la respaldan, así que su precio puede caer por debajo de 1 $"],
+        "why": "Una stablecoin es una promesa de un emisor, respaldada por reservas guardadas en algún sitio. Si la gente duda de que esas reservas estén disponibles, el precio puede caer por debajo de 1 $. Es una herramienta de baja volatilidad, no una sin riesgo."
+      }
+    },
+    {
+      "id": "ftx-2022",
+      "date": "2022-11-11",
+      "lessons": ["case-study-ftx-failure", "where-you-trade"],
+      "answer": 0,
+      "sources": [
+        { "name": "US Bankruptcy Court for the District of Delaware, In re FTX Trading Ltd., Case No. 22-11068", "url": "https://www.deb.uscourts.gov/" }
+      ],
+      "en": {
+        "title": "The FTX exchange files for bankruptcy",
+        "situation": "FTX Trading Ltd., then a large crypto exchange, and its sister trading firm Alameda Research filed for Chapter 11 bankruptcy protection in the US on 11 and 14 November 2022, according to the Delaware bankruptcy court's records.",
+        "question": "If you keep your coins on an exchange and it goes bankrupt, what is your position?",
+        "options": ["You are usually a creditor waiting in line, and may get back only part, after a long time", "Your coins are always returned within days", "The exchange's insurance always pays you in full"],
+        "why": "Coins on an exchange are, in practice, a claim on that company. In a bankruptcy customers can be unsecured creditors and may wait a long time and recover only part. That is why the course says: keep on an exchange only what you are actively trading."
+      },
+      "es": {
+        "title": "El exchange FTX se declara en quiebra",
+        "situation": "FTX Trading Ltd., entonces un gran exchange cripto, y su empresa hermana de trading Alameda Research solicitaron protección por quiebra (Chapter 11) en EE. UU. el 11 y el 14 de noviembre de 2022, según los registros del tribunal de quiebras de Delaware.",
+        "question": "Si guardas tus monedas en un exchange y quiebra, ¿en qué situación quedas?",
+        "options": ["Normalmente eres un acreedor que hace cola y puede recuperar solo una parte, tras mucho tiempo", "Tus monedas se devuelven siempre en unos días", "El seguro del exchange te paga siempre todo"],
+        "why": "Las monedas en un exchange son, en la práctica, un derecho frente a esa empresa. En una quiebra los clientes pueden ser acreedores sin garantía y esperar mucho para recuperar solo una parte. Por eso el curso dice: deja en un exchange solo lo que estés usando para operar."
+      }
+    },
+    {
+      "id": "terra-ust-2022",
+      "date": "2022-05-09",
+      "lessons": ["case-study-terra-ust-collapse", "staying-safe", "defi-stablecoins-and-nfts"],
+      "answer": 1,
+      "sources": [
+        { "name": "US SEC press release 2023-32: \"SEC Charges Terraform and CEO Do Kwon with Defrauding Investors in Crypto Schemes\"", "url": "https://www.sec.gov/news/press-release/2023-32" }
+      ],
+      "en": {
+        "title": "TerraUSD loses its peg",
+        "situation": "According to the US SEC, Terraform and its CEO marketed the UST stablecoin as \"yield-bearing\", advertised as paying as much as 20% interest through the Anchor Protocol. In May 2022 UST lost its peg to the dollar, and its price and that of its sister tokens fell close to zero.",
+        "question": "Before the collapse, which detail was the clearest warning sign?",
+        "options": ["The token had a lot of social-media attention", "A 'stable' dollar paying up to 20% a year with no clear source for that yield", "The price had been steady at $1 for a long time"],
+        "why": "Yield is the price of risk: someone has to pay it. A dollar-like token paying far above normal savings rates, with no clear source for the money, is a reason to ask hard questions before putting money in."
+      },
+      "es": {
+        "title": "TerraUSD pierde su paridad",
+        "situation": "Según la SEC de EE. UU., Terraform y su consejero delegado promocionaron la stablecoin UST como «con rendimiento», anunciando hasta un 20 % de interés a través de Anchor Protocol. En mayo de 2022 UST perdió su paridad con el dólar, y su precio y el de sus tokens hermanos cayeron casi a cero.",
+        "question": "Antes del colapso, ¿qué detalle era la señal de alarma más clara?",
+        "options": ["El token tenía mucha atención en redes sociales", "Un dólar «estable» que pagaba hasta un 20 % anual sin una fuente clara para ese rendimiento", "El precio llevaba mucho tiempo estable en 1 $"],
+        "why": "El rendimiento es el precio del riesgo: alguien tiene que pagarlo. Un token parecido al dólar que paga muy por encima del ahorro normal, sin una fuente clara de ese dinero, es motivo para hacer preguntas difíciles antes de meter dinero."
+      }
+    },
+    {
+      "id": "gamestop-2021",
+      "date": "2021-01-28",
+      "lessons": ["case-study-gamestop-squeeze", "fomo", "where-you-trade"],
+      "answer": 2,
+      "sources": [
+        { "name": "US SEC, Staff Report on Equity and Options Market Structure Conditions in Early 2021 (18 October 2021), announced in SEC press release 2021-212", "url": "https://www.sec.gov/news/press-release/2021-212" }
+      ],
+      "en": {
+        "title": "The GameStop squeeze, January 2021",
+        "situation": "The SEC staff report says that on 22 January 2021 GameStop (GME) rose from $43 to $72, a 71% rise in about three hours, and that in the last week of January several retail brokers temporarily stopped certain activity, such as opening new positions, in these stocks and options.",
+        "question": "Which lesson does the broker restriction teach most directly?",
+        "options": ["Brokers always let you trade whenever you want", "Big moves like this are easy to predict", "You may be unable to trade exactly when you most want to, so plan for it before you enter"],
+        "why": "Your broker or exchange is part of your risk. In extreme moments it can limit what you are allowed to do. A plan that only works if you can always click buy or sell when you want is a fragile plan."
+      },
+      "es": {
+        "title": "La subida de GameStop, enero de 2021",
+        "situation": "El informe del personal de la SEC dice que el 22 de enero de 2021 GameStop (GME) subió de 43 $ a 72 $, un 71 % en unas tres horas, y que en la última semana de enero varios brókeres minoristas pararon temporalmente ciertas operaciones, como abrir nuevas posiciones, en estas acciones y opciones.",
+        "question": "¿Qué lección enseña de forma más directa la restricción de los brókeres?",
+        "options": ["Los brókeres te dejan operar siempre que quieras", "Movimientos así son fáciles de predecir", "Puede que no puedas operar justo cuando más lo necesitas, así que planéalo antes de entrar"],
+        "why": "Tu bróker o exchange forma parte de tu riesgo. En momentos extremos puede limitar lo que puedes hacer. Un plan que solo funciona si siempre puedes pulsar comprar o vender cuando quieras es un plan frágil."
+      }
+    },
+    {
+      "id": "nvidia-deepseek-2025",
+      "date": "2025-01-27",
+      "lessons": ["diversification-and-correlation", "news-and-big-events", "narratives-and-hype-cycles"],
+      "answer": 0,
+      "sources": [
+        { "name": "Bloomberg: \"Nvidia's $589 Billion DeepSeek Rout Is Largest in Market History\"", "url": "https://www.bloomberg.com/news/articles/2025-01-27/asml-sinks-as-china-ai-startup-triggers-panic-in-tech-stocks" },
+        { "name": "Tom's Hardware: \"Nvidia loses $589 billion in market cap\"", "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-loses-usd589-billion-in-market-cap-broad-stock-plunge-triggered-by-deepseek-ai-release" }
+      ],
+      "en": {
+        "title": "Nvidia's record one-day loss after DeepSeek",
+        "situation": "On 27 January 2025, after the Chinese startup DeepSeek released an AI model, chip and AI-linked stocks fell together. Bloomberg reported that Nvidia lost about $589 billion in market value that day, the largest one-day loss for a company in US market history.",
+        "question": "Someone owned five different AI-chip stocks and felt diversified. What does that day show?",
+        "options": ["Holdings that share the same story can all fall together on one piece of news", "Five stocks always means five independent bets", "Large companies cannot fall sharply in a single day"],
+        "why": "Diversification only helps when holdings respond differently. Five stocks tied to the same theme are closer to one big bet. Correlation tends to rise exactly when news hits the shared story."
+      },
+      "es": {
+        "title": "La pérdida récord de Nvidia en un día tras DeepSeek",
+        "situation": "El 27 de enero de 2025, después de que la startup china DeepSeek publicara un modelo de IA, las acciones de chips y ligadas a la IA cayeron a la vez. Bloomberg informó de que Nvidia perdió unos 589.000 millones de dólares de valor de mercado ese día, la mayor pérdida en un día de una empresa en la historia del mercado de EE. UU.",
+        "question": "Alguien tenía cinco acciones distintas de chips de IA y se sentía diversificado. ¿Qué muestra aquel día?",
+        "options": ["Posiciones que comparten la misma historia pueden caer todas a la vez por una sola noticia", "Cinco acciones son siempre cinco apuestas independientes", "Las grandes empresas no pueden caer con fuerza en un solo día"],
+        "why": "Diversificar solo ayuda cuando las posiciones reaccionan de forma distinta. Cinco acciones ligadas al mismo tema se parecen más a una gran apuesta. La correlación suele subir justo cuando una noticia golpea esa historia común."
+      }
+    },
+    {
+      "id": "bybit-hack-2025",
+      "date": "2025-02-21",
+      "lessons": ["where-you-trade", "staying-safe"],
+      "answer": 1,
+      "sources": [
+        { "name": "FBI public service announcement I-022625-PSA (26 February 2025)", "url": "https://www.ic3.gov/PSA/2025/psa250226" }
+      ],
+      "en": {
+        "title": "The Bybit hack of February 2025",
+        "situation": "The FBI said North Korea (activity it calls \"TraderTraitor\") was responsible for stealing about $1.5 billion in virtual assets from the crypto exchange Bybit on or about 21 February 2025.",
+        "question": "What is the practical lesson for someone who keeps coins on an exchange?",
+        "options": ["Large exchanges cannot be hacked", "Even a large exchange is a target, so keep there only what you are actively trading", "Hacks only affect small tokens"],
+        "why": "Money on an exchange depends on that company's security and finances. Size does not remove the risk; it can make the exchange a bigger target. Limit what you leave there and learn how self-custody works before using it."
+      },
+      "es": {
+        "title": "El hackeo de Bybit de febrero de 2025",
+        "situation": "El FBI dijo que Corea del Norte (actividad que llama «TraderTraitor») fue responsable del robo de unos 1.500 millones de dólares en activos virtuales al exchange cripto Bybit, en torno al 21 de febrero de 2025.",
+        "question": "¿Cuál es la lección práctica para quien guarda monedas en un exchange?",
+        "options": ["Los grandes exchanges no se pueden hackear", "Incluso un gran exchange es un objetivo, así que deja ahí solo lo que estés usando para operar", "Los hackeos solo afectan a tokens pequeños"],
+        "why": "El dinero en un exchange depende de la seguridad y las finanzas de esa empresa. El tamaño no elimina el riesgo; puede convertirlo en un objetivo mayor. Limita lo que dejas ahí y aprende cómo funciona la autocustodia antes de usarla."
+      }
+    },
+    {
+      "id": "bitcoin-etf-approval-2024",
+      "date": "2024-01-10",
+      "lessons": ["news-and-big-events", "narratives-and-hype-cycles", "sentiment-and-market-cycles"],
+      "answer": 2,
+      "sources": [
+        { "name": "Nasdaq: \"Cryptos: Why Did Spot Bitcoin ETF Approval Cause Prices to Decline?\"", "url": "https://www.nasdaq.com/articles/cryptos:-why-did-spot-bitcoin-etf-approval-cause-prices-to-decline" },
+        { "name": "CNN: SEC approves bitcoin ETFs (10 January 2024)", "url": "https://amp.cnn.com/cnn/2024/01/10/markets/bitcoin-etf-sec" }
+      ],
+      "en": {
+        "title": "The spot bitcoin ETF approval, January 2024",
+        "situation": "After months of expectation, the US SEC approved the first spot bitcoin ETFs on 10 January 2024, and they began trading on 11 January. Nasdaq reports that bitcoin went above $49,000 on 11 January, its highest since December 2021, and that prices then fell after the ETFs began trading.",
+        "question": "Why can a long-awaited piece of good news be followed by a fall?",
+        "options": ["Good news always makes the price fall", "Approval of an ETF is bad news for bitcoin", "If most traders already expected it, much of it may already be in the price, and some buyers take profits"],
+        "why": "Markets react to what is new compared with what was expected. When everyone expects good news, many buy beforehand. Once it arrives, there is less new buying left and some take profits (\"buy the rumour, sell the news\"). This is a pattern, not a rule."
+      },
+      "es": {
+        "title": "La aprobación de los ETF de bitcoin al contado, enero de 2024",
+        "situation": "Tras meses de expectativa, la SEC de EE. UU. aprobó los primeros ETF de bitcoin al contado el 10 de enero de 2024, y empezaron a cotizar el 11 de enero. Nasdaq informa de que bitcoin superó los 49.000 $ el 11 de enero, su nivel más alto desde diciembre de 2021, y de que después los precios bajaron cuando los ETF empezaron a cotizar.",
+        "question": "¿Por qué una buena noticia muy esperada puede ir seguida de una caída?",
+        "options": ["Las buenas noticias siempre hacen caer el precio", "Aprobar un ETF es una mala noticia para bitcoin", "Si casi todos la esperaban, buena parte ya puede estar en el precio, y algunos compradores recogen beneficios"],
+        "why": "Los mercados reaccionan a lo que es nuevo frente a lo esperado. Cuando todos esperan una buena noticia, muchos compran antes. Cuando llega, queda menos compra nueva y algunos recogen beneficios («compra el rumor, vende la noticia»). Es un patrón, no una regla."
+      }
+    },
+    {
+      "id": "dash-for-cash-2020",
+      "date": "2020-03-18",
+      "lessons": ["case-study-march-2020", "diversification-and-correlation", "liquidity-why-a-price-really-moves"],
+      "answer": 0,
+      "sources": [
+        { "name": "US Treasury, Recent Disruptions and Potential Reforms in the U.S. Treasury Market: A Staff Progress Report", "url": "https://home.treasury.gov/" },
+        { "name": "President's Working Group on Financial Markets, Report on Options for Money Market Funds (December 2020)", "url": "https://home.treasury.gov/" }
+      ],
+      "en": {
+        "title": "The March 2020 \"dash for cash\"",
+        "situation": "Official US reports describe March 2020 as a \"dash for cash\": many investors tried to raise cash at the same time and sold even very safe assets. A US Treasury staff report says the market for US government bonds, normally the deepest in the world, was significantly disrupted. On 18 March 2020 the Federal Reserve stepped in with emergency support.",
+        "question": "What does this teach about diversification in a panic?",
+        "options": ["Assets that usually move differently can all fall together when everyone needs cash", "Government bonds can never be hard to sell", "In a panic, diversification always protects you fully"],
+        "why": "In calm times assets move in their own ways. In a rush for cash people sell whatever they can, so correlations jump towards one. Diversification still helps over time, but it is weakest in exactly the moments you most want it."
+      },
+      "es": {
+        "title": "La «carrera por el efectivo» de marzo de 2020",
+        "situation": "Informes oficiales de EE. UU. describen marzo de 2020 como una «carrera por el efectivo»: muchos inversores intentaron conseguir liquidez a la vez y vendieron incluso activos muy seguros. Un informe del personal del Tesoro de EE. UU. dice que el mercado de bonos del Gobierno, normalmente el más profundo del mundo, sufrió graves alteraciones. El 18 de marzo de 2020 la Reserva Federal intervino con apoyo de emergencia.",
+        "question": "¿Qué enseña esto sobre la diversificación en un pánico?",
+        "options": ["Activos que suelen moverse distinto pueden caer todos a la vez cuando todo el mundo necesita efectivo", "Los bonos del Gobierno nunca pueden ser difíciles de vender", "En un pánico, diversificar siempre te protege del todo"],
+        "why": "En épocas tranquilas los activos se mueven a su manera. En una carrera por el efectivo la gente vende lo que puede, así que las correlaciones se disparan hacia uno. Diversificar sigue ayudando con el tiempo, pero es más débil justo cuando más lo necesitas."
+      }
+    }
+  ]
+}
