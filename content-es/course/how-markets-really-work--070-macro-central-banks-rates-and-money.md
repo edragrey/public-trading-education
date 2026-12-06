@@ -33,6 +33,28 @@ Los bancos centrales también pueden cambiar cuánto dinero hay en el sistema:
 
 Cuando se dice «la liquidez global sube», normalmente significa que hay más dinero buscando dónde ir. Muchos traders piensan que ayuda a los activos de riesgo, pero es una **tendencia, no una garantía**.
 
+```viz
+{
+ "type": "logos",
+ "alt": "fed seal",
+ "caption": "El sello del Sistema de la Reserva Federal de EE. UU., el banco central del gráfico de abajo. Se muestra solo para identificarlo: no significa que la Fed respalde este curso.",
+ "items": [
+  {
+   "name": "Reserva Federal",
+   "src": "/visuals/fed-seal.webp",
+   "width": 40,
+   "height": 40,
+   "credit": {
+    "text": "Gobierno de EE. UU., vía Wikimedia Commons",
+    "licence": "Dominio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Reserve_System.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  }
+ ]
+}
+```
+
 ## La Reserva Federal de EE. UU., en concreto
 
 El banco central de EE. UU. es la **Reserva Federal** (la Fed). Su comité que fija los tipos, el **FOMC**, se reúne unas ocho veces al año. Cada reunión termina con tres cosas que los mercados leen con lupa:

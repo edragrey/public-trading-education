@@ -9,6 +9,52 @@ needs: where-you-trade
 
 Third case study. For this one we rely on a US bankruptcy court record, which is a primary source.
 
+```viz
+{
+ "type": "logos",
+ "alt": "logos FTX Alameda SEC",
+ "caption": "The companies and the regulator in this story. Logos are trademarks of their owners and shown only to identify them; the seal does not mean the SEC endorses this course.",
+ "items": [
+  {
+   "name": "FTX",
+   "src": "/visuals/ftx-logo.svg",
+   "width": 130,
+   "height": 40,
+   "credit": {
+    "text": "Wikimedia Commons",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:FTX_logo.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  },
+  {
+   "name": "Alameda Research",
+   "src": "/visuals/alameda-research-logo.svg",
+   "width": 216,
+   "height": 40,
+   "credit": {
+    "text": "Wikimedia Commons",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Alameda_Research_logo.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  },
+  {
+   "name": "SEC",
+   "src": "/visuals/sec-seal.webp",
+   "width": 40,
+   "height": 40,
+   "credit": {
+    "text": "U.S. Government, via Wikimedia Commons",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Securities_and_Exchange_Commission.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  }
+ ]
+}
+```
+
 ## What happened
 
 **FTX Trading Ltd.**, a large crypto exchange, and its sister trading firm **Alameda Research Ltd.** filed voluntary petitions for protection under **Chapter 11** of the US bankruptcy code on **11 and 14 November 2022**. The US Bankruptcy Court for the District of Delaware lists these dates in its opinions.

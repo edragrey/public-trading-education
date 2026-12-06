@@ -33,6 +33,28 @@ Central banks can also change how much money is in the system:
 
 When people say "global liquidity is rising", they usually mean there is more money around looking for a home. Many traders think this helps risky assets, but it is a **tendency, not a guarantee**.
 
+```viz
+{
+ "type": "logos",
+ "alt": "fed seal",
+ "caption": "The seal of the US Federal Reserve System, the central bank in the chart below. Shown only to identify it: it does not mean the Fed endorses this course.",
+ "items": [
+  {
+   "name": "Federal Reserve",
+   "src": "/visuals/fed-seal.webp",
+   "width": 40,
+   "height": 40,
+   "credit": {
+    "text": "U.S. Government, via Wikimedia Commons",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Reserve_System.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  }
+ ]
+}
+```
+
 ## The US Federal Reserve, concretely
 
 The US central bank is the **Federal Reserve** (the Fed). Its rate-setting committee, the **FOMC**, meets about eight times a year. Each meeting ends with three things markets read closely:

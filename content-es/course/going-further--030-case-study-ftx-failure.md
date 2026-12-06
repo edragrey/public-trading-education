@@ -9,6 +9,52 @@ needs: where-you-trade
 
 Tercer caso práctico. Para este nos apoyamos en un expediente de un tribunal de quiebras de EE. UU., que es una fuente primaria.
 
+```viz
+{
+ "type": "logos",
+ "alt": "logos FTX Alameda SEC",
+ "caption": "Las empresas y el regulador de esta historia. Los logotipos son marcas de sus dueños y se muestran solo para identificarlos; el sello no significa que la SEC respalde este curso.",
+ "items": [
+  {
+   "name": "FTX",
+   "src": "/visuals/ftx-logo.svg",
+   "width": 130,
+   "height": 40,
+   "credit": {
+    "text": "Wikimedia Commons",
+    "licence": "Dominio público",
+    "url": "https://commons.wikimedia.org/wiki/File:FTX_logo.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  },
+  {
+   "name": "Alameda Research",
+   "src": "/visuals/alameda-research-logo.svg",
+   "width": 216,
+   "height": 40,
+   "credit": {
+    "text": "Wikimedia Commons",
+    "licence": "Dominio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Alameda_Research_logo.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  },
+  {
+   "name": "SEC (regulador de valores de EE. UU.)",
+   "src": "/visuals/sec-seal.webp",
+   "width": 40,
+   "height": 40,
+   "credit": {
+    "text": "Gobierno de EE. UU., vía Wikimedia Commons",
+    "licence": "Dominio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Securities_and_Exchange_Commission.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  }
+ ]
+}
+```
+
 ## Qué ocurrió
 
 **FTX Trading Ltd.**, un gran exchange de cripto, y su empresa hermana de trading **Alameda Research Ltd.** presentaron peticiones voluntarias de protección bajo el **Capítulo 11** del código de quiebras de EE. UU. los **11 y 14 de noviembre de 2022**. El Tribunal de Quiebras de EE. UU. para el Distrito de Delaware recoge estas fechas en sus dictámenes.

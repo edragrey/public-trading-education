@@ -59,6 +59,7 @@
 .viz-logo-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: center; }
 .viz-logo-row li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); }
 .viz-logo-row img { height: 40px; width: auto; background: #fff; border-radius: 8px; padding: 6px; }
+.viz-logo-chip { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid var(--line, #d9dde3); border-radius: 8px; font-weight: 600; color: var(--ink); font-size: .95rem; }
 .viz-credits { margin: 8px 0 0; padding: 0; list-style: none; font-size: .8rem; color: var(--muted); }
 
 /* ---------- animation (only when visuals.js adds .viz-armed; plays once on .is-on) ---------- */
