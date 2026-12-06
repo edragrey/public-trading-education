@@ -38,7 +38,7 @@ Si arriesgas 20 $ (la lección del 1 %), una operación 2:1 aspira a ganar 40 $.
  "alt": "Gráfico de la operación hipotética: entrada en 50 $, stop en 47,50 $ (2,50 $ por debajo) y objetivo en 55 $ (5 $ por encima). La recompensa es el doble del riesgo: 2 a 1.",
  "y": {
   "min": 46,
-  "max": 56.5,
+  "max": 56,
   "unit": "$",
   "ticks": 6
  },

@@ -38,10 +38,10 @@ Tu pronóstico fue correcto. Tu operación perdió dinero.
  "title": "Pronóstico acertado, operación perdedora",
  "alt": "Animación del ejemplo hipotético: compras a 100 $ con la vista puesta en 150 $. El precio cae a 65 $ y vendes, una pérdida del 35 %. Después una línea discontinua muestra el precio subiendo hasta 150 $ sin ti.",
  "y": {
-  "min": 50,
+  "min": 40,
   "max": 160,
   "unit": "$",
-  "ticks": 6
+  "ticks": 4
  },
  "levels": [
   {

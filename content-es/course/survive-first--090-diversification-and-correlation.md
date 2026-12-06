@@ -39,7 +39,7 @@ La idea es simple, pero esconde una trampa: **cinco posiciones con alta correlac
  "yLabel": "Inicio = 100",
  "y": {
   "min": 65,
-  "max": 105,
+  "max": 112,
   "ticks": 5
  },
  "levels": [
@@ -65,7 +65,7 @@ La idea es simple, pero esconde una trampa: **cinco posiciones con alta correlac
    "rebase": true,
    "tone": "blue",
    "end": "SOL",
-   "endDy": -2
+   "endDy": -8
   },
   {
    "kind": "line",
@@ -74,7 +74,7 @@ La idea es simple, pero esconde una trampa: **cinco posiciones con alta correlac
    "rebase": true,
    "tone": "ink",
    "end": "BTC",
-   "endDy": -12
+   "endDy": 8
   }
  ],
  "caption": "Tener las tres no habría repartido el riesgo ese mes: bitcoin −24 %, ether −27 %, solana −23 %. Tres posiciones se comportaron como una.",

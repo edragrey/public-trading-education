@@ -38,7 +38,7 @@ If you're risking $20 (the 1% lesson), a 2:1 trade aims to make $40.
  "alt": "Chart of the hypothetical trade: entry at $50, stop at $47.50 ($2.50 below) and target at $55 ($5 above). The reward is twice the risk: 2 to 1.",
  "y": {
   "min": 46,
-  "max": 56.5,
+  "max": 56,
   "unit": "$",
   "ticks": 6
  },

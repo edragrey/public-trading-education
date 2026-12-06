@@ -38,10 +38,10 @@ Your forecast was right. Your trade lost money.
  "title": "Right forecast, losing trade",
  "alt": "Animation of the hypothetical example: you buy at $100 aiming for $150. The price falls to $65 and you sell, a loss of 35%. Then a dashed line shows the price climbing all the way to $150 without you.",
  "y": {
-  "min": 50,
+  "min": 40,
   "max": 160,
   "unit": "$",
-  "ticks": 6
+  "ticks": 4
  },
  "levels": [
   {

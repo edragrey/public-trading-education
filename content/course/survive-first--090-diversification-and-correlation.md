@@ -39,7 +39,7 @@ The idea is simple, but it hides a trap: **five positions with high correlation 
  "yLabel": "Start = 100",
  "y": {
   "min": 65,
-  "max": 105,
+  "max": 112,
   "ticks": 5
  },
  "levels": [
@@ -65,7 +65,7 @@ The idea is simple, but it hides a trap: **five positions with high correlation 
    "rebase": true,
    "tone": "blue",
    "end": "SOL",
-   "endDy": -2
+   "endDy": -8
   },
   {
    "kind": "line",
@@ -74,7 +74,7 @@ The idea is simple, but it hides a trap: **five positions with high correlation 
    "rebase": true,
    "tone": "ink",
    "end": "BTC",
-   "endDy": -12
+   "endDy": 8
   }
  ],
  "caption": "Holding all three would not have spread the risk that month: Bitcoin −24%, Ether −27%, Solana −23%. Three positions behaved like one.",
