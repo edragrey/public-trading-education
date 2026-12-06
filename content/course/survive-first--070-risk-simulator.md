@@ -31,6 +31,44 @@ You've met win rate, reward-to-risk, expectancy and losing streaks one at a time
 3. **Double the risk per trade.** Change 1% to 2%. The average result grows, and so does the damage of the bad streak. Compare with the losing streak calculator.
 4. **Make the edge zero or negative.** Set win rate 40% and reward 1. Costs make it worse. This is what "no edge" looks like.
 
+```viz
+{
+ "type": "bars",
+ "title": "Expectancy per trade, before costs",
+ "alt": "Bar chart of expectancy per trade: 45% wins with reward 2 gives +0.35R; 70% wins with reward 0.5 gives +0.05R; 30% wins with reward 3 gives +0.2R; 40% wins with reward 1 gives minus 0.2R.",
+ "rows": [
+  {
+   "label": "45% wins, reward 2",
+   "value": 0.35,
+   "text": "+0.35R",
+   "tone": "gain"
+  },
+  {
+   "label": "70% wins, reward 0.5",
+   "value": 0.05,
+   "text": "+0.05R",
+   "tone": "gain"
+  },
+  {
+   "label": "30% wins, reward 3",
+   "value": 0.2,
+   "text": "+0.2R",
+   "tone": "gain"
+  },
+  {
+   "label": "40% wins, reward 1",
+   "value": -0.2,
+   "text": "−0.2R",
+   "tone": "loss"
+  }
+ ],
+ "caption": "The four experiments from the list above. Expectancy = win rate × reward − loss rate × 1R. The 70% setup is barely above zero: fees would push it below.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## What the calculator can't tell you
 
 - Your real win rate and reward are **unknown** until you have many trades. Early numbers are noisy.

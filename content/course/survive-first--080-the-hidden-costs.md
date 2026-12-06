@@ -49,6 +49,33 @@ On a $2,000 account, $400 a month is **20%** of your money, gone before a single
   <p class="calc-out">Fees cost me about <strong data-out="month">$100</strong> a month. That's <b data-out="pct">5%</b> of my account.</p>
 </div>
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "title": "Monthly fees on $1,000 trades at 0.1% each way",
+ "alt": "Bar chart: 10 round trips a month cost about $20 in fees, 50 cost about $100, 200 cost about $400.",
+ "rows": [
+  {
+   "label": "10 round trips a month",
+   "value": -20
+  },
+  {
+   "label": "50 round trips a month",
+   "value": -100
+  },
+  {
+   "label": "200 round trips a month",
+   "value": -400
+  }
+ ],
+ "caption": "On a $2,000 account, 200 round trips a month cost **−$400**: 20% of the money, before any trade is right or wrong. Spread, slippage and funding come on top.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Leverage makes fees bigger
 
 With leverage, fees are charged on the **whole position**, not just your margin. A $100 margin at 10x is a $1,000 position, so you pay fees on $1,000. The fee feels like 1% of your own money instead of 0.1%.

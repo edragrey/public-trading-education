@@ -62,6 +62,29 @@
 .viz-logo-chip { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid var(--line, #d9dde3); border-radius: 8px; font-weight: 600; color: var(--ink); font-size: .95rem; }
 .viz-credits { margin: 8px 0 0; padding: 0; list-style: none; font-size: .8rem; color: var(--muted); }
 
+/* flow cards */
+.viz-flowrow { display: flex; align-items: stretch; gap: 0; }
+.viz-flowrow.is-compare { gap: 12px; }
+.viz-flow-item { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding: 10px 12px; background: var(--bg, transparent); }
+.viz-flow-item.t-gain { border-left-color: var(--gain); } .viz-flow-item.t-loss { border-left-color: var(--loss); } .viz-flow-item.t-blue { border-left-color: var(--viz-blue); } .viz-flow-item.t-ink { border-left-color: var(--ink); }
+.viz-flow-label { display: block; font: 600 .72rem var(--sans); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); margin-bottom: 2px; }
+.viz-flow-item.t-gain .viz-flow-label { color: var(--gain); } .viz-flow-item.t-loss .viz-flow-label { color: var(--loss); } .viz-flow-item.t-blue .viz-flow-label { color: var(--viz-blue); }
+.viz-flow-title { margin: 0; font: 600 .98rem/1.3 var(--sans); color: var(--ink); }
+.viz-flow-text { margin: 4px 0 0; font-size: .88rem; line-height: 1.4; color: var(--muted); }
+.viz-flow-arrow { flex: 0 0 22px; align-self: center; height: 2px; background: var(--muted); position: relative; margin: 0 4px; opacity: .8; }
+.viz-flow-arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--muted); border-right: 0; }
+@media (max-width: 700px) {
+  .viz-flowrow.has-arrows { flex-direction: column; }
+  .viz-flowrow.has-arrows .viz-flow-item { flex-basis: auto; }
+  .viz-flowrow.has-arrows .viz-flow-arrow { flex: 0 0 18px; width: 2px; height: auto; align-self: center; margin: 3px 0; }
+  .viz-flowrow.has-arrows .viz-flow-arrow::after { right: auto; top: auto; bottom: -1px; left: -4px; border: 5px solid transparent; border-top: 7px solid var(--muted); border-bottom: 0; }
+}
+.viz-flowrow.is-long { flex-direction: column; }
+.viz-flowrow.is-long .viz-flow-item { flex-basis: auto; }
+.viz-flowrow.is-long .viz-flow-arrow { flex: 0 0 18px; width: 2px; height: auto; align-self: center; margin: 3px 0; }
+.viz-flowrow.is-long .viz-flow-arrow::after { right: auto; top: auto; bottom: -1px; left: -4px; border: 5px solid transparent; border-top: 7px solid var(--muted); border-bottom: 0; }
+@media (max-width: 560px) { .viz-flowrow.is-compare { flex-direction: column; } }
+
 /* ---------- animation (only when visuals.js adds .viz-armed; plays once on .is-on) ---------- */
 .viz:not(.viz-armed) .only { display: none; }
 .viz-armed .s1, .viz-armed .s2, .viz-armed .s3, .viz-armed .s4, .viz-armed .s5, .viz-armed .s6, .viz-armed .s7, .viz-armed .s8 { opacity: 0; }
@@ -81,7 +104,9 @@
 .viz-armed.is-on .draw { animation: viz-draw calc(var(--viz-step) * .85) ease-in-out calc(var(--n) * var(--viz-step)) both; }
 .viz-armed.is-on .viz-row .grow-l, .viz-armed.is-on .viz-row .grow-r { animation: viz-grow-l .9s ease-out calc(var(--n) * var(--viz-step) + .1s) both; }
 .viz-armed.is-on .viz-steps li { animation: viz-note .5s ease calc(var(--n) * var(--viz-step)) both; }
-.viz-pairs { --viz-step: .9s; }
+.viz-pairs, .viz-bars { --viz-step: .9s; }
+.viz-flow { --viz-step: 1.6s; }
+.viz-bar.t-blue { fill: var(--viz-blue); } .viz-bar.t-ink, .viz-bar.t-muted { fill: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .viz-armed * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
   .viz-armed .only { display: none; }

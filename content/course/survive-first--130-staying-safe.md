@@ -18,6 +18,23 @@ Surviving isn't only about bad trades. A lot of beginners lose money to scams, f
 
 **Two-factor authentication (2FA)** is a second check when you log in, like a code from an app on your phone, on top of your password.
 
+```viz
+{
+ "type": "image",
+ "kind": "source",
+ "src": "/visuals/ftc-crypto-scams-page.webp",
+ "width": 720,
+ "height": 448,
+ "alt": "Screenshot of the US Federal Trade Commission consumer page What To Know About Cryptocurrency and Scams, with links to how to avoid and how to report crypto scams.",
+ "caption": "An official guide worth reading once: the US Federal Trade Commission's page on crypto scams. It has a Spanish version too.",
+ "credit": {
+  "text": "U.S. Federal Trade Commission, Consumer Advice. Screenshot taken 6 Dec 2026.",
+  "licence": "Public domain (work of the US federal government)",
+  "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
+ }
+}
+```
+
 ## Red flags
 
 If you see any of these, slow down:
@@ -36,6 +53,36 @@ If you see any of these, slow down:
 - **Pump and dumps.** A group buys a small coin, hypes it loudly, then sells to the people who rushed in.
 - **Fake websites and apps.** A copy of a real exchange site with one letter changed in the address.
 - **Romance and "friend" scams.** A slow-building relationship that ends with an "investment opportunity".
+
+```viz
+{
+ "type": "flow",
+ "title": "How a fake-support scam works",
+ "items": [
+  {
+   "title": "You post a problem online",
+   "text": "A failed withdrawal, a stuck payment.",
+   "tone": "ink"
+  },
+  {
+   "title": "“Support” messages you first",
+   "text": "Real support never contacts you first.",
+   "tone": "ink"
+  },
+  {
+   "title": "They send a link",
+   "text": "A copy of a real site, one letter changed.",
+   "tone": "ink"
+  },
+  {
+   "title": "Your login or seed phrase is gone",
+   "text": "Whoever has it controls the money.",
+   "tone": "loss"
+  }
+ ],
+ "caption": "Break the chain at any step: never click links in messages, and never type your seed phrase anywhere except your own wallet."
+}
+```
 
 ## Hype isn't a scam, but it can still hurt
 

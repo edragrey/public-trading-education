@@ -51,6 +51,37 @@ Un stop cercano permite una operación mayor. Un stop amplio obliga a una menor.
   <p class="calc-verdict" data-out="verdict"></p>
 </div>
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "title": "El mismo riesgo de 20 $, distintos tamaños de posición",
+ "alt": "Gráfico de barras: con un riesgo de 20 $, un stop a un 2 % permite una posición de 1000 $, a un 5 % permite 400 $, a un 10 % permite 200 $ y a un 20 % permite 100 $.",
+ "rows": [
+  {
+   "label": "Stop a un 2 %",
+   "value": 1000
+  },
+  {
+   "label": "Stop a un 5 %",
+   "value": 400
+  },
+  {
+   "label": "Stop a un 10 %",
+   "value": 200
+  },
+  {
+   "label": "Stop a un 20 %",
+   "value": 100
+  }
+ ],
+ "caption": "Cuanto más lejos el stop, más pequeña la operación. Si salta cualquiera de estos stops, la pérdida es la misma: **−20 $**.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Cuando la respuesta es «demasiado grande»
 
 A veces la cuenta da una posición mayor que toda tu cuenta. Con una cuenta de 2.000 $, un riesgo de 20 $ y un stop del 0,5 %, la cuenta dice 4.000 $.

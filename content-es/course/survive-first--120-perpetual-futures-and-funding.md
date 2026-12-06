@@ -32,6 +32,29 @@ El **margen** es el dinero que pones para abrir la posición.
 
 Los principiantes suelen estar más seguros con el aislado, porque la pérdida queda limitada a lo que eligieron.
 
+```viz
+{
+ "type": "flow",
+ "arrows": false,
+ "title": "Quién paga a quién",
+ "items": [
+  {
+   "label": "Financiación positiva",
+   "tone": "gain",
+   "title": "Los largos pagan a los cortos",
+   "text": "Habitual cuando la mayoría apuesta a que sube."
+  },
+  {
+   "label": "Financiación negativa",
+   "tone": "loss",
+   "title": "Los cortos pagan a los largos",
+   "text": "Habitual cuando la mayoría apuesta a que baja."
+  }
+ ],
+ "caption": "El pago va de unos traders a otros, a menudo cada 8 horas, mientras la posición siga abierta."
+}
+```
+
 ## Financiación
 
 Un perp puede alejarse del precio real. Para mantenerlo cerca, los largos y los cortos se pagan entre sí un pequeño pago periódico llamado **tasa de financiación** (funding rate), a menudo cada pocas horas.
@@ -42,6 +65,38 @@ Un perp puede alejarse del precio real. Para mantenerlo cerca, los largos y los 
 Parece pequeña. Pero en una posición apalancada mantenida durante días, se acumula. Comprueba la tasa antes de mantener.
 
 > **Ejemplo hipotético.** Una posición de 1.000 $ con una financiación del 0,01 % cada 8 horas cuesta unos 0,10 $ cada 8 horas, o unos 0,30 $ al día. Con esa tasa es minúscula, y mucho mayor si la tasa es alta o la posición es grande.
+
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "dec": 2,
+ "title": "Financiación de una posición de 1000 $ al 0,01 % cada 8 horas",
+ "alt": "Gráfico de barras de la financiación pagada: unos 0,10 $ cada 8 horas, 0,30 $ al día, 2,10 $ a la semana y 9 $ en 30 días.",
+ "rows": [
+  {
+   "label": "Cada 8 horas",
+   "value": -0.1
+  },
+  {
+   "label": "Un día",
+   "value": -0.3
+  },
+  {
+   "label": "Una semana",
+   "value": -2.1
+  },
+  {
+   "label": "30 días",
+   "value": -9
+  }
+ ],
+ "caption": "Poco a este ritmo. Con una tasa diez veces mayor, o una posición diez veces mayor, multiplica por diez.",
+ "provenance": {
+  "math": true
+ }
+}
+```
 
 ## Otros costes y riesgos
 

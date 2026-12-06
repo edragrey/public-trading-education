@@ -32,6 +32,29 @@ Because they're usually traded with leverage, small price moves become large gai
 
 Beginners are usually safer with isolated, because the loss is capped at what they chose.
 
+```viz
+{
+ "type": "flow",
+ "arrows": false,
+ "title": "Who pays whom",
+ "items": [
+  {
+   "label": "Positive funding",
+   "tone": "gain",
+   "title": "Longs pay shorts",
+   "text": "Common when most traders are betting on a rise."
+  },
+  {
+   "label": "Negative funding",
+   "tone": "loss",
+   "title": "Shorts pay longs",
+   "text": "Common when most traders are betting on a fall."
+  }
+ ],
+ "caption": "The payment goes between traders, often every 8 hours, for as long as the position is open."
+}
+```
+
 ## Funding
 
 A perp can drift away from the real price. To keep it close, longs and shorts pay each other a small regular payment called the **funding rate**, often every few hours.
@@ -42,6 +65,38 @@ A perp can drift away from the real price. To keep it close, longs and shorts pa
 It looks small. But on a leveraged position held for days, it adds up. Check the rate before holding.
 
 > **Hypothetical example.** A position of $1,000 with funding of 0.01% every 8 hours costs about $0.10 per 8 hours, or about $0.30 a day. It's tiny at that rate, and much bigger if the rate is high or the position is large.
+
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "dec": 2,
+ "title": "Funding on a $1,000 position at 0.01% every 8 hours",
+ "alt": "Bar chart of funding paid: about $0.10 every 8 hours, $0.30 a day, $2.10 a week and $9 over 30 days.",
+ "rows": [
+  {
+   "label": "Every 8 hours",
+   "value": -0.1
+  },
+  {
+   "label": "A day",
+   "value": -0.3
+  },
+  {
+   "label": "A week",
+   "value": -2.1
+  },
+  {
+   "label": "30 days",
+   "value": -9
+  }
+ ],
+ "caption": "Small at this rate. At ten times the rate, or ten times the position, multiply by ten.",
+ "provenance": {
+  "math": true
+ }
+}
+```
 
 ## Other costs and risks
 
