@@ -49,6 +49,33 @@ En una cuenta de 2.000 $, 400 $ al mes son el **20 %** de tu dinero, perdido ant
   <p class="calc-out">Las comisiones me cuestan unos <strong data-out="month">$100</strong> al mes. Eso es el <b data-out="pct">5%</b> de mi cuenta.</p>
 </div>
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "title": "Comisiones al mes con operaciones de 1000 $ al 0,1 % por lado",
+ "alt": "Gráfico de barras: 10 operaciones completas al mes cuestan unos 20 $ de comisiones, 50 cuestan unos 100 $, 200 cuestan unos 400 $.",
+ "rows": [
+  {
+   "label": "10 operaciones completas al mes",
+   "value": -20
+  },
+  {
+   "label": "50 operaciones completas al mes",
+   "value": -100
+  },
+  {
+   "label": "200 operaciones completas al mes",
+   "value": -400
+  }
+ ],
+ "caption": "En una cuenta de 2000 $, 200 operaciones completas al mes cuestan **−400 $**: el 20 % del dinero, antes de acertar o fallar una sola operación. El diferencial, el deslizamiento y la financiación van aparte.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## El apalancamiento hace mayores las comisiones
 
 Con apalancamiento, las comisiones se cobran sobre la **posición completa**, no solo sobre tu margen. Un margen de 100 $ a 10x es una posición de 1.000 $, así que pagas comisiones sobre 1.000 $. La comisión se siente como el 1 % de tu propio dinero en lugar del 0,1 %.

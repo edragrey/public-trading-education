@@ -31,6 +31,44 @@ Has conocido la tasa de acierto, la relación beneficio-riesgo, la expectativa y
 3. **Duplica el riesgo por operación.** Cambia el 1 % por el 2 %. El resultado medio crece, y también el daño de la mala racha. Compara con la calculadora de rachas perdedoras.
 4. **Haz que la ventaja sea cero o negativa.** Pon una tasa de acierto del 40 % y una ganancia de 1. Los costes lo empeoran. Así es una «ausencia de ventaja».
 
+```viz
+{
+ "type": "bars",
+ "title": "Expectativa por operación, antes de costes",
+ "alt": "Gráfico de barras de la expectativa por operación: 45 % de aciertos con recompensa 2 da +0,35R; 70 % con recompensa 0,5 da +0,05R; 30 % con recompensa 3 da +0,2R; 40 % con recompensa 1 da menos 0,2R.",
+ "rows": [
+  {
+   "label": "45 % aciertos, recompensa 2",
+   "value": 0.35,
+   "text": "+0,35R",
+   "tone": "gain"
+  },
+  {
+   "label": "70 % aciertos, recompensa 0,5",
+   "value": 0.05,
+   "text": "+0,05R",
+   "tone": "gain"
+  },
+  {
+   "label": "30 % aciertos, recompensa 3",
+   "value": 0.2,
+   "text": "+0,2R",
+   "tone": "gain"
+  },
+  {
+   "label": "40 % aciertos, recompensa 1",
+   "value": -0.2,
+   "text": "−0,2R",
+   "tone": "loss"
+  }
+ ],
+ "caption": "Los cuatro experimentos de la lista de arriba. Expectativa = aciertos × recompensa − fallos × 1R. La de 70 % apenas pasa de cero: las comisiones la dejarían por debajo.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Lo que la calculadora no puede decirte
 
 - Tu tasa de acierto y tu ganancia reales son **desconocidas** hasta que tengas muchas operaciones. Los primeros números son ruidosos.

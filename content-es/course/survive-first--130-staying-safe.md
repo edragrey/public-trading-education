@@ -18,6 +18,23 @@ La **frase semilla** (o frase de recuperación) es la lista de 12 o 24 palabras 
 
 La **autenticación en dos pasos (2FA)** es una segunda comprobación al iniciar sesión, como un código de una aplicación en tu teléfono, además de tu contraseña.
 
+```viz
+{
+ "type": "image",
+ "kind": "source",
+ "src": "/visuals/ftc-crypto-scams-page.webp",
+ "width": 720,
+ "height": 448,
+ "alt": "Captura de la página de consumo de la Comisión Federal de Comercio de EE. UU. What To Know About Cryptocurrency and Scams, con enlaces sobre cómo evitar y denunciar estafas con criptomonedas.",
+ "caption": "Una guía oficial que merece una lectura: la página de la Comisión Federal de Comercio de EE. UU. sobre estafas con cripto. Tiene versión en español.",
+ "credit": {
+  "text": "Comisión Federal de Comercio de EE. UU., Consumer Advice. Captura tomada el 6 dic 2026.",
+  "licence": "Dominio público (obra del Gobierno federal de EE. UU.)",
+  "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
+ }
+}
+```
+
 ## Señales de alerta
 
 Si ves cualquiera de estas, frena:
@@ -36,6 +53,36 @@ Si ves cualquiera de estas, frena:
 - **Pump and dump.** Un grupo compra una moneda pequeña, la promociona a gritos y después vende a quienes se lanzaron.
 - **Webs y aplicaciones falsas.** Una copia de la web de un exchange real con una letra cambiada en la dirección.
 - **Estafas románticas y de «amistad».** Una relación que se construye despacio y termina con una «oportunidad de inversión».
+
+```viz
+{
+ "type": "flow",
+ "title": "Cómo funciona una estafa de falso soporte",
+ "items": [
+  {
+   "title": "Publicas un problema en internet",
+   "text": "Una retirada fallida, un pago atascado.",
+   "tone": "ink"
+  },
+  {
+   "title": "El «soporte» te escribe primero",
+   "text": "El soporte real nunca te escribe primero.",
+   "tone": "ink"
+  },
+  {
+   "title": "Te envían un enlace",
+   "text": "Una copia de una web real con una letra cambiada.",
+   "tone": "ink"
+  },
+  {
+   "title": "Pierdes tu acceso o tu frase semilla",
+   "text": "Quien la tiene controla el dinero.",
+   "tone": "loss"
+  }
+ ],
+ "caption": "Rompe la cadena en cualquier paso: no pulses enlaces de mensajes y no escribas tu frase semilla en ningún sitio salvo en tu propia cartera."
+}
+```
 
 ## El humo no es una estafa, pero aun así puede doler
 

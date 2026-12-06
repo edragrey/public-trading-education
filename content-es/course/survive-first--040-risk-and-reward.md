@@ -28,6 +28,70 @@ La **relación beneficio-riesgo** es cuánto podrías ganar comparado con cuánt
 
 Si arriesgas 20 $ (la lección del 1 %), una operación 2:1 aspira a ganar 40 $.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Entrada, stop y objetivo, fijados antes de comprar",
+ "alt": "Gráfico de la operación hipotética: entrada en 50 $, stop en 47,50 $ (2,50 $ por debajo) y objetivo en 55 $ (5 $ por encima). La recompensa es el doble del riesgo: 2 a 1.",
+ "y": {
+  "min": 46,
+  "max": 56.5,
+  "unit": "$",
+  "ticks": 6
+ },
+ "levels": [
+  {
+   "y": 55,
+   "tone": "gain",
+   "label": "Objetivo 55 $: +5 $ por moneda",
+   "align": "left"
+  },
+  {
+   "y": 50,
+   "tone": "blue",
+   "label": "Compras: 50 $",
+   "align": "right",
+   "below": true
+  },
+  {
+   "y": 47.5,
+   "tone": "loss",
+   "label": "Stop 47,50 $: −2,50 $ por moneda",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 50],
+    [1, 49.2],
+    [2, 48.4],
+    [3, 49.5],
+    [4, 50.6],
+    [5, 51.2],
+    [6, 50.4],
+    [7, 51.8],
+    [8, 52.9],
+    [9, 52.2],
+    [10, 53.6],
+    [11, 54.4],
+    [12, 55]
+   ],
+   "tone": "ink"
+  }
+ ],
+ "caption": "Recompensa 5 $, riesgo 2,50 $: una operación **2:1**. Con 2:1 necesitas ganar al menos una de cada tres para quedarte igual.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Por qué importa: con qué frecuencia necesitas acertar
 
 Aquí viene lo útil. La relación te dice la **tasa de acierto que necesitas solo para quedar en tablas**.
@@ -50,6 +114,37 @@ Con 2:1, puedes equivocarte dos veces de cada tres y aun así quedar en tablas (
   <p class="calc-out">Relación beneficio-riesgo: <strong data-out="rr">2:1</strong>. Para quedar en tablas necesito ganar al menos el <b data-out="be">33%</b> de las operaciones como esta.</p>
   <p class="calc-verdict" data-out="verdict"></p>
 </div>
+
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "title": "El porcentaje de aciertos que necesitas solo para quedarte igual",
+ "alt": "Gráfico de barras del porcentaje de aciertos para quedarte igual: 67 % con 0,5 a 1, 50 % con 1 a 1, 33 % con 2 a 1, 25 % con 3 a 1.",
+ "rows": [
+  {
+   "label": "Recompensa/riesgo 0,5:1",
+   "value": 67
+  },
+  {
+   "label": "Recompensa/riesgo 1:1",
+   "value": 50
+  },
+  {
+   "label": "Recompensa/riesgo 2:1",
+   "value": 33
+  },
+  {
+   "label": "Recompensa/riesgo 3:1",
+   "value": 25
+  }
+ ],
+ "caption": "Antes de comisiones. Un ratio mayor necesita menos aciertos, pero un objetivo lejano también se alcanza menos veces.",
+ "provenance": {
+  "math": true
+ }
+}
+```
 
 ## La trampa: perseguir ratios grandes
 

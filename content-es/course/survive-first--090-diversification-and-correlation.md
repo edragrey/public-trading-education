@@ -26,6 +26,65 @@ La idea es simple, pero esconde una trampa: **cinco posiciones con alta correlac
 
 > **Ejemplo hipotético.** Tienes cinco monedas pequeñas distintas y arriesgas un 1 % en cada una, o sea un 5 % en total. Llega una venta masiva en todo el mercado y las cinco caen a sus stops a la vez. Pierdes aproximadamente un 5 %, no un 1 %. Es una misma apuesta repetida cinco veces.
 
+```viz
+{
+ "type": "chart",
+ "padRight": 70,
+ "compact": {
+  "padRight": 62,
+  "padLeft": 44
+ },
+ "title": "Tres monedas distintas, una dirección: noviembre de 2026",
+ "alt": "Cierres diarios de bitcoin, ether y solana del 1 al 30 de noviembre de 2026, cada uno empezando en 100. Los tres caen juntos: bitcoin termina cerca de 76, ether cerca de 73 y solana cerca de 77.",
+ "yLabel": "Inicio = 100",
+ "y": {
+  "min": 65,
+  "max": 105,
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 100,
+   "tone": "muted"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": "@coins-close-2026-11",
+   "column": 2,
+   "rebase": true,
+   "tone": "muted",
+   "end": "ETH",
+   "endDy": 10
+  },
+  {
+   "kind": "line",
+   "data": "@coins-close-2026-11",
+   "column": 3,
+   "rebase": true,
+   "tone": "blue",
+   "end": "SOL",
+   "endDy": -2
+  },
+  {
+   "kind": "line",
+   "data": "@coins-close-2026-11",
+   "column": 1,
+   "rebase": true,
+   "tone": "ink",
+   "end": "BTC",
+   "endDy": -12
+  }
+ ],
+ "caption": "Tener las tres no habría repartido el riesgo ese mes: bitcoin −24 %, ether −27 %, solana −23 %. Tres posiciones se comportaron como una.",
+ "provenance": {
+  "sources": "@coins-close-2026-11",
+  "note": "Cierres diarios en USDT (UTC); cada línea dividida por su cierre del 1 de noviembre. Los valores son de OKX; los de CoinGecko coinciden con un margen del 0,3 %."
+ }
+}
+```
+
 ## De dónde viene la concentración oculta
 
 - **El mismo mercado:** la mayoría de las criptomonedas caen juntas en un movimiento fuerte.

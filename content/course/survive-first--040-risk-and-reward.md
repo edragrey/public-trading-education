@@ -28,6 +28,70 @@ You now know how much you'll lose if a trade goes wrong. This lesson adds the ot
 
 If you're risking $20 (the 1% lesson), a 2:1 trade aims to make $40.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Entry, stop and target, set before you buy",
+ "alt": "Chart of the hypothetical trade: entry at $50, stop at $47.50 ($2.50 below) and target at $55 ($5 above). The reward is twice the risk: 2 to 1.",
+ "y": {
+  "min": 46,
+  "max": 56.5,
+  "unit": "$",
+  "ticks": 6
+ },
+ "levels": [
+  {
+   "y": 55,
+   "tone": "gain",
+   "label": "Target $55: +$5 a coin",
+   "align": "left"
+  },
+  {
+   "y": 50,
+   "tone": "blue",
+   "label": "You buy: $50",
+   "align": "right",
+   "below": true
+  },
+  {
+   "y": 47.5,
+   "tone": "loss",
+   "label": "Stop $47.50: −$2.50 a coin",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 50],
+    [1, 49.2],
+    [2, 48.4],
+    [3, 49.5],
+    [4, 50.6],
+    [5, 51.2],
+    [6, 50.4],
+    [7, 51.8],
+    [8, 52.9],
+    [9, 52.2],
+    [10, 53.6],
+    [11, 54.4],
+    [12, 55]
+   ],
+   "tone": "ink"
+  }
+ ],
+ "caption": "Reward $5, risk $2.50: a **2:1** trade. At 2:1 you need to win at least one trade in three to break even.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Why it matters: how often you need to be right
 
 Here's the useful part. The ratio tells you the **win rate you need just to break even**.
@@ -50,6 +114,37 @@ At 2:1, you can be wrong two times out of three and still break even (before fee
   <p class="calc-out">Reward to risk: <strong data-out="rr">2:1</strong>. To break even I need to win at least <b data-out="be">33%</b> of trades like this.</p>
   <p class="calc-verdict" data-out="verdict"></p>
 </div>
+
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "title": "The win rate you need just to break even",
+ "alt": "Bar chart of break-even win rates: 67% at 0.5 to 1, 50% at 1 to 1, 33% at 2 to 1, 25% at 3 to 1.",
+ "rows": [
+  {
+   "label": "Reward to risk 0.5:1",
+   "value": 67
+  },
+  {
+   "label": "Reward to risk 1:1",
+   "value": 50
+  },
+  {
+   "label": "Reward to risk 2:1",
+   "value": 33
+  },
+  {
+   "label": "Reward to risk 3:1",
+   "value": 25
+  }
+ ],
+ "caption": "Before fees. A bigger ratio needs fewer wins, but a far-away target is also reached less often.",
+ "provenance": {
+  "math": true
+ }
+}
+```
 
 ## The trap: chasing big ratios
 

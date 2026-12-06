@@ -26,6 +26,65 @@ The idea is simple, but it hides a trap: **five positions with high correlation 
 
 > **Hypothetical example.** You hold five different small coins and risk 1% on each, so 5% total. A market-wide sell-off hits, and all five fall to their stops together. You lose about 5%, not 1%. That's one bet repeated five times.
 
+```viz
+{
+ "type": "chart",
+ "padRight": 70,
+ "compact": {
+  "padRight": 62,
+  "padLeft": 44
+ },
+ "title": "Three different coins, one direction: November 2026",
+ "alt": "Daily closes of Bitcoin, Ether and Solana from 1 to 30 November 2026, each started at 100. All three fall together: Bitcoin ends near 76, Ether near 73, Solana near 77.",
+ "yLabel": "Start = 100",
+ "y": {
+  "min": 65,
+  "max": 105,
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 100,
+   "tone": "muted"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": "@coins-close-2026-11",
+   "column": 2,
+   "rebase": true,
+   "tone": "muted",
+   "end": "ETH",
+   "endDy": 10
+  },
+  {
+   "kind": "line",
+   "data": "@coins-close-2026-11",
+   "column": 3,
+   "rebase": true,
+   "tone": "blue",
+   "end": "SOL",
+   "endDy": -2
+  },
+  {
+   "kind": "line",
+   "data": "@coins-close-2026-11",
+   "column": 1,
+   "rebase": true,
+   "tone": "ink",
+   "end": "BTC",
+   "endDy": -12
+  }
+ ],
+ "caption": "Holding all three would not have spread the risk that month: Bitcoin −24%, Ether −27%, Solana −23%. Three positions behaved like one.",
+ "provenance": {
+  "sources": "@coins-close-2026-11",
+  "note": "Daily closes in USDT (UTC), each line divided by its 1 November close. Values are OKX's; CoinGecko's agree within 0.3%."
+ }
+}
+```
+
 ## Where hidden concentration comes from
 
 - **Same market:** most crypto coins fall together in a big move.

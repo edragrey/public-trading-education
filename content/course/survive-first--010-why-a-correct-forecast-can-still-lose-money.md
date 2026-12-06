@@ -25,6 +25,109 @@ Most beginners think the hard part of trading is guessing where a price will go.
 
 Your forecast was right. Your trade lost money.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 96,
+ "compact": {
+  "padRight": 84,
+  "padLeft": 48
+ },
+ "title": "Right forecast, losing trade",
+ "alt": "Animation of the hypothetical example: you buy at $100 aiming for $150. The price falls to $65 and you sell, a loss of 35%. Then a dashed line shows the price climbing all the way to $150 without you.",
+ "y": {
+  "min": 50,
+  "max": 160,
+  "unit": "$",
+  "ticks": 6
+ },
+ "levels": [
+  {
+   "y": 100,
+   "tone": "blue",
+   "label": "You buy: $100",
+   "align": "left"
+  },
+  {
+   "y": 150,
+   "tone": "gain",
+   "label": "Your forecast: $150",
+   "align": "left"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 97],
+    [2, 93],
+    [3, 90],
+    [4, 86],
+    [5, 82],
+    [6, 78],
+    [7, 74],
+    [8, 70],
+    [9, 67],
+    [10, 65]
+   ],
+   "tone": "ink",
+   "step": 1
+  },
+  {
+   "kind": "line",
+   "data": [
+    [10, 65],
+    [11, 70],
+    [12, 77],
+    [13, 85],
+    [14, 93],
+    [15, 101],
+    [16, 110],
+    [17, 118],
+    [18, 126],
+    [19, 133],
+    [20, 140],
+    [21, 146],
+    [22, 150]
+   ],
+   "tone": "muted",
+   "dash": true,
+   "step": 3,
+   "end": "$150",
+   "endTone": "gain"
+  }
+ ],
+ "marks": [
+  {
+   "x": 10,
+   "y": 65,
+   "dir": "up",
+   "len": 22,
+   "tone": "loss",
+   "step": 2,
+   "label": "You sell at $65: −35%"
+  }
+ ],
+ "steps": [
+  {
+   "note": "You buy at **$100**. The price falls instead."
+  },
+  {
+   "note": "At **$65** you get nervous and sell: **−35%**."
+  },
+  {
+   "note": "The price then climbs to **$150**. Your forecast was right; your trade was already closed."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Why getting back is harder than it looks
 
 Losses and gains are not symmetrical. If you lose 35%, you have $65 left. To get back to $100, those $65 must grow by $35, which is about **54%**.

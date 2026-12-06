@@ -31,6 +31,37 @@ You put down **$100** at **5x**, so your position is **$500**.
 
 Leverage doesn't make you more right. It makes every move, good or bad, hit your margin harder. A small move against you becomes a big loss of your deposit.
 
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "signed": true,
+ "title": "$100 of margin at 5x: what each move does to it",
+ "alt": "Bar chart: with $100 at 5x leverage, a 4% rise gives +20% on your money, a 4% fall gives minus 20%, and a 20% fall gives minus 100%, all of it.",
+ "rows": [
+  {
+   "label": "Price up 4%",
+   "value": 20,
+   "tone": "gain"
+  },
+  {
+   "label": "Price down 4%",
+   "value": -20,
+   "tone": "loss"
+  },
+  {
+   "label": "Price down 20%",
+   "value": -100,
+   "tone": "loss"
+  }
+ ],
+ "caption": "Every move is five times bigger on your $100. A 20% fall in the price takes all of it.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Where you meet it
 
 Leverage usually comes with **futures** (often called "perps" in crypto) and **margin trading**. Buying a coin or a stock outright, with your own money, has no leverage: that's 1x.

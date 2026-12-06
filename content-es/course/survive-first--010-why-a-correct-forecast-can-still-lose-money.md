@@ -25,6 +25,109 @@ La mayoría de los principiantes piensa que lo difícil de operar es adivinar ad
 
 Tu pronóstico fue correcto. Tu operación perdió dinero.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 96,
+ "compact": {
+  "padRight": 84,
+  "padLeft": 48
+ },
+ "title": "Pronóstico acertado, operación perdedora",
+ "alt": "Animación del ejemplo hipotético: compras a 100 $ con la vista puesta en 150 $. El precio cae a 65 $ y vendes, una pérdida del 35 %. Después una línea discontinua muestra el precio subiendo hasta 150 $ sin ti.",
+ "y": {
+  "min": 50,
+  "max": 160,
+  "unit": "$",
+  "ticks": 6
+ },
+ "levels": [
+  {
+   "y": 100,
+   "tone": "blue",
+   "label": "Compras: 100 $",
+   "align": "left"
+  },
+  {
+   "y": 150,
+   "tone": "gain",
+   "label": "Tu pronóstico: 150 $",
+   "align": "left"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 97],
+    [2, 93],
+    [3, 90],
+    [4, 86],
+    [5, 82],
+    [6, 78],
+    [7, 74],
+    [8, 70],
+    [9, 67],
+    [10, 65]
+   ],
+   "tone": "ink",
+   "step": 1
+  },
+  {
+   "kind": "line",
+   "data": [
+    [10, 65],
+    [11, 70],
+    [12, 77],
+    [13, 85],
+    [14, 93],
+    [15, 101],
+    [16, 110],
+    [17, 118],
+    [18, 126],
+    [19, 133],
+    [20, 140],
+    [21, 146],
+    [22, 150]
+   ],
+   "tone": "muted",
+   "dash": true,
+   "step": 3,
+   "end": "150 $",
+   "endTone": "gain"
+  }
+ ],
+ "marks": [
+  {
+   "x": 10,
+   "y": 65,
+   "dir": "up",
+   "len": 22,
+   "tone": "loss",
+   "step": 2,
+   "label": "Vendes a 65 $: −35 %"
+  }
+ ],
+ "steps": [
+  {
+   "note": "Compras a **100 $**. El precio, en cambio, cae."
+  },
+  {
+   "note": "A **65 $** te pones nervioso y vendes: **−35 %**."
+  },
+  {
+   "note": "Después el precio sube hasta **150 $**. Tu pronóstico era correcto; tu operación ya estaba cerrada."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Por qué recuperarse es más difícil de lo que parece
 
 Las pérdidas y las ganancias no son simétricas. Si pierdes un 35 %, te quedan 65 $. Para volver a 100 $, esos 65 $ deben crecer 35 $, lo que es aproximadamente un **54 %**.

@@ -39,6 +39,57 @@ Una regla aproximada: **al precio solo le hace falta moverse en tu contra aproxi
 
 La liquidación real queda algo más cerca que esta tabla, por las razones de arriba. Con 50x o 100x, un vaivén normal en una hora de mucha actividad puede bastar.
 
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "title": "Cuánto puede moverse el precio en tu contra antes de perder el margen",
+ "alt": "Gráfico de barras: a 2x el precio puede moverse un 50 % en tu contra, a 5x un 20 %, a 10x un 10 %, a 20x un 5 %, a 50x un 2 % y a 100x un 1 %.",
+ "rows": [
+  {
+   "label": "2x",
+   "value": 50,
+   "text": "un 50 %",
+   "tone": "loss"
+  },
+  {
+   "label": "5x",
+   "value": 20,
+   "text": "un 20 %",
+   "tone": "loss"
+  },
+  {
+   "label": "10x",
+   "value": 10,
+   "text": "un 10 %",
+   "tone": "loss"
+  },
+  {
+   "label": "20x",
+   "value": 5,
+   "text": "un 5 %",
+   "tone": "loss"
+  },
+  {
+   "label": "50x",
+   "value": 2,
+   "text": "un 2 %",
+   "tone": "loss"
+  },
+  {
+   "label": "100x",
+   "value": 1,
+   "text": "un 1 %",
+   "tone": "loss"
+  }
+ ],
+ "caption": "Aproximadamente 100 % ÷ apalancamiento. La liquidación real llega un poco antes, por el margen de seguridad del exchange y las comisiones.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## El mismo apalancamiento, daños muy distintos
 
 Aquí es donde «nunca uses apalancamiento» deja de ser toda la historia. Toma la misma cuenta de 1.000 $:
@@ -52,6 +103,33 @@ Aquí es donde «nunca uses apalancamiento» deja de ser toda la historia. Toma 
 A y B usan el **mismo apalancamiento**. La diferencia es cuánto dinero ponen, y por tanto lo grande que es la posición. Y C, sin ningún apalancamiento, pierde más que A porque no tenía un plan para salir.
 
 Así que el apalancamiento por sí solo no decide cuánto pierdes. **Lo deciden tu tamaño de posición y tu salida.** Y si nunca fijas una salida, tu precio de liquidación se convierte en tu salida, lo hayas comprobado o no.
+
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "title": "La misma cuenta de 1000 $, tres operaciones",
+ "alt": "Gráfico de barras de pérdidas: la operación A pierde 100 $, la B pierde 1000 $, la C pierde 300 $.",
+ "rows": [
+  {
+   "label": "A: 10x, 100 $ de margen",
+   "value": -100
+  },
+  {
+   "label": "B: 10x, los 1000 $ como margen",
+   "value": -1000
+  },
+  {
+   "label": "C: sin apalancamiento, sin stop",
+   "value": -300
+  }
+ ],
+ "caption": "A y B usan el mismo apalancamiento; la posición de B es diez veces mayor. C no usa ninguno y aun así pierde más que A, porque no tenía salida.",
+ "provenance": {
+  "math": true
+ }
+}
+```
 
 ## Qué fija realmente tu riesgo
 
