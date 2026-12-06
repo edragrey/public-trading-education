@@ -23,6 +23,60 @@ Every price you see, whether a coin, a share or a coffee, comes from the same si
 
 > **Hypothetical example.** A small coin has 1,000 tokens trading each day at $10. Good news arrives and twice as many people want to buy, but sellers are still only offering the same amount. Buyers have to offer more to get their tokens, so the price moves up until some new sellers are tempted in, or some buyers drop out.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Twice the buyers, the same sellers",
+ "alt": "Animation of the hypothetical coin: it trades near $10, demand doubles, the price climbs to about $12.80 and then steadies as new sellers appear and some buyers drop out.",
+ "y": {
+  "min": 8,
+  "max": 14,
+  "unit": "$",
+  "ticks": 4
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 10],
+    [1, 10.1],
+    [2, 9.9],
+    [3, 10],
+    [4, 10.6],
+    [5, 11.4],
+    [6, 12.1],
+    [7, 12.6],
+    [8, 12.8],
+    [9, 12.7],
+    [10, 12.8],
+    [11, 12.75]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [3, 8]
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Before:** buyers and sellers agree near **$10**."
+  },
+  {
+   "note": "**Good news:** twice as many buyers, the same sellers. Buyers outbid each other and the price climbs."
+  },
+  {
+   "note": "**A new balance:** higher prices tempt new sellers in and push some buyers out. The price steadies, here near $12.80."
+  }
+ ],
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the prices are made up."
+ }
+}
+```
+
 ## What shifts demand
 
 - News, stories and excitement (the narratives lesson)

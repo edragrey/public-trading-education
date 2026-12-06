@@ -24,6 +24,76 @@ Un **ciclo** es un vaivén completo desde un mínimo, subiendo hasta un máximo 
 
 > **Ejemplo hipotético.** Una moneda pasa meses cerca de 10 $ sin que nadie hable de ella (acumulación). Luego sube a 50 $ al notarla más gente (subida). Después zigzaguea entre 45 $ y 55 $ durante semanas con titulares brillantes (distribución) y finalmente se desliza a 15 $ (caída).
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Un ciclo en cuatro fases",
+ "alt": "Animación de la moneda hipotética: tranquila cerca de 10 $ (acumulación), sube hasta 50 $ (subida), zigzaguea entre 45 $ y 55 $ (distribución) y después cae hasta 15 $ (bajada).",
+ "y": {
+  "min": 0,
+  "max": 60,
+  "unit": "$",
+  "ticks": 4
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 10],
+    [1, 10.5],
+    [2, 9.6],
+    [3, 10.4],
+    [4, 9.9],
+    [5, 10.2],
+    [6, 14],
+    [7, 20],
+    [8, 27],
+    [9, 35],
+    [10, 43],
+    [11, 50],
+    [12, 46],
+    [13, 54],
+    [14, 47],
+    [15, 55],
+    [16, 45],
+    [17, 52],
+    [18, 44],
+    [19, 36],
+    [20, 29],
+    [21, 22],
+    [22, 18],
+    [23, 15]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [5, 11, 17]
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Acumulación:** cerca de 10 $ durante meses. A poca gente le interesa."
+  },
+  {
+   "note": "**Subida:** hasta 50 $ a medida que más gente se fija."
+  },
+  {
+   "note": "**Distribución:** entre 45 $ y 55 $ durante semanas, con titulares brillantes. Los primeros compradores venden a los últimos."
+  },
+  {
+   "note": "**Bajada:** una caída hasta 15 $, un −70 % desde arriba."
+  }
+ ],
+ "caption": "En un gráfico real las fases solo se ven claras después. Nadie avisa del giro.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los precios son inventados."
+ }
+}
+```
+
 ## Por qué ocurren los ciclos
 
 - **Psicología:** el miedo y la codicia se alimentan a sí mismos.

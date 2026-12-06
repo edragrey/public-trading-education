@@ -38,6 +38,148 @@ Otros datos importan de la misma manera, como el **informe de empleo** mensual. 
 
 *Está previsto un artículo más largo sobre cómo leer un informe de IPC en la sección de Artículos.*
 
+```viz
+{
+ "type": "chart",
+ "padRight": 18,
+ "compact": {
+  "padLeft": 44
+ },
+ "title": "Inflación real en EE. UU.: IPC, variación a 12 meses, de 2019 a 2026",
+ "alt": "Inflación anual del IPC de EE. UU. de enero de 2019 a septiembre de 2026. En torno al 2 % en 2019, cerca del 0 % en la primavera de 2020, un máximo del 9,1 % en junio de 2022, de vuelta cerca del 3 % a mediados de 2023 y un 3,7 % en septiembre de 2026. Una línea marca el objetivo del 2 % de la Fed.",
+ "y": {
+  "min": 0,
+  "max": 10,
+  "unit": "%",
+  "ticks": 6
+ },
+ "levels": [
+  {
+   "y": 2,
+   "tone": "muted",
+   "label": "Objetivo de la Fed: un 2 %",
+   "align": "right",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    ["2019-01-01", 1.6],
+    ["2019-02-01", 1.5],
+    ["2019-03-01", 1.9],
+    ["2019-04-01", 2.0],
+    ["2019-05-01", 1.8],
+    ["2019-06-01", 1.6],
+    ["2019-07-01", 1.8],
+    ["2019-08-01", 1.7],
+    ["2019-09-01", 1.7],
+    ["2019-10-01", 1.8],
+    ["2019-11-01", 2.1],
+    ["2019-12-01", 2.3],
+    ["2020-01-01", 2.5],
+    ["2020-02-01", 2.3],
+    ["2020-03-01", 1.5],
+    ["2020-04-01", 0.3],
+    ["2020-05-01", 0.1],
+    ["2020-06-01", 0.6],
+    ["2020-07-01", 1.0],
+    ["2020-08-01", 1.3],
+    ["2020-09-01", 1.4],
+    ["2020-10-01", 1.2],
+    ["2020-11-01", 1.2],
+    ["2020-12-01", 1.4],
+    ["2021-01-01", 1.4],
+    ["2021-02-01", 1.7],
+    ["2021-03-01", 2.6],
+    ["2021-04-01", 4.2],
+    ["2021-05-01", 5.0],
+    ["2021-06-01", 5.4],
+    ["2021-07-01", 5.4],
+    ["2021-08-01", 5.3],
+    ["2021-09-01", 5.4],
+    ["2021-10-01", 6.2],
+    ["2021-11-01", 6.8],
+    ["2021-12-01", 7.0],
+    ["2022-01-01", 7.5],
+    ["2022-02-01", 7.9],
+    ["2022-03-01", 8.5],
+    ["2022-04-01", 8.3],
+    ["2022-05-01", 8.6],
+    ["2022-06-01", 9.1],
+    ["2022-07-01", 8.5],
+    ["2022-08-01", 8.3],
+    ["2022-09-01", 8.2],
+    ["2022-10-01", 7.7],
+    ["2022-11-01", 7.1],
+    ["2022-12-01", 6.5],
+    ["2023-01-01", 6.4],
+    ["2023-02-01", 6.0],
+    ["2023-03-01", 5.0],
+    ["2023-04-01", 4.9],
+    ["2023-05-01", 4.0],
+    ["2023-06-01", 3.0],
+    ["2023-07-01", 3.2],
+    ["2023-08-01", 3.7],
+    ["2023-09-01", 3.7],
+    ["2023-10-01", 3.2],
+    ["2023-11-01", 3.1],
+    ["2023-12-01", 3.4],
+    ["2024-01-01", 3.1],
+    ["2024-02-01", 3.2],
+    ["2024-03-01", 3.5],
+    ["2024-04-01", 3.4],
+    ["2024-05-01", 3.3],
+    ["2024-06-01", 3.0],
+    ["2024-07-01", 2.9],
+    ["2024-08-01", 2.5],
+    ["2024-09-01", 2.4],
+    ["2024-10-01", 2.6],
+    ["2024-11-01", 2.7],
+    ["2024-12-01", 2.9],
+    ["2025-01-01", 3.0],
+    ["2025-02-01", 2.8],
+    ["2025-03-01", 2.4],
+    ["2025-04-01", 2.3],
+    ["2025-05-01", 2.4],
+    ["2025-06-01", 2.7],
+    ["2025-07-01", 2.7],
+    ["2025-08-01", 2.9],
+    ["2025-09-01", 3.0],
+    ["2025-11-01", 2.7],
+    ["2025-12-01", 2.7],
+    ["2026-01-01", 2.4],
+    ["2026-02-01", 2.4],
+    ["2026-03-01", 3.3],
+    ["2026-04-01", 3.8],
+    ["2026-05-01", 4.2],
+    ["2026-06-01", 3.5],
+    ["2026-07-01", 3.4],
+    ["2026-08-01", 3.4],
+    ["2026-09-01", 3.7]
+   ],
+   "tone": "blue"
+  }
+ ],
+ "marks": [
+  {
+   "x": "2022-06-01",
+   "y": 9.1,
+   "dir": "down",
+   "len": 10,
+   "label": "Junio 2022: 9,1 %",
+   "anchor": "start"
+  }
+ ],
+ "caption": "Cuando la inflación se fue muy por encima del 2 %, la Fed subió los tipos deprisa (ver la lección de bancos centrales). Cada dato mensual se juzga frente a la previsión, no frente a esta línea.",
+ "provenance": {
+  "sources": "@us-cpi-2019-2026",
+  "note": "IPC-U, todos los artículos, sin ajuste estacional. Variación a 12 meses calculada por nosotros. Octubre de 2025 no se recogió (cierre del Gobierno de EE. UU.), así que la línea lo salta."
+ }
+}
+```
+
 ## El dólar
 
 Muchos activos cotizan en dólares estadounidenses. Cuando el dólar se **fortalece**, puede presionar los activos cotizados en él, y cuando se debilita, puede ayudarlos. El vínculo es común pero no constante.

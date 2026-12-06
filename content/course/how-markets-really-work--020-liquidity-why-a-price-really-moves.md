@@ -25,6 +25,33 @@ In a deep market, there are many orders at each level, so the same order barely 
 
 <figure class="fig"><svg viewBox="0 0 320 150" role="img" aria-label="A market buy of 25 coins eats 10 coins at $100, 10 at $101 and 5 at $103, so the price moves up 3%."><text class="lbl" x="10" y="37">$103</text><rect class="bar-ask" x="60" y="20" width="90" height="26" rx="4"/><text class="t-sm" x="158" y="37">5</text><text class="lbl" x="10" y="71">$101</text><rect class="bar-ask" x="60" y="54" width="180" height="26" rx="4"/><text class="t-sm" x="248" y="71">10</text><text class="lbl" x="10" y="105">$100</text><rect class="bar-ask" x="60" y="88" width="180" height="26" rx="4"/><text class="t-sm" x="248" y="105">10</text><text class="t-loss" x="160" y="136" text-anchor="middle">Buy 25: average $101.20, last trade $103 (+3%)</text></svg><figcaption>The sellers waiting in the book, cheapest first. Hypothetical.</figcaption></figure>
 
+```viz
+{
+ "type": "flow",
+ "title": "The same buy of 25 coins in two order books",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Thin book: +3%",
+   "tone": "loss",
+   "text": "10 coins at $100, 10 at $101, 5 at $103. You pay $101.20 on average and the last trade is $103.",
+   "label": "10 coins per level"
+  },
+  {
+   "title": "Deep book: 0%",
+   "tone": "gain",
+   "text": "All 25 coins at $100. The price doesn't move.",
+   "label": "100 coins per level"
+  }
+ ],
+ "caption": "Same order, same coin, very different result. Depth decides how far your order pushes the price.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the prices are made up."
+ }
+}
+```
+
 ## Slippage
 
 **Slippage** is the difference between the price you expected and the price you got. It is larger when the market is thin, when the market is moving fast, and when your order is large compared with the book.

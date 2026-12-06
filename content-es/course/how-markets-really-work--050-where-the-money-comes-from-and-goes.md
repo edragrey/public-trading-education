@@ -31,6 +31,40 @@ El **flujo neto** son las entradas menos las salidas en un periodo.
 
 > **Ejemplo hipotético.** La oferta de stablecoins lleva tres meses creciendo y un fondo informa de su mayor entrada semanal del año. Muchos comentaristas dicen «entra dinero». Pero si el precio ya ha subido un 40 %, esos compradores pueden llegar tarde. Los datos de flujos te dicen lo que pasó, no lo que pasará.
 
+```viz
+{
+ "type": "flow",
+ "title": "¿Medido o interpretado?",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Flujos de ETF",
+   "tone": "gain",
+   "text": "Los fondos publican las entradas y salidas. Medido.",
+   "label": "Medido"
+  },
+  {
+   "title": "Oferta de stablecoins",
+   "tone": "blue",
+   "text": "La cantidad se mide. «Dinero esperando para comprar» es una suposición.",
+   "label": "Medido + suposición"
+  },
+  {
+   "title": "Flujos a exchanges",
+   "tone": "blue",
+   "text": "El movimiento de monedas se mide. «Se preparan para vender» es una suposición.",
+   "label": "Medido + suposición"
+  },
+  {
+   "title": "«Las ballenas compran»",
+   "tone": "loss",
+   "text": "Normalmente una historia hecha a partir de datos de carteras.",
+   "label": "Sobre todo suposición"
+  }
+ ]
+}
+```
+
 ## Con qué tener cuidado
 
 - **Medido o supuesto.** Los flujos de ETF se informan. «Las ballenas compran» suele ser una conjetura a partir de datos de carteras.

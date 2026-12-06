@@ -26,6 +26,45 @@ A market maker wants the **spread** and a quick turnover. A fund may want to bui
 
 Different goals mean different behaviour, which is part of why prices move the way they do.
 
+```viz
+{
+ "type": "flow",
+ "title": "How a market maker earns the spread",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Posts both prices",
+   "tone": "ink",
+   "text": "Buy at $99.95, sell at $100.05.",
+   "label": "1"
+  },
+  {
+   "title": "Someone sells to them",
+   "tone": "ink",
+   "text": "At $99.95.",
+   "label": "2"
+  },
+  {
+   "title": "Someone else buys from them",
+   "tone": "ink",
+   "text": "At $100.05.",
+   "label": "3"
+  },
+  {
+   "title": "+$0.10 per coin",
+   "tone": "gain",
+   "text": "Whatever the price does next.",
+   "label": "4"
+  }
+ ],
+ "caption": "The spread is paid by whoever trades impatiently with market orders.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the prices are made up."
+ }
+}
+```
+
 ## What this means for you
 
 - Someone usually has **more information, speed or size** than you. You do not need to beat them. You need to avoid trading when you are at a disadvantage.

@@ -31,6 +31,32 @@ Lo mismo ocurre hacia arriba: un **short squeeze** obliga a los vendedores en co
 
 Ninguno es una predicción. Muestran **cuán saturado y frágil** está el mercado.
 
+```viz
+{
+ "type": "flow",
+ "title": "Tres números y lo que muestra cada uno",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Interés abierto",
+   "tone": "blue",
+   "text": "Si sube rápido: muchas apuestas apalancadas nuevas, más combustible para un gran movimiento en cualquier sentido."
+  },
+  {
+   "title": "Tasa de financiación",
+   "tone": "blue",
+   "text": "Muy positiva: los largos pagan a los cortos, muchos apuestan al alza. Una operación abarrotada puede deshacerse de golpe."
+  },
+  {
+   "title": "Liquidaciones",
+   "tone": "loss",
+   "text": "Cuánto se cerró a la fuerza. Un pico suele marcar el final de un movimiento violento."
+  }
+ ],
+ "caption": "Ninguno predice. Juntos muestran lo abarrotado y frágil que está el mercado."
+}
+```
+
 ## Por qué te importa
 
 - El apalancamiento hace los mercados **más nerviosos** aunque tú no lo uses.
