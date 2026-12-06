@@ -51,6 +51,41 @@ There's no magic number, but **10 is far too few** and **30 is a sensible minimu
 
 A common path: look back → paper trade 30 trades → real money at small size for 30 trades → normal size. Move up a step only if you **followed the plan** and the results are at least reasonable. Drop back a step if either fails.
 
+```viz
+{
+ "type": "flow",
+ "title": "Moving up in steps",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Look back",
+   "tone": "ink",
+   "text": "Manual backtest on past charts.",
+   "label": "1"
+  },
+  {
+   "title": "Paper trade 30 trades",
+   "tone": "ink",
+   "text": "Real time, pretend money.",
+   "label": "2"
+  },
+  {
+   "title": "Small real money, 30 trades",
+   "tone": "blue",
+   "text": "For example 0.25% risk instead of 1%.",
+   "label": "3"
+  },
+  {
+   "title": "Normal size",
+   "tone": "gain",
+   "text": "Only if you followed the plan.",
+   "label": "4"
+  }
+ ],
+ "caption": "Move up a step only if you followed the plan and the results are at least reasonable."
+}
+```
+
 ## Common mistakes
 
 - Judging a rule on ten trades.

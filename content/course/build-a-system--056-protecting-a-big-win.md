@@ -34,6 +34,37 @@ None of these is a character flaw. They are normal reactions to a big win, which
 
 The numbers are made up and the exact shares are yours to choose. What matters is that you decided **before** the windfall.
 
+```viz
+{
+ "type": "flow",
+ "title": "A rule for the day you win big",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Lock in",
+   "tone": "gain",
+   "text": "Sell part, or move the stop up."
+  },
+  {
+   "title": "Take some out",
+   "tone": "gain",
+   "text": "For example a third of the gain, to an account you don't trade."
+  },
+  {
+   "title": "Cool off",
+   "tone": "blue",
+   "text": "No new trades for 24 to 48 hours."
+  },
+  {
+   "title": "Reset size",
+   "tone": "blue",
+   "text": "Back to your normal risk percent."
+  }
+ ],
+ "caption": "Written before the windfall, so you follow it while you feel brilliant."
+}
+```
+
 ## Why take money out?
 
 Money in your trading account is at risk. Money you moved out is not. A withdrawal turns a good result into something real, and it stops a hot streak from becoming a bigger loss.

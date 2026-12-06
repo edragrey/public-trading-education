@@ -106,3 +106,23 @@ test("lesson visuals never use the gold accent", () => {
   const css = fs.readFileSync(path.join(root, "src", "visuals.css"), "utf8");
   assert.doesNotMatch(css, /--gold/);
 });
+
+test("bars: losses and costs are red, with a minus sign, also when every bar is negative", () => {
+  const mixed = renderViz({ type: "bars", alt: "x", unit: "$", provenance: { math: true }, rows: [{ label: "a", value: 20 }, { label: "b", value: -20 }] }, "en");
+  assert.match(mixed, /viz-bar t-loss/);
+  assert.match(mixed, />−\$20</);
+  const costs = renderViz({ type: "bars", alt: "x", unit: "$", provenance: { math: true }, rows: [{ label: "fees", value: -400 }] }, "es");
+  assert.match(costs, /viz-bar t-loss grow-r/);
+  assert.match(costs, />−400 \$</);
+  assert.throws(() => renderViz({ type: "bars", alt: "x", rows: [{ label: "a", value: 1 }] }), /provenance/);
+});
+
+test("flow: cards in order, arrows between them, animated one card at a time", () => {
+  const html = renderViz({ type: "flow", title: "t", items: [{ title: "One" }, { title: "Two", tone: "loss" }] }, "en");
+  assert.match(html, /viz-flow-item t-ink s1/);
+  assert.match(html, /viz-flow-arrow s2/);
+  assert.match(html, /viz-flow-item t-loss s2/);
+  assert.match(html, /data-anim/);
+  const cmp = renderViz({ type: "flow", arrows: false, items: [{ title: "A" }, { title: "B" }] }, "en");
+  assert.doesNotMatch(cmp, /viz-flow-arrow/);
+});

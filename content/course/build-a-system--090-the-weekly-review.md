@@ -44,6 +44,37 @@ Any big scheduled events (see the news and big events lesson)? Any rule you'll p
 
 The week was down. But the system's trades were up, and the whole loss came from two impulsive trades. That's a very different lesson from "my strategy doesn't work".
 
+```viz
+{
+ "type": "bars",
+ "title": "Where the week's loss came from",
+ "alt": "Bar chart: 4 trades that followed the plan made +0.9R, 2 trades that broke it lost 2.3R, and the week ended at minus 1.4R.",
+ "rows": [
+  {
+   "label": "4 trades, plan followed",
+   "value": 0.9,
+   "text": "+0.9R",
+   "tone": "gain"
+  },
+  {
+   "label": "2 trades, plan broken",
+   "value": -2.3,
+   "text": "−2.3R"
+  },
+  {
+   "label": "The whole week",
+   "value": -1.4,
+   "text": "−1.4R"
+  }
+ ],
+ "caption": "The system's trades were up. The whole loss came from two impulsive trades.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the trades are made up."
+ }
+}
+```
+
 ## Don't overreact to one week
 
 One week is a tiny sample. A bad week **following your plan** is not a reason to change the plan. A good week **breaking your plan** is not a reason to keep breaking it. The lesson on changing your rules covers when changes are justified.

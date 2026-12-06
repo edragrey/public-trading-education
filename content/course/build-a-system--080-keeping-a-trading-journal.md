@@ -43,6 +43,51 @@ One thing I noticed: _________
 
 **Did I follow my plan?** This one question splits your trades into two groups: the system's results and your mistakes. The expectancy lesson in Survive first and the first lesson of this module both depend on it.
 
+```viz
+{
+ "type": "bars",
+ "title": "Five trades, measured in R",
+ "alt": "Bar chart of five hypothetical trades in R: +2R, minus 1R, +0.5R, minus 1R, +3R.",
+ "rows": [
+  {
+   "label": "Trade 1: risked $20, made $40",
+   "value": 2,
+   "text": "+2R",
+   "tone": "gain"
+  },
+  {
+   "label": "Trade 2: risked $20, lost $20",
+   "value": -1,
+   "text": "−1R",
+   "tone": "loss"
+  },
+  {
+   "label": "Trade 3: risked $50, made $25",
+   "value": 0.5,
+   "text": "+0.5R",
+   "tone": "gain"
+  },
+  {
+   "label": "Trade 4: risked $50, lost $50",
+   "value": -1,
+   "text": "−1R",
+   "tone": "loss"
+  },
+  {
+   "label": "Trade 5: risked $10, made $30",
+   "value": 3,
+   "text": "+3R",
+   "tone": "gain"
+  }
+ ],
+ "caption": "Result ÷ risk. Different dollar sizes, one scale: now the trades compare.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the trades are made up."
+ }
+}
+```
+
 ## Fill in "before" before
 
 Write the before part **before** you enter. It's tempting to fill it all in afterwards, but by then you know the result, and the result changes how you remember your reasons.

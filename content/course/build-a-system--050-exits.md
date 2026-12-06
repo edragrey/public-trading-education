@@ -24,6 +24,81 @@ Beginners plan the entry and hope for the exit. A system plans **both exits firs
 
 > **Hypothetical example.** You buy at $50 with a stop at $48 (risk $2, so 1R = $2). A fixed target at 2R is $54. Alternatively, once price reaches $52 you move the stop to $50 (your entry), so the trade can no longer lose, and let it run with a trailing stop.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Both exits, planned before the entry",
+ "alt": "Animation: buy at $50 with a stop at $48 and a target at $54, which is 2R. When the price reaches $52, the stop moves up to $50, the entry, so the trade can no longer lose. The price then reaches the $54 target.",
+ "y": {
+  "min": 47,
+  "max": 55,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 54,
+   "tone": "gain",
+   "label": "Target $54 (2R)",
+   "align": "left"
+  },
+  {
+   "y": 48,
+   "tone": "loss",
+   "label": "Stop $48",
+   "align": "left",
+   "below": true
+  },
+  {
+   "y": 50,
+   "tone": "blue",
+   "label": "Stop moved to $50",
+   "align": "right",
+   "below": true,
+   "step": 2
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 50],
+    [1, 50.6],
+    [2, 49.4],
+    [3, 50.8],
+    [4, 51.5],
+    [5, 52.1],
+    [6, 51.4],
+    [7, 52.6],
+    [8, 53.2],
+    [9, 52.7],
+    [10, 54]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [5]
+  }
+ ],
+ "steps": [
+  {
+   "note": "You buy at **$50**. 1R = $2, so the stop is $48 and a 2R target is $54."
+  },
+  {
+   "note": "At **$52** you move the stop up to your entry, **$50**. The worst case is now break-even."
+  },
+  {
+   "note": "The price reaches **$54**: the target, +2R."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## The trade-offs
 
 No exit is best. Each costs something:

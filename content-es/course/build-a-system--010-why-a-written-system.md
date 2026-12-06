@@ -40,6 +40,29 @@ Ninguna de esas sensaciones es información sobre el mercado. Es información so
 
 Mismo resultado. Solo Alex sabe qué arreglar. Ese es el sentido de un sistema: convierte tus operaciones en **evidencia**.
 
+```viz
+{
+ "type": "flow",
+ "title": "El mismo resultado, distinta lección",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Pierde un 6 %. No sabe por qué.",
+   "tone": "loss",
+   "text": "Cada operación fue distinta, por motivos distintos.",
+   "label": "Sam: operó por intuición"
+  },
+  {
+   "title": "Pierde un 6 %. Sabe qué arreglar.",
+   "tone": "gain",
+   "text": "Las operaciones que siguieron las reglas: más o menos a cero. Cuatro reglas rotas: casi toda la pérdida.",
+   "label": "Alex: siguió un sistema escrito"
+  }
+ ],
+ "caption": "El ejemplo hipotético de arriba. Un sistema escrito convierte tus operaciones en pruebas."
+}
+```
+
 ## Qué contiene un sistema básico
 
 El resto de este módulo construye cada parte. En resumen:

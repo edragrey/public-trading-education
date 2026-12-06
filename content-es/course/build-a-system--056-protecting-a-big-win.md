@@ -34,6 +34,37 @@ Nada de esto es un defecto de carácter. Son reacciones normales ante una gran g
 
 Los números son inventados y las porciones exactas las eliges tú. Lo importante es que lo decidiste **antes** del golpe de suerte.
 
+```viz
+{
+ "type": "flow",
+ "title": "Una regla para el día que ganas mucho",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Asegura",
+   "tone": "gain",
+   "text": "Vende una parte o sube el stop."
+  },
+  {
+   "title": "Saca una parte",
+   "tone": "gain",
+   "text": "Por ejemplo un tercio de la ganancia, a una cuenta con la que no operas."
+  },
+  {
+   "title": "Enfríate",
+   "tone": "blue",
+   "text": "Ninguna operación nueva durante 24 a 48 horas."
+  },
+  {
+   "title": "Vuelve a tu tamaño",
+   "tone": "blue",
+   "text": "Vuelve a tu porcentaje de riesgo normal."
+  }
+ ],
+ "caption": "Escrita antes del golpe de suerte, para seguirla aunque te sientas genial."
+}
+```
+
 ## ¿Por qué sacar dinero?
 
 El dinero en tu cuenta de trading está en riesgo. El que sacaste, no. Una retirada convierte un buen resultado en algo real y evita que una racha caliente se convierta en una pérdida mayor.

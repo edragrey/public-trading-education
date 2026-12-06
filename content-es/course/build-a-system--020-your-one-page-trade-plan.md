@@ -55,6 +55,28 @@ Versión: ___   Fecha: ________
 
 Fíjate en que cada línea enlaza con una lección anterior: marcos temporales, soporte, stops, riesgo y beneficio, riesgo por operación, grandes eventos.
 
+```viz
+{
+ "type": "flow",
+ "title": "Una regla que otra persona podría seguir",
+ "arrows": false,
+ "items": [
+  {
+   "title": "«Cuando tenga buena pinta»",
+   "tone": "loss",
+   "text": "Un estado de ánimo, no una regla. Dos personas harían operaciones distintas.",
+   "label": "Vaga"
+  },
+  {
+   "title": "«Cuando una vela diaria cierre de nuevo por encima de la zona»",
+   "tone": "gain",
+   "text": "Cualquiera que la lea hace la misma operación.",
+   "label": "Concreta"
+  }
+ ]
+}
+```
+
 ## Reglas para las reglas
 
 - **Lo concreto vence a lo vago.** «Cuando se ve bien» no es una regla. «Cuando una vela diaria cierra de nuevo por encima de la zona» sí lo es.

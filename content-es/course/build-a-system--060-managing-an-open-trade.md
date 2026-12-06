@@ -38,6 +38,28 @@ Pregúntate: **¿ha cambiado algo de las razones por las que entré?**
 - Si **sí** (por ejemplo, la estructura se rompió), el plan puede decir que salgas.
 - Si **no**, solo cambiaron tus sentimientos. Esa es la señal de no hacer nada.
 
+```viz
+{
+ "type": "flow",
+ "title": "¿Ha cambiado algo de los motivos por los que entraste?",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Tu plan puede decir: sal",
+   "tone": "blue",
+   "text": "La estructura en la que te apoyabas se rompió. La idea ya no vale.",
+   "label": "Sí"
+  },
+  {
+   "title": "No hagas nada",
+   "tone": "gain",
+   "text": "Solo han cambiado tus sensaciones. El stop está donde falla la idea, no donde te pones nervioso.",
+   "label": "No"
+  }
+ ]
+}
+```
+
 ## Reduce la tentación
 
 - Dimensiona para que una pérdida en tu stop sea realmente tolerable.

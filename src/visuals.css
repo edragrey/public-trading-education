@@ -64,7 +64,8 @@
 
 /* flow cards */
 .viz-flowrow { display: flex; align-items: stretch; gap: 0; }
-.viz-flowrow.is-compare { gap: 12px; }
+.viz-flowrow.is-compare { gap: 12px; flex-wrap: wrap; }
+.viz-flowrow.is-compare .viz-flow-item { flex: 1 1 130px; }
 .viz-flow-item { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding: 10px 12px; background: var(--bg, transparent); }
 .viz-flow-item.t-gain { border-left-color: var(--gain); } .viz-flow-item.t-loss { border-left-color: var(--loss); } .viz-flow-item.t-blue { border-left-color: var(--viz-blue); } .viz-flow-item.t-ink { border-left-color: var(--ink); }
 .viz-flow-label { display: block; font: 600 .72rem var(--sans); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); margin-bottom: 2px; }
@@ -83,7 +84,7 @@
 .viz-flowrow.is-long .viz-flow-item { flex-basis: auto; }
 .viz-flowrow.is-long .viz-flow-arrow { flex: 0 0 18px; width: 2px; height: auto; align-self: center; margin: 3px 0; }
 .viz-flowrow.is-long .viz-flow-arrow::after { right: auto; top: auto; bottom: -1px; left: -4px; border: 5px solid transparent; border-top: 7px solid var(--muted); border-bottom: 0; }
-@media (max-width: 560px) { .viz-flowrow.is-compare { flex-direction: column; } }
+@media (max-width: 560px) { .viz-flowrow.is-compare { flex-direction: column; } .viz-flowrow.is-compare .viz-flow-item { flex: 0 0 auto; } }
 
 /* ---------- animation (only when visuals.js adds .viz-armed; plays once on .is-on) ---------- */
 .viz:not(.viz-armed) .only { display: none; }
