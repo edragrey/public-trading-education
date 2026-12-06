@@ -58,7 +58,7 @@ Tones: `ink`, `muted`, `blue`, `gain`, `loss`. Images go in `src/visuals/` (serv
 | --- | --- | --- |
 | Risk ideas (stop loss, position size, liquidation, leverage, drawdowns, expectancy) | animated story chart or `pairs`, step notes | constructed example or pure arithmetic, labelled |
 | Chart reading (candles, timeframes, trends, support/resistance, volume, indicators) | a constructed animation to explain, then a **real chart** of the same idea | real data from two sources (OKX + CoinGecko for crypto; official sources for others) |
-| Order types and platforms | photos of real exchanges; order-screen screenshots (see open question) | Commons, public domain |
+| Order types and platforms | photos of real exchanges; order screens from **official exchange help/docs pages** quoted with credit where their terms allow, otherwise a **rebuilt order form clearly labelled as an illustration** | Commons, exchange help centres. Never ask Edra for screenshots. |
 | Macro (rates, inflation, the dollar) | real step/line charts | central banks and statistics offices, plus FRED |
 | Case studies (March 2020, Terra, FTX, GameStop) | **real source pages** (court, SEC, CFTC, company statements) + real price chart of the episode | official pages, public domain |
 | Companies and projects named in a lesson | `logos`, shown once, credited | official or Commons files |
