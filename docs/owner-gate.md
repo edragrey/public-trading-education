@@ -28,3 +28,11 @@ storage; this project never gets the Desk's database URL or Blob token.
 
 `tests/owner-gate.test.mjs` is the signed-out check: it fails if any page or API passes without the owner cookie.
 Add any new top-level path to its `PRIVATE` list.
+
+## Progress follows the owner across devices
+
+With the gate on, every page loads `src/owner-sync.js`. It syncs four browser keys (`tb-learn-v1`,
+`tb-course-completed-v1`, `tb-quiz-v1`, `tb-concept-progress-v1`) with the owner's private copy on the Desk,
+`/desk/api/vendara-progress` (a private Blob document there; nothing is stored in this project). It pulls on page
+load, pushes a few seconds after a change, and merges when two devices changed (`src/progress-merge.js`:
+answers from both are kept, never lost). The export/import buttons on Today still work as a spare backup.
