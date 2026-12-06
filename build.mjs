@@ -4,6 +4,7 @@ import path from "node:path";
 import { marked } from "marked";
 import access from "./access.config.js";
 import { accountsEnabled, isFreePath } from "./lib/token.js";
+import { ownerGateOn } from "./lib/owner-gate.js";
 import { STR } from "./src/i18n.mjs";
 import { COPY as EXPLAINER } from "./src/explainer-copy.js";
 import { explainerPage } from "./src/explainer-page.js";
@@ -12,7 +13,8 @@ import { CONCEPT_COPY } from "./src/concept-copy.js";
 import { LEARN } from "./src/learn-copy.js";
 const SCENARIOS = JSON.parse(fs.readFileSync(new URL("./content/scenarios.json", import.meta.url), "utf8")).scenarios;
 // Accounts are on only when every env var is set in Vercel (see docs/accounts.md). Changing them needs a redeploy.
-const ACCOUNTS = accountsEnabled(process.env);
+const OWNER_GATE = ownerGateOn(process.env); // whole site private to the owner (see docs/owner-gate.md)
+const ACCOUNTS = !OWNER_GATE && accountsEnabled(process.env);
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const cfg = JSON.parse(fs.readFileSync(path.join(root, "site.config.json"), "utf8"));
@@ -74,7 +76,7 @@ const logo = `<img class="logo" src="/vendara-logo.png" alt="" aria-hidden="true
 // Runs before the page paints so a saved theme never flashes. "tb-theme" is light, dark, or unset (match device).
 const themeBoot = `(function(){try{var t=localStorage.getItem("tb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()`;
 
-const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/learn/", LEARN[L.code].nav], ["/briefings/", L.nav.briefings], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about]];
+const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/learn/", LEARN[L.code].nav], ["/briefings/", L.nav.briefings], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about], ...(OWNER_GATE ? [["/desk/", "Desk"]] : [])];
 const tagline = () => (L.code === "es" && cfg.es?.tagline) || cfg.tagline;
 const siteDesc = () => (L.code === "es" && cfg.es?.description) || cfg.description;
 const OTHER = { en: "es", es: "en" };
@@ -130,7 +132,7 @@ ${content}
     </div>
     <div class="foot-row">
       <a class="brand small" href="/">${logo}<span>${esc(cfg.name)}</span></a>
-      <nav aria-label="Footer">${footLinks}<a href="/privacy/">${L.privacy}</a></nav>
+      <nav aria-label="Footer">${footLinks}<a href="/privacy/">${L.privacy}</a>${OWNER_GATE ? `<form method="post" action="/api/auth/owner" class="inline-form"><input type="hidden" name="logout" value="1"><button class="text-button" type="submit">${L.code === "es" ? "Cerrar sesión" : "Sign out"}</button></form>` : ""}</nav>
       <fieldset class="theme-pick" data-theme-pick><legend>${L.theme}</legend><button type="button" data-set="light">${L.light}</button><button type="button" data-set="dark">${L.dark}</button><button type="button" data-set="auto">${L.auto}</button></fieldset>
       <p class="copy">&copy; ${new Date().getFullYear()} ${esc(cfg.name)}</p>
     </div>
@@ -145,7 +147,7 @@ ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" 
 </html>`;
   // Spanish pages live under /es/ with the same paths. Internal links in templates and lesson text are written
   // as plain /course/... paths and get the prefix here, except assets and the API.
-  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|style\.css|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
+  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|desk\/|style\.css|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
   const alt = ["en", "es"].map((c) => `<link rel="alternate" hreflang="${c}" href="${STR[c].prefix}${urlPath}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${urlPath}">`;
   html = html.replace("@@ALT@@", alt).replace("@@SWITCH@@", `${other.prefix}${urlPath}`);
   const dir = path.join(out, L.prefix, urlPath);
@@ -697,5 +699,39 @@ L = STR.en;
 page("/404-tmp/", "Page not found", `<div class="empty"><span class="band-icon">${icon("search")}</span><h1>Page not found</h1><p>That page doesn't exist, or it moved.</p><p><a class="btn" href="/">Go to the home page</a></p></div>`);
 fs.renameSync(path.join(out, "404-tmp/index.html"), path.join(out, "404.html"));
 fs.rmSync(path.join(out, "404-tmp"), { recursive: true });
+// Owner sign-in page: standalone (no menu, so it links to nothing private), English + Spanish together.
+if (OWNER_GATE) {
+  fs.mkdirSync(path.join(out, "login"), { recursive: true });
+  fs.writeFileSync(path.join(out, "login", "index.html"), `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>${themeBoot}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entrar · ${esc(cfg.name)}</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/vendara-icon.png" type="image/png">
+</head>
+<body>
+<main id="main" class="wrap">
+  <section class="acct-card owner-login">
+    <p class="brand">${logo}<span>${esc(cfg.name)}</span></p>
+    <h1>Entrar <span class="muted">/ Sign in</span></h1>
+    <p class="muted">Vendara es privada. Escribe tu contraseña. <span lang="en">Vendara is private. Type your password.</span></p>
+    <form method="post" action="/api/auth/owner">
+      <input type="hidden" name="next" value="/">
+      <label class="field"><span>Contraseña / Password</span><input type="password" name="password" autocomplete="current-password" required autofocus></label>
+      <button class="btn" type="submit">Entrar ${icon("arrow", "icon xs")}</button>
+      <p class="form-msg" role="status" data-msg></p>
+    </form>
+  </section>
+</main>
+<script>(function(){var q=new URLSearchParams(location.search),n=q.get("next");if(n&&n.charAt(0)==="/"&&n.charAt(1)!=="/")document.querySelector("[name=next]").value=n;var m=document.querySelector("[data-msg]");if(q.get("wrong"))m.textContent="Contraseña incorrecta. / Wrong password.";if(q.get("out"))m.textContent="Has cerrado sesión. / Signed out.";})()</script>
+<script src="/theme.js" defer></script>
+</body>
+</html>`);
+}
+fs.writeFileSync(path.join(out, "robots.txt"), OWNER_GATE ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n");
 for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
-console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}.`);
+console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}. Owner gate ${OWNER_GATE ? "ON (whole site private)" : "off"}.`);

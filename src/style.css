@@ -638,3 +638,9 @@ a.tile:hover { border-color: var(--accent); color: var(--ink); }
 .sess-sources { margin: 16px 0 8px; font-size: .9rem; }
 .sess-sources summary { cursor: pointer; font-weight: 600; }
 .sess-sources ul { margin: 8px 0 0; padding-left: 18px; }
+
+/* Owner sign-in page and footer sign-out (owner gate) */
+.owner-login { max-width: 26rem; margin: 12vh auto 0; }
+.owner-login .brand { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
+.owner-login form { display: grid; gap: .9rem; margin-top: 1rem; }
+.inline-form { display: inline; margin: 0; }

@@ -1,6 +1,6 @@
 # Public Trading Education
 
-Keep this public education site separate from the private crypto desk. Never put private trades, transcripts, credentials, or individual learners' understanding marks in public content files.
+Keep this education site's code and content separate from the private crypto desk. Since 6 Dec 2026 the whole site is private to its owner behind one sign-in, with the Desk served at `/desk/` (see `docs/owner-gate.md`); still never copy Desk data into this repo. Never put private trades, transcripts, credentials, or individual learners' understanding marks in public content files.
 
 ## Every video/transcript explanation
 

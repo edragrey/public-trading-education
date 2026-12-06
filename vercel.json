@@ -286,6 +286,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/desk", "destination": "https://crypto-command-center-steel.vercel.app/desk/" },
+    { "source": "/desk/:path*", "destination": "https://crypto-command-center-steel.vercel.app/desk/:path*" },
     { "source": "/briefings/:id", "destination": "/briefings/" },
     { "source": "/briefings/:id/", "destination": "/briefings/" },
     { "source": "/es/briefings/:id", "destination": "/es/briefings/" },

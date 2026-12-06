@@ -1,14 +1,36 @@
-// Vercel Routing Middleware: lessons need a signed-in account, except the free ones in access.config.js.
-// It does nothing until accounts are switched on (all env vars set), so the site keeps working as before.
+// Vercel Routing Middleware.
+// 1. Owner gate (AUTH_SECRET + OWNER_PASSWORD set): every page, file and API needs the owner's sign-in,
+//    except the sign-in page itself. This also covers /desk/, which is forwarded to the Desk project.
+// 2. Otherwise, the older optional accounts gate for lessons (does nothing until accounts are switched on).
 import { next } from "@vercel/functions";
 import access from "./access.config.js";
 import { SESSION_COOKIE, accountsEnabled, isFreePath, readCookie, verifySession } from "./lib/token.js";
+import { isOpenPath, isOwner, ownerGateOn } from "./lib/owner-gate.js";
 
-export const config = { matcher: ["/course/:module/:path+", "/es/course/:module/:path+"] };
+export const config = { matcher: ["/:path*"] };
+
+const PRIVATE_HEADERS = { "cache-control": "private, no-store", "x-robots-tag": "noindex, nofollow, noarchive" };
+
+export async function ownerGate(request, env) {
+  const url = new URL(request.url);
+  if (isOpenPath(url.pathname)) return next({ headers: { "x-robots-tag": "noindex, nofollow, noarchive" } });
+  if (await isOwner(request, env)) return next({ headers: PRIVATE_HEADERS });
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/desk/api/") || request.method !== "GET") {
+    return new Response(JSON.stringify({ error: "Sign in required." }), {
+      status: 401,
+      headers: { "content-type": "application/json; charset=utf-8", ...PRIVATE_HEADERS },
+    });
+  }
+  const to = new URL("/login/", url);
+  to.searchParams.set("next", url.pathname + url.search);
+  return new Response(null, { status: 302, headers: { location: to.toString(), ...PRIVATE_HEADERS } });
+}
 
 export default async function middleware(request) {
   const env = process.env;
+  if (ownerGateOn(env)) return ownerGate(request, env);
   const url = new URL(request.url);
+  if (!/^\/(es\/)?course\/[^/]+\/.+/.test(url.pathname)) return next();
   if (!accountsEnabled(env) || isFreePath(url.pathname, access)) return next();
   const session = await verifySession(readCookie(request.headers.get("cookie"), SESSION_COOKIE), env.AUTH_SECRET);
   if (session) return next({ headers: { "cache-control": "private, no-store" } });
