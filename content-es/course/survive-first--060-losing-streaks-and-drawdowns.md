@@ -41,6 +41,42 @@ Se usa el mismo porcentaje de lo que queda tras cada pérdida, así que los núm
   <p class="calc-out">Mi cuenta cae aproximadamente un <strong data-out="dd">18%</strong>. Para recuperarme necesito una ganancia de aproximadamente <b data-out="back">22%</b>.</p>
 </div>
 
+```viz
+{
+ "type": "pairs",
+ "title": "Remontar siempre cuesta más que caer",
+ "alt": "Barras por parejas. Caer un 10 % exige ganar un 11 % para volver. Caer un 18 % exige un 22 %. Caer un 40 % exige un 67 %. Caer un 65 % exige un 186 %.",
+ "leftTitle": "Caída",
+ "rightTitle": "Ganancia para volver",
+ "rows": [
+  {
+   "label": "10 pérdidas arriesgando el 1 %",
+   "a": -10,
+   "b": 11
+  },
+  {
+   "label": "10 pérdidas arriesgando el 2 %",
+   "a": -18,
+   "b": 22
+  },
+  {
+   "label": "10 pérdidas arriesgando el 5 %",
+   "a": -40,
+   "b": 67
+  },
+  {
+   "label": "10 pérdidas arriesgando el 10 %",
+   "a": -65,
+   "b": 186
+  }
+ ],
+ "caption": "La fila de 10 pérdidas de la tabla, y lo que exige cada caída para volver a donde empezaste.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Planificarlo por adelantado
 
 El momento de decidir qué harás en un drawdown es **antes** de que ocurra, mientras estás tranquilo. Algunas reglas habituales que la gente escribe:

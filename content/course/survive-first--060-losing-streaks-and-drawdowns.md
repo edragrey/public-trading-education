@@ -41,6 +41,42 @@ These use the same percentage of whatever is left after each loss, so the number
   <p class="calc-out">My account falls by about <strong data-out="dd">18%</strong>. To get back I need a gain of about <b data-out="back">22%</b>.</p>
 </div>
 
+```viz
+{
+ "type": "pairs",
+ "title": "The climb back is always steeper than the fall",
+ "alt": "Paired bars. Down 10% needs a gain of 11% to get back. Down 18% needs 22%. Down 40% needs 67%. Down 65% needs 186%.",
+ "leftTitle": "Fall",
+ "rightTitle": "Gain needed to get back",
+ "rows": [
+  {
+   "label": "10 losses at 1% risk",
+   "a": -10,
+   "b": 11
+  },
+  {
+   "label": "10 losses at 2% risk",
+   "a": -18,
+   "b": 22
+  },
+  {
+   "label": "10 losses at 5% risk",
+   "a": -40,
+   "b": 67
+  },
+  {
+   "label": "10 losses at 10% risk",
+   "a": -65,
+   "b": 186
+  }
+ ],
+ "caption": "The 10-loss row of the table, and what each fall needs to get back to where you started.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Planning for it in advance
 
 The time to decide what you'll do in a drawdown is **before** it happens, while you're calm. A few common rules people write down:

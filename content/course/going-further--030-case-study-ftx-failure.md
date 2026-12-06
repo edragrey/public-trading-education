@@ -9,6 +9,52 @@ needs: where-you-trade
 
 Third case study. For this one we rely on a US bankruptcy court record, which is a primary source.
 
+```viz
+{
+ "type": "logos",
+ "alt": "logos FTX Alameda SEC",
+ "caption": "The companies and the regulator in this story. Logos are trademarks of their owners and shown only to identify them; the seal does not mean the SEC endorses this course.",
+ "items": [
+  {
+   "name": "FTX",
+   "src": "/visuals/ftx-logo.svg",
+   "width": 130,
+   "height": 40,
+   "credit": {
+    "text": "Wikimedia Commons",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:FTX_logo.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  },
+  {
+   "name": "Alameda Research",
+   "src": "/visuals/alameda-research-logo.svg",
+   "width": 216,
+   "height": 40,
+   "credit": {
+    "text": "Wikimedia Commons",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Alameda_Research_logo.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  },
+  {
+   "name": "SEC",
+   "src": "/visuals/sec-seal.webp",
+   "width": 40,
+   "height": 40,
+   "credit": {
+    "text": "U.S. Government, via Wikimedia Commons",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Securities_and_Exchange_Commission.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  }
+ ]
+}
+```
+
 ## What happened
 
 **FTX Trading Ltd.**, a large crypto exchange, and its sister trading firm **Alameda Research Ltd.** filed voluntary petitions for protection under **Chapter 11** of the US bankruptcy code on **11 and 14 November 2022**. The US Bankruptcy Court for the District of Delaware lists these dates in its opinions.
@@ -16,6 +62,23 @@ Third case study. For this one we rely on a US bankruptcy court record, which is
 In its description of the failure, the court says the founder's "borrowing" of customer deposits to fund Alameda's investments **left FTX in a precarious position**. Customers could withdraw their funds at any time, but neither FTX Trading nor Alameda had the assets to satisfy customer withdrawal requests.
 
 In plain words: money customers believed was sitting safely on the exchange had been used elsewhere. When many customers asked for their money back, it wasn't all there.
+
+```viz
+{
+ "type": "image",
+ "kind": "source",
+ "src": "/visuals/sec-ftx-press-release-2022-219.webp",
+ "width": 680,
+ "height": 662,
+ "alt": "Screenshot of the SEC press release 2022-219 of 13 December 2022: SEC Charges Samuel Bankman-Fried with Defrauding Investors in Crypto Asset Trading Platform FTX. Subtitle: Defendant concealed his diversion of FTX customers' funds to crypto trading firm Alameda Research while raising more than $1.8 billion from investors.",
+ "caption": "A second official record. On 13 December 2022 the US Securities and Exchange Commission charged FTX's co-founder and CEO. Its complaint alleges that FTX customers' money was diverted to Alameda Research.",
+ "credit": {
+  "text": "U.S. Securities and Exchange Commission, press release 2022-219, 13 Dec 2022. Screenshot taken 6 Dec 2026.",
+  "licence": "Public domain (work of the US federal government)",
+  "url": "https://www.sec.gov/newsroom/press-releases/2022-219"
+ }
+}
+```
 
 ## Why this matters to you
 

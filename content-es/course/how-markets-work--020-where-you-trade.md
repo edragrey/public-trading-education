@@ -16,6 +16,24 @@ Un **exchange** es el propio mercado, con el libro de órdenes de las lecciones 
 - En cripto, a menudo puedes registrarte directamente en un exchange y operar allí.
 - Las bolsas de valores normalmente no atienden directamente a clientes particulares. Llegas a ellas a través de un bróker.
 
+```viz
+{
+ "type": "image",
+ "kind": "photo",
+ "src": "/visuals/nyse-trading-floor-highsmith.webp",
+ "width": 1000,
+ "height": 670,
+ "alt": "Vista amplia del parqué de la Bolsa de Nueva York: puestos de negociación llenos de pantallas, cables en el techo, gente en el parqué y una gran pancarta de NYSE.",
+ "caption": "Un mercado real: el parqué de la Bolsa de Nueva York (NYSE) en Wall Street, fotografiado por Carol M. Highsmith en algún momento entre 1980 y 2006.",
+ "credit": {
+  "text": "Carol M. Highsmith, Biblioteca del Congreso de EE. UU., vía Wikimedia Commons",
+  "licence": "Dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_trading_floor_on_Wall_Street,_New_York,_New_York_LCCN2011634218.tif",
+  "urlLabel": "Wikimedia Commons"
+ }
+}
+```
+
 ## Bróker
 
 Un **bróker** es una empresa que envía tus órdenes a un exchange por ti. Las aplicaciones de trading de acciones son brókeres. Muchos exchanges de cripto también actúan como brókeres: ingresas dinero y ellos se encargan del resto.

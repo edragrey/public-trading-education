@@ -35,6 +35,285 @@ La **resistencia** es una zona de precios donde las subidas se han detenido ante
 - Subió hasta unos **60 $** dos veces, y cada vez retrocedió. La llamarían **60 $ una zona de resistencia**.
 - Entre ambas, la moneda estaba en un **rango** de aproximadamente 48 $ a 60 $.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "title": "Un rango, paso a paso",
+ "alt": "Animación de la moneda hipotética durante tres meses: el precio se mueve entre unos 48 $ y 60 $. Se dibuja una línea de soporte en 48 $, donde rebotó tres veces, y una de resistencia en 60 $, donde se dio la vuelta dos veces.",
+ "padRight": 130,
+ "compact": {
+  "padRight": 116,
+  "padLeft": 44
+ },
+ "xTicks": [
+  {
+   "x": 0,
+   "label": "Mes 1"
+  },
+  {
+   "x": 13,
+   "label": "Mes 2"
+  },
+  {
+   "x": 26,
+   "label": "Mes 3"
+  }
+ ],
+ "y": {
+  "min": 44,
+  "max": 64,
+  "unit": "$"
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [
+     0,
+     54
+    ],
+    [
+     1,
+     55.5
+    ],
+    [
+     2,
+     56.8
+    ],
+    [
+     3,
+     58
+    ],
+    [
+     4,
+     59.2
+    ],
+    [
+     5,
+     59.8
+    ],
+    [
+     6,
+     59.6
+    ],
+    [
+     7,
+     58
+    ],
+    [
+     8,
+     56
+    ],
+    [
+     9,
+     53.8
+    ],
+    [
+     10,
+     51.5
+    ],
+    [
+     11,
+     49.6
+    ],
+    [
+     12,
+     48.3
+    ],
+    [
+     13,
+     49.8
+    ],
+    [
+     14,
+     52
+    ],
+    [
+     15,
+     54.5
+    ],
+    [
+     16,
+     56.9
+    ],
+    [
+     17,
+     58.6
+    ],
+    [
+     18,
+     59.5
+    ],
+    [
+     19,
+     59.8
+    ],
+    [
+     20,
+     58.2
+    ],
+    [
+     21,
+     55.6
+    ],
+    [
+     22,
+     53
+    ],
+    [
+     23,
+     50.5
+    ],
+    [
+     24,
+     48.9
+    ],
+    [
+     25,
+     47.9
+    ],
+    [
+     26,
+     48.6
+    ],
+    [
+     27,
+     50.6
+    ],
+    [
+     28,
+     53
+    ],
+    [
+     29,
+     55.2
+    ],
+    [
+     30,
+     56.1
+    ],
+    [
+     31,
+     54.6
+    ],
+    [
+     32,
+     52.4
+    ],
+    [
+     33,
+     50.2
+    ],
+    [
+     34,
+     48.8
+    ],
+    [
+     35,
+     48.4
+    ],
+    [
+     36,
+     49.5
+    ],
+    [
+     37,
+     50.8
+    ],
+    [
+     38,
+     51.5
+    ]
+   ],
+   "tone": "ink",
+   "step": 1
+  }
+ ],
+ "levels": [
+  {
+   "y": 48,
+   "label": "Soporte ~48 $",
+   "tone": "blue",
+   "align": "out",
+   "step": 2
+  },
+  {
+   "y": 60,
+   "label": "Resistencia ~60 $",
+   "tone": "blue",
+   "align": "out",
+   "step": 3
+  }
+ ],
+ "marks": [
+  {
+   "x": 12,
+   "y": 48.3,
+   "dir": "up",
+   "label": "",
+   "tone": "blue",
+   "step": 2,
+   "len": 18
+  },
+  {
+   "x": 25,
+   "y": 47.9,
+   "dir": "up",
+   "label": "",
+   "tone": "blue",
+   "step": 2,
+   "len": 18
+  },
+  {
+   "x": 35,
+   "y": 48.4,
+   "dir": "up",
+   "label": "",
+   "tone": "blue",
+   "step": 2,
+   "len": 18
+  },
+  {
+   "x": 5,
+   "y": 59.8,
+   "dir": "down",
+   "label": "",
+   "tone": "blue",
+   "step": 3,
+   "len": 18
+  },
+  {
+   "x": 19,
+   "y": 59.8,
+   "dir": "down",
+   "label": "",
+   "tone": "blue",
+   "step": 3,
+   "len": 18
+  }
+ ],
+ "steps": [
+  {
+   "note": "Tres meses de una moneda inventada."
+  },
+  {
+   "note": "Cayó a unos **48 $** tres veces y rebotó: una zona de **soporte**."
+  },
+  {
+   "note": "Subió a unos **60 $** dos veces y volvió a bajar: una zona de **resistencia**."
+  },
+  {
+   "note": "Entre ambas, la moneda se movió de lado: un **rango** de unos 48 $ a 60 $. El gráfico describe solo el pasado."
+  }
+ ],
+ "caption": "",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Por qué estas zonas pueden importar
 
 No hay magia en un número. Estas zonas importan solo porque **la gente las recuerda**. Los compradores que se perdieron el último rebote en 48 $ pueden colocar órdenes ahí. Los vendedores que se quedaron atascados en 60 $ pueden vender cuando recuperen su dinero. Mucha gente mirando la misma zona puede hacer que actúe como suelo o techo, durante un tiempo.
