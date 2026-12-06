@@ -25,6 +25,46 @@ Trading comes with an endless stream of news, posts, charts and opinions. Most o
 - **Social media and chats:** fast and noisy. Treat as rumours until checked.
 - **Anonymous accounts and paid promotions:** the lowest trust.
 
+```viz
+{
+ "type": "flow",
+ "title": "Sources, from most to least trust",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Primary data",
+   "tone": "gain",
+   "text": "Filings, exchange notices, block explorers, official statements.",
+   "label": "1"
+  },
+  {
+   "title": "Reputable news",
+   "tone": "gain",
+   "text": "Named sources, corrections.",
+   "label": "2"
+  },
+  {
+   "title": "Analysis and commentary",
+   "tone": "blue",
+   "text": "Ideas, but opinion.",
+   "label": "3"
+  },
+  {
+   "title": "Social media and chats",
+   "tone": "ink",
+   "text": "Rumours until checked.",
+   "label": "4"
+  },
+  {
+   "title": "Anonymous accounts, paid promotion",
+   "tone": "loss",
+   "text": "Lowest trust.",
+   "label": "5"
+  }
+ ]
+}
+```
+
 ## A simple test for any claim
 
 1. **Who is saying it, and what do they gain?**

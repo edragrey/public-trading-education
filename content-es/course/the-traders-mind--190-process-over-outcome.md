@@ -27,6 +27,40 @@ El segundo tomó una buena decisión y asumió una pérdida normal. El primero t
 
 La mayoría de los traders sienten las casillas de arriba a la izquierda y de abajo a la derecha. Las otras dos son donde están las lecciones de verdad.
 
+```viz
+{
+ "type": "flow",
+ "title": "Las cuatro casillas",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Ganancia merecida",
+   "tone": "gain",
+   "text": "Buen proceso, buen resultado.",
+   "label": "Buen proceso"
+  },
+  {
+   "title": "Mala suerte: sigue",
+   "tone": "blue",
+   "text": "Buen proceso, mal resultado.",
+   "label": "Buen proceso"
+  },
+  {
+   "title": "Suerte tonta: peligrosa",
+   "tone": "loss",
+   "text": "Mal proceso, buen resultado. Enseña la lección equivocada.",
+   "label": "Mal proceso"
+  },
+  {
+   "title": "Pérdida merecida: corrígela",
+   "tone": "loss",
+   "text": "Mal proceso, mal resultado.",
+   "label": "Mal proceso"
+  }
+ ]
+}
+```
+
 ## Qué cuenta como buen proceso
 
 - La operación encajaba con un **setup escrito**.

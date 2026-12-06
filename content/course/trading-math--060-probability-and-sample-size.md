@@ -21,6 +21,35 @@ You made money on 7 of your last 10 trades. Are you good? Maybe. Maybe you were 
 
 With few trades, almost anything can happen by chance. With many, the results settle toward the truth. That is why one great week proves nothing and one bad week proves nothing.
 
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "dec": 1,
+ "animate": true,
+ "title": "A trader with no edge winning 70% or more, by luck",
+ "alt": "Bars: over 10 trades a 50/50 trader wins 7 or more about 17.2% of the time; over 100 trades, winning 70 or more happens about 0.004% of the time, too small to see.",
+ "rows": [
+  {
+   "label": "Out of 10 trades: 7 or more wins",
+   "value": 17.2,
+   "tone": "blue"
+  },
+  {
+   "label": "Out of 100 trades: 70 or more wins",
+   "value": 0.004,
+   "tone": "blue",
+   "text": "0.004%"
+  }
+ ],
+ "caption": "About 1 in 6 over 10 trades. About 1 in 25,000 over 100. Small samples flatter luck.",
+ "provenance": {
+  "math": true,
+  "note": "Binomial probabilities for a fair 50/50 win chance."
+ }
+}
+```
+
 ## Streaks happen in random data
 
 Flip a fair coin 100 times and a run of 6 or 7 heads or tails in a row is **normal**. A losing streak does not mean you are broken, and a winning streak does not mean you are skilled. This is why the losing streak lesson tells you to plan for runs of losses.

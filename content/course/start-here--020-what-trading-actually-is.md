@@ -25,6 +25,49 @@ Before a trade exists, someone has to answer:
 
 You do not need perfect answers. You do need answers that are clear enough to write down and review later.
 
+```viz
+{
+ "type": "flow",
+ "title": "Six questions inside every trade",
+ "arrows": true,
+ "items": [
+  {
+   "title": "What am I trading?",
+   "tone": "ink",
+   "label": "1"
+  },
+  {
+   "title": "Why this one?",
+   "tone": "ink",
+   "text": "Evidence, not hope.",
+   "label": "2"
+  },
+  {
+   "title": "What makes me enter?",
+   "tone": "ink",
+   "label": "3"
+  },
+  {
+   "title": "How much can I lose?",
+   "tone": "loss",
+   "text": "Not how much I put in.",
+   "label": "4"
+  },
+  {
+   "title": "Where is the idea wrong?",
+   "tone": "loss",
+   "label": "5"
+  },
+  {
+   "title": "What will I do next?",
+   "tone": "blue",
+   "text": "Win, loss, or nothing happens.",
+   "label": "6"
+  }
+ ]
+}
+```
+
 ## Trading is not the same as investing
 
 Investing usually starts with a longer-term belief about an asset, a business or an economy. Trading usually starts with a defined setup, a time horizon and a plan for what happens if the setup fails.

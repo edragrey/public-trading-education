@@ -34,6 +34,53 @@ El curso tiene tres etapas. Hazlas en orden: cada una usa las palabras y los há
 
 Tu primera operación en simulado, al final de Cómo funcionan los mercados, te acompaña a lo largo del curso: calculas su tamaño, fijas su stop y escribes su plan y su entrada de diario.
 
+```viz
+{
+ "type": "flow",
+ "title": "El camino del curso",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Empieza aquí",
+   "tone": "ink",
+   "label": "1"
+  },
+  {
+   "title": "Cómo funcionan los mercados",
+   "tone": "ink",
+   "text": "Termina con tu primera operación en papel.",
+   "label": "2"
+  },
+  {
+   "title": "Primero, sobrevivir",
+   "tone": "loss",
+   "text": "Cómo limitar una pérdida.",
+   "label": "3"
+  },
+  {
+   "title": "Leer el mercado",
+   "tone": "blue",
+   "label": "4"
+  },
+  {
+   "title": "Construir un sistema",
+   "tone": "blue",
+   "label": "5"
+  },
+  {
+   "title": "La mente del trader",
+   "tone": "blue",
+   "label": "6"
+  },
+  {
+   "title": "Ir más allá",
+   "tone": "gain",
+   "label": "7"
+  }
+ ]
+}
+```
+
 ## Lo que este curso no promete
 
 - No da señales de compra ni de venta.

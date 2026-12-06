@@ -36,6 +36,40 @@ Hay dos tipos de gran pérdida muy distintos:
 - **No persigas la cifra.** Necesitar un +25 % para recuperar un −20 % es un inconveniente real (mira la lección de rachas perdedoras). Lento y constante es el camino de vuelta.
 - **Habla con alguien** de confianza, o escribe. Esconderlo lo hace más pesado.
 
+```viz
+{
+ "type": "flow",
+ "title": "Después de una gran pérdida, paso a paso",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Para y respira",
+   "tone": "loss",
+   "text": "Cierra el gráfico. Nada de grandes decisiones.",
+   "label": "Primera hora"
+  },
+  {
+   "title": "Escribe lo que pasó",
+   "tone": "ink",
+   "text": "¿Dentro de las reglas o rompiéndolas?",
+   "label": "Primer día"
+  },
+  {
+   "title": "Reduce tamaño, no esperanza",
+   "tone": "blue",
+   "text": "A la mitad, o vuelve al papel.",
+   "label": "Primera semana"
+  },
+  {
+   "title": "Vuelve",
+   "tone": "gain",
+   "text": "Plan releído, límites por escrito, menos tamaño.",
+   "label": "Cuando estés listo"
+  }
+ ]
+}
+```
+
 ## Sentimientos que puedes tener
 
 - **Vergüenza:** casi todo trader ha estado aquí. No es un veredicto sobre ti.

@@ -33,6 +33,84 @@ Cada una de esas cosas rompe una regla de los tres primeros módulos.
 
 La moneda pasa de 1,00 $ a 1,60 $ en dos días. El principiante compra a 1,55 $ sin stop. Dos días después vuelve a 1,20 $. Eso es una pérdida del −23 % en una operación que nunca tuvo plan, hecha por una sensación.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Comprar la sensación",
+ "alt": "Animación de la moneda inventada: sube de 1,00 $ a 1,60 $ en dos días. El principiante compra a 1,55 $ sin stop. Dos días después vuelve a estar en 1,20 $, una pérdida del 23 %.",
+ "y": {
+  "min": 0.8,
+  "max": 1.8,
+  "unit": "$",
+  "tickDecimals": 2,
+  "ticks": 6
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 1.0],
+    [1, 1.08],
+    [2, 1.15],
+    [3, 1.27],
+    [4, 1.36],
+    [5, 1.48],
+    [6, 1.6],
+    [7, 1.55],
+    [8, 1.47],
+    [9, 1.38],
+    [10, 1.33],
+    [11, 1.24],
+    [12, 1.2]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [7]
+  }
+ ],
+ "marks": [
+  {
+   "x": 7,
+   "y": 1.55,
+   "dir": "down",
+   "len": 12,
+   "label": "Compra a 1,55 $, sin stop",
+   "anchor": "start",
+   "tone": "blue",
+   "step": 2
+  },
+  {
+   "x": 12,
+   "y": 1.2,
+   "dir": "up",
+   "len": 16,
+   "label": "1,20 $: −23 %",
+   "anchor": "end",
+   "tone": "loss",
+   "step": 3
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Dos días:** de 1,00 $ a 1,60 $. Todo el mundo parece ganar."
+  },
+  {
+   "note": "**La sensación llega al máximo:** el principiante compra a 1,55 $, sin plan y sin stop."
+  },
+  {
+   "note": "**Dos días después:** 1,20 $. **−23 %** en una operación que nunca tuvo plan."
+  }
+ ],
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los precios son inventados."
+ }
+}
+```
+
 ## Por qué es tan fuerte
 
 Ver una ganancia que no conseguiste puede sentirse como una **pérdida**, aunque no hayas perdido nada. Las redes sociales lo empeoran: ves publicar a los ganadores, no a quienes compraron tarde o perdieron. Y el precio se mueve rápido, lo que hace que esperar parezca arriesgado, aunque *no operar* no cuesta nada.

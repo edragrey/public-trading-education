@@ -36,6 +36,40 @@ There are two very different kinds of big loss:
 - **Don't chase the number.** Needing +25% to recover from -20% is a real drawback (see the losing streaks lesson). Slow and steady is the way back.
 - **Talk to someone** you trust, or write. Hiding it makes it heavier.
 
+```viz
+{
+ "type": "flow",
+ "title": "After a big loss, step by step",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Stop and breathe",
+   "tone": "loss",
+   "text": "Close the chart. No big decisions.",
+   "label": "First hour"
+  },
+  {
+   "title": "Write what happened",
+   "tone": "ink",
+   "text": "Inside the rules, or rules broken?",
+   "label": "First day"
+  },
+  {
+   "title": "Reduce size, not hope",
+   "tone": "blue",
+   "text": "Halve it, or go back to paper.",
+   "label": "First week"
+  },
+  {
+   "title": "Come back",
+   "tone": "gain",
+   "text": "Plan re-read, limits written, smaller size.",
+   "label": "When ready"
+  }
+ ]
+}
+```
+
 ## Feelings you may have
 
 - **Shame:** nearly every trader has been here. It's not a verdict on you.

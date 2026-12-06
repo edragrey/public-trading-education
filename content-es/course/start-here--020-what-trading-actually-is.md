@@ -25,6 +25,49 @@ Antes de que exista una operación, alguien tiene que responder:
 
 No necesitas respuestas perfectas. Sí necesitas respuestas lo bastante claras como para escribirlas y revisarlas después.
 
+```viz
+{
+ "type": "flow",
+ "title": "Seis preguntas dentro de cada operación",
+ "arrows": true,
+ "items": [
+  {
+   "title": "¿Qué opero?",
+   "tone": "ink",
+   "label": "1"
+  },
+  {
+   "title": "¿Por qué esto?",
+   "tone": "ink",
+   "text": "Pruebas, no esperanza.",
+   "label": "2"
+  },
+  {
+   "title": "¿Qué me hace entrar?",
+   "tone": "ink",
+   "label": "3"
+  },
+  {
+   "title": "¿Cuánto puedo perder?",
+   "tone": "loss",
+   "text": "No cuánto meto.",
+   "label": "4"
+  },
+  {
+   "title": "¿Dónde falla la idea?",
+   "tone": "loss",
+   "label": "5"
+  },
+  {
+   "title": "¿Qué haré después?",
+   "tone": "blue",
+   "text": "Si gano, si pierdo o si no pasa nada.",
+   "label": "6"
+  }
+ ]
+}
+```
+
 ## Operar no es lo mismo que invertir
 
 Invertir suele empezar con una creencia a más largo plazo sobre un activo, un negocio o una economía. Operar suele empezar con una configuración definida, un horizonte temporal y un plan para lo que ocurre si la configuración falla.

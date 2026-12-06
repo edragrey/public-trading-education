@@ -16,6 +16,64 @@ Instead of asking "will this trade win?", ask "if I take my next 20 setups exact
 
 > **Hypothetical example.** Plan: 40% win rate, 2 to 1 reward, risk 1%. In 20 trades you'd expect about 8 wins and 12 losses: 8 × 2 − 12 × 1 = +4R. But a particular 20 could easily look quite different. The aim is to take all 20 the same way.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "padRight": 30,
+ "title": "8 wins, 12 losses, still +4R",
+ "alt": "Running total over 20 hypothetical trades with a 40% win rate and 2-to-1 reward: 8 wins of +2R and 12 losses of −1R. It goes below zero early and ends at +4R.",
+ "xLabel": "Trade number",
+ "y": {
+  "min": -4,
+  "max": 6,
+  "ticks": 6
+ },
+ "levels": [
+  {
+   "y": 0,
+   "tone": "muted"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 0],
+    [1, -1],
+    [2, 1],
+    [3, 0],
+    [4, -1],
+    [5, -2],
+    [6, 0],
+    [7, -1],
+    [8, -2],
+    [9, 0],
+    [10, -1],
+    [11, 1],
+    [12, 0],
+    [13, -1],
+    [14, 1],
+    [15, 0],
+    [16, 2],
+    [17, 1],
+    [18, 3],
+    [19, 2],
+    [20, 4]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "end": "+4R"
+  }
+ ],
+ "caption": "8 × 2R - 12 × 1R = +4R. Skip three of the winners out of doubt and the same set ends at −2R.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the trades are made up."
+ }
+}
+```
+
 ## What consistency includes
 
 - Same risk per trade (a fixed percentage).

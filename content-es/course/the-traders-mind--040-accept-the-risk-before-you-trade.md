@@ -26,6 +26,31 @@ El dolor viene de una distancia entre lo que esperabas y lo que ocurrió. Si esp
 
 > **Ejemplo hipotético.** Cuenta de 5.000 $. Arriesgas el 1 % (50 $). Has aceptado que 50 $ es el precio de la operación. Salta el stop: −50 $. Molesto, nada más. Compáralo con el trader que arriesgó el 10 % (500 $) sin pensarlo, y ahora se siente fatal.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "El mismo stop, dos tamaños, en una cuenta de 5000 $",
+ "alt": "Barras: arriesgando un 1 % se pierden 50 $ si salta el stop; arriesgando un 10 %, 500 $.",
+ "rows": [
+  {
+   "label": "Riesgo del 1 %, aceptado antes",
+   "value": -50
+  },
+  {
+   "label": "Riesgo del 10 %, sin pensarlo",
+   "value": -500
+  }
+ ],
+ "caption": "La primera pérdida molesta. La segunda te revuelve el estómago, y esa sensación decide lo siguiente.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los números son inventados."
+ }
+}
+```
+
 ## Una frase previa a la operación
 
 Prueba a decir (o escribir) esto antes de cada operación:

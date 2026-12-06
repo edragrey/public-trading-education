@@ -41,6 +41,40 @@ Each one pushes behaviour you'd regret: hold losers, hunt certainty, chase.
 
 It takes time. Expect progress to be slow and uneven, and don't judge yourself harshly for it.
 
+```viz
+{
+ "type": "flow",
+ "title": "Changing one belief",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Notice it",
+   "tone": "loss",
+   "text": "“Losses mean I failed.”",
+   "label": "1"
+  },
+  {
+   "title": "Question it",
+   "tone": "ink",
+   "text": "Fact, or habit?",
+   "label": "2"
+  },
+  {
+   "title": "Replace it",
+   "tone": "gain",
+   "text": "“Losses are a normal business cost.”",
+   "label": "3"
+  },
+  {
+   "title": "Act on it",
+   "tone": "blue",
+   "text": "In small size, again and again.",
+   "label": "4"
+  }
+ ]
+}
+```
+
 ## Common mistakes
 
 - Treating a belief as a fact.
