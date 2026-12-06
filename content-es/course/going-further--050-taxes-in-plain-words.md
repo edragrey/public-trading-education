@@ -38,6 +38,38 @@ Tu **base de coste** es lo que pagaste, incluidas las comisiones. Tu ganancia es
 
 Si compraste a distintos precios en distintos momentos, importan las reglas sobre **qué monedas se consideran vendidas primero** (por ejemplo primera en entrar, primera en salir, FIFO, u otras). Difieren según el país.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "Coste, importe de venta y ganancia",
+ "alt": "Barras del ejemplo hipotético: coste 505 $ (500 $ más 5 $ de comisiones), importe de venta 594 $ (600 $ menos 6 $ de comisiones), ganancia 89 $.",
+ "rows": [
+  {
+   "label": "Coste: 500 $ + 5 $ de comisiones",
+   "value": 505,
+   "tone": "muted"
+  },
+  {
+   "label": "Venta: 600 $ − 6 $ de comisiones",
+   "value": 594,
+   "tone": "blue"
+  },
+  {
+   "label": "Ganancia: 594 $ − 505 $",
+   "value": 89,
+   "tone": "gain"
+  }
+ ],
+ "caption": "Las comisiones cuentan en los dos lados. Si las olvidas, declaras 100 $ de ganancia en vez de 89 $.",
+ "provenance": {
+  "math": true,
+  "note": "Números hipotéticos del ejemplo de arriba."
+ }
+}
+```
+
 ## Algunos ejemplos (comprueba las normas vigentes)
 
 **Estados Unidos.** El IRS trata la cripto como propiedad, y venderla o cambiarla puede generar una ganancia o pérdida de capital. En general, las ganancias de activos mantenidos un año o menos tributan distinto que las de los mantenidos más tiempo. En las acciones existe además la **regla de la venta simulada (wash sale)**: si vendes con pérdida y vuelves a comprar la misma acción en una ventana corta, puede que no puedas reclamar la pérdida de inmediato. Los brókeres envían formularios de tus ventas de acciones; en cripto, puede que tengas que llevar más control tú mismo.

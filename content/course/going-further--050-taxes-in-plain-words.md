@@ -38,6 +38,38 @@ Your **cost basis** is what you paid, including fees. Your gain is what you sold
 
 If you bought at different prices at different times, rules about **which coins count as sold first** matter (for example first-in-first-out or others). These differ by country.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "Cost basis, proceeds and gain",
+ "alt": "Bars for the hypothetical example: cost basis $505 ($500 plus $5 fees), sale proceeds $594 ($600 minus $6 fees), gain $89.",
+ "rows": [
+  {
+   "label": "Cost basis: $500 + $5 fees",
+   "value": 505,
+   "tone": "muted"
+  },
+  {
+   "label": "Sale: $600 − $6 fees",
+   "value": 594,
+   "tone": "blue"
+  },
+  {
+   "label": "Gain: $594 − $505",
+   "value": 89,
+   "tone": "gain"
+  }
+ ],
+ "caption": "Fees count on both sides. Forget them and you report a gain of $100 instead of $89.",
+ "provenance": {
+  "math": true,
+  "note": "Hypothetical numbers from the example above."
+ }
+}
+```
+
 ## A few examples (check current rules)
 
 **United States.** The IRS treats crypto as property, and selling or swapping it can create a capital gain or loss. In general, gains on assets held a year or less are taxed differently from those held longer. For stocks, there is also a **wash sale rule**: if you sell at a loss and buy the same stock again within a short window, you may not be able to claim the loss right away. Brokers send forms of your sales for stocks; for crypto, you may need to track more yourself.

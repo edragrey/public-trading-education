@@ -22,6 +22,31 @@ Risks: the backing may not be there, the issuer can freeze or fail, the peg can 
 
 Check: who issues it, what backs it, whether there are independent reports, and whether you can redeem it.
 
+```viz
+{
+ "type": "flow",
+ "title": "Three kinds of stablecoin: what holds them at $1",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Fiat-backed",
+   "tone": "blue",
+   "text": "Dollars or similar assets held by an issuer. Safe only if they really exist and you can redeem."
+  },
+  {
+   "title": "Crypto-backed",
+   "tone": "blue",
+   "text": "Other crypto, often more than the coin's value, to cushion falls."
+  },
+  {
+   "title": "Algorithmic",
+   "tone": "loss",
+   "text": "Code and incentives, no assets underneath. Terra's UST was one."
+  }
+ ]
+}
+```
+
 ## DeFi (decentralised finance)
 
 **DeFi** means financial services run by code on a blockchain instead of a company: trading, lending and borrowing, with no sign-up.

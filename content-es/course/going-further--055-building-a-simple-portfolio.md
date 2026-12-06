@@ -26,6 +26,43 @@ Mucha gente piensa en tres capas:
 
 Tu reparto depende de tu edad, ingresos, objetivos y de lo bien que duermas cuando los precios bajan. No existe uno perfecto. Lo importante es **decidirlo a propósito**.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "10.000 $ en tres capas",
+ "alt": "Barras: seguridad 4000 $, núcleo 5500 $, parte para operar 500 $. Si esa parte cae un 50 %, la pérdida es de 250 $, un 2,5 % del total.",
+ "rows": [
+  {
+   "label": "Seguridad (efectivo)",
+   "value": 4000,
+   "tone": "muted"
+  },
+  {
+   "label": "Núcleo (largo plazo)",
+   "value": 5500,
+   "tone": "blue"
+  },
+  {
+   "label": "Parte para operar",
+   "value": 500,
+   "tone": "ink"
+  },
+  {
+   "label": "Si esa parte cae un 50 %",
+   "value": -250,
+   "tone": "loss"
+  }
+ ],
+ "caption": "El peor caso para esa parte son 250 $, un 2,5 % del total. Lo que te cuesta aprender tiene un techo.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los números son inventados."
+ }
+}
+```
+
 ## Por qué la parte pequeña te protege
 
 Una pequeña parte para operar te da margen para practicar sin arriesgar el dinero que no puedes perder. También ayuda a la psicología: cuando una pérdida no puede dañar tu vida, puedes seguir tu plan con más calma.
@@ -35,6 +72,34 @@ Una pequeña parte para operar te da margen para practicar sin arriesgar el dine
 Los precios mueven tu reparto sin que hagas nada. Si tu núcleo se duplica, pasa a ser una porción mayor. Una o dos veces al año, revisa tus números y devuelve dinero hacia tu plan. Fuerza un hábito sereno: recortar lo que creció y reforzar lo que se encogió.
 
 > **Ejemplo hipotético.** Planeabas un 70 % de núcleo y un 30 % de lo demás. Tras un año fuerte es 85 % y 15 %. Vendes un poco del núcleo, o pones dinero nuevo en la otra parte, para volver al 70/30.
+
+```viz
+{
+ "type": "flow",
+ "title": "Reequilibrar para volver al plan",
+ "arrows": true,
+ "items": [
+  {
+   "title": "70% / 30%",
+   "tone": "ink",
+   "text": "El plan: núcleo / resto.",
+   "label": "Plan"
+  },
+  {
+   "title": "85% / 15%",
+   "tone": "blue",
+   "text": "Un buen año lo movió.",
+   "label": "Tras un año"
+  },
+  {
+   "title": "70% / 30%",
+   "tone": "gain",
+   "text": "Recorta el núcleo o pon dinero nuevo en el resto.",
+   "label": "Reequilibrado"
+  }
+ ]
+}
+```
 
 ## Errores comunes
 

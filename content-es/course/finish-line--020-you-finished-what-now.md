@@ -36,6 +36,35 @@ Si has llegado a esta página, has trabajado mucho. Tómate un momento para reco
 
 En cualquier momento, parar también es una buena decisión. Aprender cómo funcionan los mercados y cómo te comportas bajo presión tiene valor aunque nunca operes.
 
+```viz
+{
+ "type": "flow",
+ "title": "Tus próximos noventa días",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Opera tu plan en papel",
+   "tone": "ink",
+   "text": "Lleva el diario. Sin dinero real.",
+   "label": "Semanas 1 a 4"
+  },
+  {
+   "title": "Revisa cada semana",
+   "tone": "ink",
+   "text": "Cambia una regla cada vez.",
+   "label": "Semanas 5 a 8"
+  },
+  {
+   "title": "Quizá una cantidad real muy pequeña",
+   "tone": "gain",
+   "text": "Solo si seguiste el plan. Mismas reglas.",
+   "label": "Semanas 9 a 12"
+  }
+ ],
+ "caption": "Parar en cualquier momento también es una buena decisión."
+}
+```
+
 ## Sigue aprendiendo
 
 - Relee las hojas resumen de los módulos una vez al mes.

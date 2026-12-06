@@ -11,6 +11,40 @@ You've learned the pieces. Now put them into **one page you could actually follo
 
 Write your answers in a note on your phone or on paper. Use made-up numbers while you practise. Keep the plan short: if it needs three pages, it's too complicated.
 
+```viz
+{
+ "type": "flow",
+ "title": "Your plan in four parts",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Why and how much",
+   "tone": "ink",
+   "text": "Goal, slice, risk per trade, daily stop.",
+   "label": "Part 1"
+  },
+  {
+   "title": "What I trade",
+   "tone": "ink",
+   "text": "Markets, timeframe, what I won't touch.",
+   "label": "Part 2"
+  },
+  {
+   "title": "The trade itself",
+   "tone": "ink",
+   "text": "Entry, stop, size, exit, minimum reward-to-risk.",
+   "label": "Part 3"
+  },
+  {
+   "title": "Me",
+   "tone": "blue",
+   "text": "Warning signs, after a big win or loss, review.",
+   "label": "Part 4"
+  }
+ ]
+}
+```
+
 ## Part 1: Why and how much
 
 1. **My goal.** Why am I doing this? (Learning, extra income, long-term growth, or just curiosity.) Be honest.

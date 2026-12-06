@@ -22,6 +22,31 @@ Riesgos: puede que el respaldo no esté, el emisor puede congelar o quebrar, la 
 
 Comprueba: quién la emite, qué la respalda, si hay informes independientes y si puedes canjearla.
 
+```viz
+{
+ "type": "flow",
+ "title": "Tres tipos de stablecoin: qué las sostiene en 1 $",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Respaldada por dinero",
+   "tone": "blue",
+   "text": "Dólares o activos similares en manos de un emisor. Segura solo si existen de verdad y puedes canjearla."
+  },
+  {
+   "title": "Respaldada por cripto",
+   "tone": "blue",
+   "text": "Otras criptos, a menudo por más valor que la moneda, para amortiguar caídas."
+  },
+  {
+   "title": "Algorítmica",
+   "tone": "loss",
+   "text": "Código e incentivos, sin activos debajo. UST de Terra era una."
+  }
+ ]
+}
+```
+
 ## DeFi (finanzas descentralizadas)
 
 **DeFi** significa servicios financieros gestionados por código en una blockchain en lugar de una empresa: operar, prestar y pedir prestado, sin registro.

@@ -49,6 +49,45 @@ Además: no tienes por qué operar. Entender cómo funcionan los mercados vale p
 4. Si, y solo si, seguiste tu plan y los resultados son razonables, **ve pequeño con dinero real**, con una fracción de tu riesgo normal.
 5. **Sigue aprendiendo.** Relee las lecciones cuando se vuelvan relevantes. Significarán más cuando las hayas vivido.
 
+```viz
+{
+ "type": "flow",
+ "title": "Próximos pasos sensatos, en orden",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Termina tu plan de una página",
+   "tone": "ink",
+   "text": "Y la lista previa a operar.",
+   "label": "1"
+  },
+  {
+   "title": "30 operaciones en papel",
+   "tone": "ink",
+   "text": "Con lista y diario completos.",
+   "label": "2"
+  },
+  {
+   "title": "Revisa cada semana",
+   "tone": "ink",
+   "label": "3"
+  },
+  {
+   "title": "Empieza pequeño con dinero real",
+   "tone": "gain",
+   "text": "Solo si seguiste el plan.",
+   "label": "4"
+  },
+  {
+   "title": "Sigue aprendiendo",
+   "tone": "blue",
+   "text": "Relee las lecciones cuando te toquen de cerca.",
+   "label": "5"
+  }
+ ]
+}
+```
+
 ## Errores comunes
 
 - Correr por el curso sin practicar.
