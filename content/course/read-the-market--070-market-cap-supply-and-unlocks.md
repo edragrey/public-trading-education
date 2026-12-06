@@ -41,6 +41,31 @@ Coin A looks cheap at one cent. But the market already values it at **ten times*
   <p class="calc-out">Market cap: <strong data-out="mcap">$5 billion</strong>. Fully diluted value: <b data-out="fdv">$10 billion</b>. Still to be released: <b data-out="locked">50%</b> of the supply.</p>
 </div>
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "title": "Price per coin vs the whole market value",
+ "alt": "Bar chart of market cap: coin A at $0.01 with 500 billion coins is worth $5 billion. Coin B at $50 with 10 million coins is worth $500 million.",
+ "rows": [
+  {
+   "label": "Coin A: $0.01 × 500 billion coins",
+   "value": 5000,
+   "text": "$5 billion"
+  },
+  {
+   "label": "Coin B: $50 × 10 million coins",
+   "value": 500,
+   "text": "$500 million"
+  }
+ ],
+ "caption": "The “cheap” coin is already valued at ten times the other one.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Stocks work the same way
 
 A share priced at $500 isn't more "expensive" than one priced at $5. What matters is the company's total value compared with what it earns and owns. Sites that list companies by market cap show this side by side.

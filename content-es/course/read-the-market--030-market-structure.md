@@ -31,6 +31,128 @@ Una **ruptura de estructura** (break of structure) es cuando la pauta falla. En 
 
 Es una forma útil de usar la estructura: no para predecir, sino para saber **cuándo tu idea es errónea**. Si compraste por los mínimos más altos, una ruptura por debajo del último mínimo más alto es un lugar natural para admitir que te equivocaste.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Máximos y mínimos crecientes, y después una ruptura",
+ "alt": "Animación de la moneda hipotética: mínimos en 50 $, 54 $ y 58 $, máximos en 60 $, 65 $ y 70 $: una tendencia alcista. Después el precio cae a 55 $, por debajo del último mínimo de 58 $: la estructura se rompe.",
+ "y": {
+  "min": 45,
+  "max": 75,
+  "unit": "$",
+  "ticks": 4
+ },
+ "levels": [
+  {
+   "y": 58,
+   "tone": "loss",
+   "label": "Último mínimo 58 $",
+   "align": "left",
+   "below": true,
+   "step": 2
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 52],
+    [1, 50],
+    [2, 55],
+    [3, 60],
+    [4, 57],
+    [5, 54],
+    [6, 59],
+    [7, 65],
+    [8, 61],
+    [9, 58],
+    [10, 63],
+    [11, 70],
+    [12, 64],
+    [13, 59],
+    [14, 55]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [11]
+  }
+ ],
+ "marks": [
+  {
+   "x": 1,
+   "y": 50,
+   "dir": "up",
+   "len": 14,
+   "label": "50 $",
+   "anchor": "middle",
+   "tone": "blue",
+   "step": 1
+  },
+  {
+   "x": 5,
+   "y": 54,
+   "dir": "up",
+   "len": 14,
+   "label": "54 $",
+   "anchor": "middle",
+   "tone": "blue",
+   "step": 1
+  },
+  {
+   "x": 9,
+   "y": 58,
+   "dir": "up",
+   "len": 14,
+   "label": "58 $",
+   "anchor": "middle",
+   "tone": "blue",
+   "step": 1
+  },
+  {
+   "x": 3,
+   "y": 60,
+   "dir": "down",
+   "len": 14,
+   "label": "60 $",
+   "anchor": "middle",
+   "step": 1
+  },
+  {
+   "x": 7,
+   "y": 65,
+   "dir": "down",
+   "len": 14,
+   "label": "65 $",
+   "anchor": "middle",
+   "step": 1
+  },
+  {
+   "x": 11,
+   "y": 70,
+   "dir": "down",
+   "len": 14,
+   "label": "70 $",
+   "anchor": "middle",
+   "step": 1
+  }
+ ],
+ "steps": [
+  {
+   "note": "Cada mínimo es más alto que el anterior, y cada máximo también: una **tendencia alcista**."
+  },
+  {
+   "note": "El precio cae a **55 $**, por debajo del último mínimo de 58 $. La estructura alcista se **rompe**."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## La estructura depende del marco temporal
 
 El mismo gráfico puede mostrar una tendencia alcista en el diario y una bajista en el de 15 minutos. Di siempre a qué marco temporal te refieres. Un hábito habitual es leer primero el marco temporal mayor y después acercarte.

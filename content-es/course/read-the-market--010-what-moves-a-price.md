@@ -39,6 +39,67 @@ Más gente que quiere comprar que vender, al precio actual, lo empuja al alza. M
 
 Cuatro fuerzas distintas en un día. Solo una de ellas era «noticias».
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Un día hipotético, cuatro fuerzas",
+ "alt": "Animación del día hipotético: una mañana tranquila en torno a 100 $, un salto del 15 % hasta 115 $ por la noticia de un listado, recogida de beneficios hasta unos 107,50 $ y después una ola de liquidaciones que lo baja un 8 %, hasta unos 99 $.",
+ "y": {
+  "min": 94,
+  "max": 120,
+  "unit": "$",
+  "ticks": 5
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 100.4],
+    [2, 99.8],
+    [3, 100.2],
+    [4, 100.1],
+    [5, 108],
+    [6, 113],
+    [7, 115],
+    [8, 112],
+    [9, 109.5],
+    [10, 107.5],
+    [11, 108],
+    [12, 107.5],
+    [13, 104],
+    [14, 99.5],
+    [15, 99.2],
+    [16, 99.6]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [4, 7, 12]
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Mañana:** pocas órdenes, movimientos pequeños."
+  },
+  {
+   "note": "**Noticia:** un gran exchange listará la moneda. Llegan compradores: **+15 %**."
+  },
+  {
+   "note": "**Tarde:** los primeros compradores recogen beneficios. Se devuelve la mitad del salto."
+  },
+  {
+   "note": "**Noche:** una caída dispara liquidaciones de largos apalancados: **−8 %** en minutos."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## La parte honesta: nadie lo ve todo
 
 Nunca conocerás todas las razones por las que se movió un precio. Los grandes fondos no anuncian sus órdenes. Las ventas forzadas no salen en las noticias. A menudo, las explicaciones de los titulares se escriben **después** del movimiento, para encajar con él.

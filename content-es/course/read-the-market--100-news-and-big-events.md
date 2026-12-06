@@ -36,6 +36,33 @@ Esto confunde a casi todos al principio. Una empresa anuncia beneficios récord 
 
 Los mercados reaccionan a la **noticia comparada con lo que se esperaba**, no a la noticia por sí sola. «Mejor de lo temido» puede subir un precio aunque la noticia suene mala. A menudo se dice que está «descontado» (priced in): si todos ya lo esperaban, queda poco a lo que reaccionar.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "dec": 2,
+ "title": "Beneficio récord, precio a la baja",
+ "alt": "Gráfico de barras: beneficio por acción esperado 1,20 $, publicado 1,10 $.",
+ "rows": [
+  {
+   "label": "Esperado antes del informe",
+   "value": 1.2,
+   "tone": "muted"
+  },
+  {
+   "label": "Publicado: un récord, pero menos",
+   "value": 1.1,
+   "tone": "blue"
+  }
+ ],
+ "caption": "El precio ya reflejaba 1,20 $. Un récord que no llega a lo esperado puede hacerlo bajar igualmente.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los números son inventados."
+ }
+}
+```
+
 ## Qué ocurre alrededor de los grandes eventos
 
 - **Movimientos rápidos en ambos sentidos.** Los precios pueden saltar a un lado y revertir en minutos.

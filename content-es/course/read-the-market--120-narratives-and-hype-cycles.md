@@ -26,6 +26,47 @@ No todas las narrativas siguen esto con tanta pulcritud, pero muchas pasan por a
 4. **Pico de atención.** Amigos y familia preguntan por ello. Tu feed está lleno. El volumen es enorme.
 5. **Desvanecimiento.** Se acaban los compradores nuevos. Los primeros poseedores venden. Los precios caen, a menudo rápido. La atención pasa a la siguiente historia.
 
+```viz
+{
+ "type": "flow",
+ "title": "Las etapas habituales de una historia",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Comienzo tranquilo",
+   "tone": "ink",
+   "text": "Poca gente se da cuenta.",
+   "label": "1"
+  },
+  {
+   "title": "Descubrimiento",
+   "tone": "ink",
+   "text": "Suben las monedas principales, aparecen publicaciones.",
+   "label": "2"
+  },
+  {
+   "title": "Euforia",
+   "tone": "blue",
+   "text": "Grandes movimientos diarios, tokens imitadores.",
+   "label": "3"
+  },
+  {
+   "title": "Máxima atención",
+   "tone": "blue",
+   "text": "Amigos y familia te preguntan.",
+   "label": "4"
+  },
+  {
+   "title": "Desvanecimiento",
+   "tone": "loss",
+   "text": "Se acaban los compradores, los precios caen rápido.",
+   "label": "5"
+  }
+ ],
+ "caption": "Nadie ve la etapa con claridad en tiempo real. Dimensiona como cualquier otra operación."
+}
+```
+
 ## La verdad incómoda
 
 Cuando una narrativa está **en todo tu feed**, gran parte de su movimiento inicial a menudo ya ha ocurrido. Quienes publican más alto suelen ser los que compraron antes. No siempre es una estafa (mira la lección de mantenerse a salvo en Survive first), pero significa que la persona entusiasmada en tu pantalla y tú podéis estar en puntos muy distintos del mismo ciclo.
