@@ -22,6 +22,55 @@ Muestra cuatro precios:
 
 Los traders lo llaman **OHLC** (por sus siglas en inglés).
 
+```viz
+{
+ "type": "candle-build",
+ "title": "Mira cómo se forma una vela",
+ "alt": "Animación: a la izquierda, el precio durante un período pasa de 100 $ a 110 $, baja a 97 $ y termina en 106 $. A la derecha, la vela de ese período crece con el precio y termina verde, con el cuerpo de 100 $ a 106 $ y mechas de 97 $ a 110 $.",
+ "path": [
+  100,
+  102,
+  105,
+  110,
+  107,
+  103,
+  97,
+  99,
+  103,
+  106
+ ],
+ "leftTitle": "Precio durante el período",
+ "rightTitle": "La vela",
+ "labels": {
+  "open": "Apertura",
+  "high": "Máximo",
+  "low": "Mínimo",
+  "close": "Cierre"
+ },
+ "steps": [
+  {
+   "at": 3,
+   "label": "high",
+   "note": "El período abre en **100 $**. El precio sube hasta **110 $**: ese es el **máximo**, el extremo de la mecha superior."
+  },
+  {
+   "at": 6,
+   "label": "low",
+   "note": "Después cae a **97 $**, por debajo de la apertura. Ese es el **mínimo**, el extremo de la mecha inferior. De momento la vela es roja."
+  },
+  {
+   "at": 9,
+   "label": "close",
+   "note": "El período termina en **106 $**: el **cierre**. El cierre está por encima de la apertura, así que la vela terminada es verde."
+  }
+ ],
+ "caption": "Los mismos precios que la vela de abajo. Las mechas guardan los extremos; el cuerpo, solo la apertura y el cierre.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## El cuerpo y las mechas
 
 La parte gruesa es el **cuerpo**. Va de la apertura al cierre.
@@ -50,6 +99,42 @@ Una vela es el resumen de una pelea entre compradores y vendedores durante ese p
 - **Una mecha larga:** el precio fue muy lejos en una dirección y luego volvió. Esa dirección se probó y se rechazó.
 
 <figure class="fig"><svg viewBox="0 0 320 200" role="img" aria-label="Una vela con un cuerpo pequeño cerca de la parte superior y una mecha inferior larga."><line class="up wick" x1="160" y1="30" x2="160" y2="185"/><rect class="up" x="140" y="40" width="40" height="22" rx="3"/><text class="lbl" x="192" y="56">Cuerpo pequeño</text><text class="lbl" x="192" y="150">Mecha inferior larga</text></svg><figcaption>El precio cayó mucho durante el período y después casi toda la caída se recompró antes del cierre.</figcaption></figure>
+
+```viz
+{
+ "type": "chart",
+ "title": "Velas reales: bitcoin, del 10 al 30 de noviembre de 2026",
+ "alt": "Velas diarias de bitcoin del 10 al 30 de noviembre de 2026. El precio baja de unos 75.000 $ a unos 60.000 $. El 21 de noviembre una vela tiene una mecha inferior larga que llega a unos 55.100 $, con el cierre cerca de 60.200 $.",
+ "series": [
+  {
+   "kind": "candles",
+   "data": "@btc-daily-2026-11",
+   "from": "2026-11-10",
+   "to": "2026-11-30"
+  }
+ ],
+ "y": {
+  "min": 45000,
+  "max": 76000,
+  "unit": "$"
+ },
+ "marks": [
+  {
+   "x": "2026-11-21",
+   "y": 55134,
+   "dir": "up",
+   "label": "21 nov: mínimo unos 55.100 $,\ncierre unos 60.200 $",
+   "tone": "ink",
+   "len": 26
+  }
+ ],
+ "caption": "Una vela por día (UTC). El **21 de noviembre** el precio cayó a unos 55.100 $ durante el día y cerró cerca de 60.200 $: una mecha inferior larga. Describe ese día. No le dijo a nadie qué harían los días siguientes.",
+ "provenance": {
+  "sources": "@btc-daily-2026-11",
+  "note": "Bitcoin en USDT, una stablecoin ligada al dólar. Los valores son de OKX; los de CoinGecko coinciden con un margen del 0,7 %."
+ }
+}
+```
 
 ## Qué no te dice una vela
 

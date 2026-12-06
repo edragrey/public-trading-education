@@ -42,6 +42,243 @@ Compras una moneda a **50 $** porque ha rebotado en **48 $** tres veces en el ú
 
 Después, como mostró la lección de tamaño de posición, tu tamaño de posición se deduce de esa distancia al stop.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "title": "Un stop haciendo su trabajo",
+ "alt": "Animación del ejemplo hipotético: el precio cae a unos 48 $ tres veces y rebota. Compras a 50 $ con un stop en 47,50 $. El precio rompe por debajo de 48 $ y el stop vende a 47,50 $, una pérdida de 20 $ en una posición de 400 $. Una línea discontinua muestra el precio siguiendo hasta 40 $, donde la misma posición perdería 80 $.",
+ "padRight": 112,
+ "compact": {
+  "padRight": 96,
+  "padLeft": 44
+ },
+ "xTicks": [],
+ "y": {
+  "min": 37,
+  "max": 56,
+  "unit": "$",
+  "ticks": 6
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [
+     0,
+     55
+    ],
+    [
+     1,
+     53.5
+    ],
+    [
+     2,
+     52
+    ],
+    [
+     3,
+     50.5
+    ],
+    [
+     4,
+     49.5
+    ],
+    [
+     5,
+     48.6
+    ],
+    [
+     6,
+     48.2
+    ],
+    [
+     7,
+     49.5
+    ],
+    [
+     8,
+     51
+    ],
+    [
+     9,
+     52.5
+    ],
+    [
+     10,
+     53
+    ],
+    [
+     11,
+     51.5
+    ],
+    [
+     12,
+     49.8
+    ],
+    [
+     13,
+     47.9
+    ],
+    [
+     14,
+     49.2
+    ],
+    [
+     15,
+     51
+    ],
+    [
+     16,
+     52.5
+    ],
+    [
+     17,
+     50.5
+    ],
+    [
+     18,
+     49
+    ],
+    [
+     19,
+     48.3
+    ],
+    [
+     20,
+     49.2
+    ],
+    [
+     21,
+     50
+    ],
+    [
+     22,
+     50.8
+    ],
+    [
+     23,
+     51.5
+    ],
+    [
+     24,
+     50.2
+    ],
+    [
+     25,
+     48.6
+    ],
+    [
+     26,
+     47.5
+    ]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [
+    19,
+    21
+   ]
+  },
+  {
+   "kind": "line",
+   "data": [
+    [
+     26,
+     47.5
+    ],
+    [
+     27,
+     45.8
+    ],
+    [
+     28,
+     43.5
+    ],
+    [
+     29,
+     41.6
+    ],
+    [
+     30,
+     40
+    ]
+   ],
+   "tone": "muted",
+   "dash": true,
+   "step": 4
+  }
+ ],
+ "levels": [
+  {
+   "y": 48,
+   "label": "Soporte ~48 $",
+   "tone": "blue",
+   "align": "out",
+   "step": 1,
+   "dy": -4
+  },
+  {
+   "y": 50,
+   "label": "Compra 50 $",
+   "tone": "ink",
+   "align": "out",
+   "step": 2
+  },
+  {
+   "y": 47.5,
+   "label": "Stop 47,50 $",
+   "tone": "loss",
+   "align": "out",
+   "step": 2,
+   "dy": 10
+  }
+ ],
+ "marks": [
+  {
+   "x": 26,
+   "y": 47.5,
+   "dir": "up",
+   "label": "El stop vende: −20 $",
+   "tone": "loss",
+   "step": 3,
+   "anchor": "end",
+   "dx": -4,
+   "len": 34
+  },
+  {
+   "x": 30,
+   "y": 40,
+   "dir": "up",
+   "label": "Sin stop: −80 $",
+   "tone": "loss",
+   "step": 4,
+   "anchor": "end",
+   "dx": -4,
+   "len": 16
+  }
+ ],
+ "steps": [
+  {
+   "note": "El precio cae a unos **48 $** tres veces y rebota cada vez: ahí aparecieron compradores."
+  },
+  {
+   "note": "Compras a **50 $** y pones el stop justo por debajo de esa zona, en **47,50 $**, donde tu idea queda desmentida."
+  },
+  {
+   "note": "El precio rompe por debajo de 48 $. El stop vende a unos 47,50 $: −20 $ en una posición de 400 $, más comisiones."
+  },
+  {
+   "note": "Sin stop: el precio siguió hasta 40 $ y la misma posición pierde −80 $."
+  }
+ ],
+ "caption": "El ejemplo hipotético de esta lección. 400 $ a 50 $ son 8 monedas; 8 × 2,50 $ = 20 $.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Pérdida en tu stop
 
 Cuando conoces tu tamaño de posición y tu stop, conoces tu pérdida antes de operar:

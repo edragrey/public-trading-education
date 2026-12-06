@@ -25,6 +25,27 @@ Comprar es esperanza. Imaginas lo que podría pasar. Vender es un **resultado**:
 
 Las dos nacen de lo mismo: no quieres sentir el arrepentimiento de haberte equivocado.
 
+```viz
+{
+ "type": "flow",
+ "title": "Dos motivos para esperar, un mismo final",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Cuando vas ganando",
+   "tone": "loss",
+   "text": "Vender parece dejar dinero en la mesa. Esperas. Y cae."
+  },
+  {
+   "title": "Cuando vas perdiendo",
+   "tone": "loss",
+   "text": "Vender hace real la pérdida. Esperas. Y cae más."
+  }
+ ],
+ "caption": "Las dos esperas nacen de una sensación, no de una regla. Una salida decidida antes de comprar le quita la decisión al momento."
+}
+```
+
 ## Los dos arrepentimientos
 
 - **«Vendí y siguió subiendo.»** Te sientes tonto y empiezas a perseguir.

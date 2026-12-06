@@ -30,6 +30,39 @@ Under 30 trades, results are mostly variance (see the testing lesson). Wait.
 **3. Is the problem specific?**
 "It isn't working" isn't specific. "Losses are bigger than −1R on a third of trades, all of them in the first hour after the US market opens" is. A specific problem suggests a specific fix.
 
+```viz
+{
+ "type": "flow",
+ "title": "Three questions before any change",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Did I follow the rules?",
+   "tone": "ink",
+   "text": "If not, the problem is behaviour, not the system.",
+   "label": "1"
+  },
+  {
+   "title": "Is the sample big enough?",
+   "tone": "ink",
+   "text": "Under 30 trades, it's mostly variance. Wait.",
+   "label": "2"
+  },
+  {
+   "title": "Is the problem specific?",
+   "tone": "ink",
+   "text": "A specific problem suggests a specific fix.",
+   "label": "3"
+  },
+  {
+   "title": "Change one thing",
+   "tone": "gain",
+   "text": "Date it, then give it 30 trades."
+  }
+ ]
+}
+```
+
 ## How to change, when you do
 
 - **One change at a time.** Otherwise you'll never know which change helped.

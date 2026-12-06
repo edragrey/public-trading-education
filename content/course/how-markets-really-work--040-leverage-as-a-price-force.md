@@ -31,6 +31,32 @@ The same happens upward: a **short squeeze** forces short sellers to buy back, w
 
 None of these is a prediction. They show **how crowded and fragile** the market is.
 
+```viz
+{
+ "type": "flow",
+ "title": "Three numbers, and what each one shows",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Open interest",
+   "tone": "blue",
+   "text": "Rising fast: many new leveraged bets, more fuel for a big move either way."
+  },
+  {
+   "title": "Funding rate",
+   "tone": "blue",
+   "text": "Strongly positive: longs pay shorts, many lean long. A crowded trade can unwind sharply."
+  },
+  {
+   "title": "Liquidations",
+   "tone": "loss",
+   "text": "How much was force-closed. A spike often marks the end of a violent move."
+  }
+ ],
+ "caption": "None of them predicts. Together they show how crowded and fragile the market is."
+}
+```
+
 ## Why this matters to you
 
 - Leverage makes markets **jumpier** even if you do not use it.

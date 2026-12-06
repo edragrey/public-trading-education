@@ -24,6 +24,81 @@ Los principiantes planifican la entrada y esperan lo mejor de la salida. Un sist
 
 > **Ejemplo hipotético.** Compras a 50 $ con un stop a 48 $ (riesgo 2 $, así que 1R = 2 $). Un objetivo fijo a 2R es 54 $. Como alternativa, cuando el precio llega a 52 $ subes el stop a 50 $ (tu entrada), de modo que la operación ya no puede perder, y la dejas correr con un stop dinámico.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Las dos salidas, planificadas antes de entrar",
+ "alt": "Animación: compra en 50 $ con stop en 48 $ y objetivo en 54 $, que es 2R. Cuando el precio llega a 52 $, el stop sube a 50 $, la entrada, y la operación ya no puede perder. Después el precio llega al objetivo de 54 $.",
+ "y": {
+  "min": 47,
+  "max": 55,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 54,
+   "tone": "gain",
+   "label": "Objetivo 54 $ (2R)",
+   "align": "left"
+  },
+  {
+   "y": 48,
+   "tone": "loss",
+   "label": "Stop 48 $",
+   "align": "left",
+   "below": true
+  },
+  {
+   "y": 50,
+   "tone": "blue",
+   "label": "Stop subido a 50 $",
+   "align": "right",
+   "below": true,
+   "step": 2
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 50],
+    [1, 50.6],
+    [2, 49.4],
+    [3, 50.8],
+    [4, 51.5],
+    [5, 52.1],
+    [6, 51.4],
+    [7, 52.6],
+    [8, 53.2],
+    [9, 52.7],
+    [10, 54]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [5]
+  }
+ ],
+ "steps": [
+  {
+   "note": "Compras a **50 $**. 1R = 2 $, así que el stop está en 48 $ y un objetivo de 2R en 54 $."
+  },
+  {
+   "note": "A **52 $** subes el stop a tu entrada, **50 $**. Lo peor que puede pasar ahora es quedarte igual."
+  },
+  {
+   "note": "El precio llega a **54 $**: el objetivo, +2R."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Los compromisos
 
 Ninguna salida es la mejor. Cada una cuesta algo:

@@ -31,6 +31,40 @@ A market can only go up if more money comes in than goes out. So traders try to 
 
 > **Hypothetical example.** Stablecoin supply has grown for three months and a fund reports its biggest weekly inflow of the year. Many commentators say "money is coming in". But if the price has already risen 40%, those buyers may be late. Flow data tells you what happened, not what happens next.
 
+```viz
+{
+ "type": "flow",
+ "title": "Measured, or interpreted?",
+ "arrows": false,
+ "items": [
+  {
+   "title": "ETF flows",
+   "tone": "gain",
+   "text": "Funds report money in and out. Measured.",
+   "label": "Measured"
+  },
+  {
+   "title": "Stablecoin supply",
+   "tone": "blue",
+   "text": "The amount is measured. “Money waiting to buy” is a guess.",
+   "label": "Measured + guess"
+  },
+  {
+   "title": "Exchange flows",
+   "tone": "blue",
+   "text": "Coins moving is measured. “Preparing to sell” is a guess.",
+   "label": "Measured + guess"
+  },
+  {
+   "title": "“Whales are buying”",
+   "tone": "loss",
+   "text": "Usually a story built from wallet data.",
+   "label": "Mostly guess"
+  }
+ ]
+}
+```
+
 ## What to be careful about
 
 - **Measured vs guessed.** ETF flows are reported. "Whales are buying" is often a guess from wallet data.

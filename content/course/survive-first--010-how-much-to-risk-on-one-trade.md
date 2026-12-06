@@ -44,6 +44,291 @@ Because nobody knows which trades will lose. Even good traders often lose 4, 6 o
 
 Remember the first lesson: getting back from 35% left (a 65% loss) needs a gain of about **186%**. Getting back from 90% needs about **11%**.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "title": "$2,000, then ten losses in a row",
+ "alt": "Line chart: a $2,000 account after 0 to 10 losing trades in a row. Risking 1% per trade it ends near $1,809, 2% near $1,634, 5% near $1,197 and 10% near $697.",
+ "padRight": 150,
+ "xLabel": "Losses in a row",
+ "xTicks": [
+  {
+   "x": 0,
+   "label": "0"
+  },
+  {
+   "x": 2,
+   "label": "2"
+  },
+  {
+   "x": 4,
+   "label": "4"
+  },
+  {
+   "x": 6,
+   "label": "6"
+  },
+  {
+   "x": 8,
+   "label": "8"
+  },
+  {
+   "x": 10,
+   "label": "10"
+  }
+ ],
+ "y": {
+  "min": 0,
+  "max": 2000,
+  "unit": "$"
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [
+     0,
+     2000
+    ],
+    [
+     1,
+     1980
+    ],
+    [
+     2,
+     1960
+    ],
+    [
+     3,
+     1941
+    ],
+    [
+     4,
+     1921
+    ],
+    [
+     5,
+     1902
+    ],
+    [
+     6,
+     1883
+    ],
+    [
+     7,
+     1864
+    ],
+    [
+     8,
+     1845
+    ],
+    [
+     9,
+     1827
+    ],
+    [
+     10,
+     1809
+    ]
+   ],
+   "tone": "blue",
+   "step": 1,
+   "end": "1%: $1,809 (−10%)",
+   "endShort": "1%: −10%",
+   "endTone": "loss",
+   "endDy": -2
+  },
+  {
+   "kind": "line",
+   "data": [
+    [
+     0,
+     2000
+    ],
+    [
+     1,
+     1960
+    ],
+    [
+     2,
+     1921
+    ],
+    [
+     3,
+     1882
+    ],
+    [
+     4,
+     1845
+    ],
+    [
+     5,
+     1808
+    ],
+    [
+     6,
+     1772
+    ],
+    [
+     7,
+     1736
+    ],
+    [
+     8,
+     1702
+    ],
+    [
+     9,
+     1667
+    ],
+    [
+     10,
+     1634
+    ]
+   ],
+   "tone": "ink",
+   "step": 2,
+   "end": "2%: $1,634 (−18%)",
+   "endShort": "2%: −18%",
+   "endTone": "loss",
+   "endDy": 4
+  },
+  {
+   "kind": "line",
+   "data": [
+    [
+     0,
+     2000
+    ],
+    [
+     1,
+     1900
+    ],
+    [
+     2,
+     1805
+    ],
+    [
+     3,
+     1715
+    ],
+    [
+     4,
+     1629
+    ],
+    [
+     5,
+     1548
+    ],
+    [
+     6,
+     1470
+    ],
+    [
+     7,
+     1397
+    ],
+    [
+     8,
+     1327
+    ],
+    [
+     9,
+     1260
+    ],
+    [
+     10,
+     1197
+    ]
+   ],
+   "tone": "muted",
+   "step": 3,
+   "end": "5%: $1,197 (−40%)",
+   "endShort": "5%: −40%",
+   "endTone": "loss",
+   "endDy": 0
+  },
+  {
+   "kind": "line",
+   "data": [
+    [
+     0,
+     2000
+    ],
+    [
+     1,
+     1800
+    ],
+    [
+     2,
+     1620
+    ],
+    [
+     3,
+     1458
+    ],
+    [
+     4,
+     1312
+    ],
+    [
+     5,
+     1181
+    ],
+    [
+     6,
+     1063
+    ],
+    [
+     7,
+     957
+    ],
+    [
+     8,
+     861
+    ],
+    [
+     9,
+     775
+    ],
+    [
+     10,
+     697
+    ]
+   ],
+   "tone": "muted",
+   "step": 4,
+   "end": "10%: $697 (−65%)",
+   "endShort": "10%: −65%",
+   "endTone": "loss",
+   "endDy": 0
+  }
+ ],
+ "compact": {
+  "padRight": 92
+ },
+ "steps": [
+  {
+   "note": "Risking **1%** per trade: ten losses leave about $1,809 (−10%)."
+  },
+  {
+   "note": "**2%**: about $1,634 (−18%)."
+  },
+  {
+   "note": "**5%**: about $1,197 (−40%)."
+  },
+  {
+   "note": "**10%**: about $697 (−65%). Getting back to $2,000 from here needs a gain of about 186%."
+  }
+ ],
+ "caption": "Each loss is the same percentage of what is left, as in the table above.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## "But 1% is so little!"
 
 This is the most common pushback, and it's fair. On a $2,000 account, $20 feels like nothing. Two honest answers:

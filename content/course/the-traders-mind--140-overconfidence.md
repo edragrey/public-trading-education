@@ -41,6 +41,35 @@ If the streak came from luck, raising your size just before luck evens out is th
 
 Account now around **$1,920**, below where it started, after one of the best runs it ever had.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "Six wins at 1% risk, three losses at 5%",
+ "alt": "Bars: six wins at 2R with 1% risk add $240. Three losses at 5% risk take about $320. Net: about $80 below the start.",
+ "rows": [
+  {
+   "label": "Six wins, risking 1% ($20)",
+   "value": 240
+  },
+  {
+   "label": "Three losses, risking 5% (about $112)",
+   "value": -320
+  },
+  {
+   "label": "Net after nine trades",
+   "value": -80
+  }
+ ],
+ "caption": "Six wins and three losses, and the account is below where it started. The size change did it, not the market.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the numbers are made up."
+ }
+}
+```
+
 ## Staying steady
 
 - **Keep risk per trade fixed** as a percentage. As your account grows, the dollar amount grows on its own. That's enough.

@@ -25,6 +25,27 @@ Buying is about hope. You imagine what could happen. Selling is about a **result
 
 Both come from the same thing: you do not want to feel the regret of being wrong.
 
+```viz
+{
+ "type": "flow",
+ "title": "Two reasons to wait, one outcome",
+ "arrows": false,
+ "items": [
+  {
+   "title": "When you're up",
+   "tone": "loss",
+   "text": "Selling feels like leaving money on the table. You wait. Then it drops."
+  },
+  {
+   "title": "When you're down",
+   "tone": "loss",
+   "text": "Selling makes the loss real. You wait. Then it drops more."
+  }
+ ],
+ "caption": "Both waits come from a feeling, not a rule. An exit decided before you buy takes the choice away from the moment."
+}
+```
+
 ## The two regrets
 
 - **"I sold and it kept going."** You feel foolish and start to chase.

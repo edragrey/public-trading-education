@@ -25,6 +25,132 @@ An **entry** is the rule for **when you open a trade**. Beginners obsess over it
 
 > **Hypothetical example.** Context: daily uptrend (higher highs and lows). Trigger: price dips to the 20-day average and closes back above it. Order: buy limit just above that candle's high. Stop: below the swing low. If any of those isn't true, no trade.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 70,
+ "compact": {
+  "padRight": 60,
+  "padLeft": 44,
+  "levels": [
+   {
+    "y": 45.6,
+    "tone": "loss",
+    "label": "Stop",
+    "align": "right",
+    "below": true
+   }
+  ]
+ },
+ "title": "A written pullback entry",
+ "alt": "Hypothetical uptrend. The price dips to its 20-day average, closes back above it, and the trader buys just above that candle, with a stop below the swing low.",
+ "y": {
+  "min": 38,
+  "max": 57,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 45.6,
+   "tone": "loss",
+   "label": "Stop: below the swing low",
+   "align": "right",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 38.5],
+    [1, 39.3],
+    [2, 40.1],
+    [3, 40.8],
+    [4, 41.5],
+    [5, 42.2],
+    [6, 42.9],
+    [7, 43.6],
+    [8, 44.3],
+    [9, 45],
+    [10, 45.6],
+    [11, 46.2],
+    [12, 46.6],
+    [13, 46.9],
+    [14, 47.1],
+    [15, 47.2],
+    [16, 47.3],
+    [17, 47.5],
+    [18, 47.8],
+    [19, 48.1],
+    [20, 48.5],
+    [21, 48.9],
+    [22, 49.4]
+   ],
+   "tone": "blue",
+   "end": "20-day avg",
+   "endDy": 10
+  },
+  {
+   "kind": "line",
+   "data": [
+    [0, 40],
+    [1, 41],
+    [2, 42.5],
+    [3, 42],
+    [4, 43.5],
+    [5, 45],
+    [6, 44.5],
+    [7, 46],
+    [8, 47.5],
+    [9, 47],
+    [10, 48.5],
+    [11, 50],
+    [12, 49],
+    [13, 48],
+    [14, 47],
+    [15, 46.2],
+    [16, 46.9],
+    [17, 48.4],
+    [18, 49.6],
+    [19, 51],
+    [20, 52.5],
+    [21, 53.2],
+    [22, 54.8]
+   ],
+   "tone": "ink",
+   "end": "Price",
+   "endDy": -4
+  }
+ ],
+ "marks": [
+  {
+   "x": 15,
+   "y": 46.2,
+   "dir": "up",
+   "len": 26,
+   "label": "Dips to the average",
+   "anchor": "middle"
+  },
+  {
+   "x": 17,
+   "y": 48.4,
+   "dir": "down",
+   "len": 34,
+   "tone": "gain",
+   "label": "Closes back above: buy",
+   "anchor": "end"
+  }
+ ],
+ "caption": "Context (an uptrend), trigger (the close back above), order and stop: all four decided before the trade.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Chasing
 
 Entering after a big move because you can't bear to miss it is the FOMO lesson in action. If the stop would be far from your entry, the trade needs to be small, or you skip it. A distant stop means the position size has to shrink.

@@ -33,6 +33,38 @@ Cuando no pasa nada, es tentador bajar el listón: un marco temporal menor, una 
 
 Cuatro buenas operaciones ganaron dinero. Once operaciones extra, hechas por aburrimiento, volvieron negativo el mes. Y costaron comisiones cada vez (mira la lección de costes ocultos en Survive first).
 
+```viz
+{
+ "type": "bars",
+ "animate": true,
+ "title": "Un mes: operaciones del plan frente a operaciones por aburrimiento",
+ "alt": "Barras: 4 operaciones del plan ganaron +3,2R; 11 por aburrimiento perdieron 5,1R; el mes terminó en −1,9R.",
+ "rows": [
+  {
+   "label": "4 operaciones del plan",
+   "value": 3.2,
+   "tone": "gain",
+   "text": "+3,2R"
+  },
+  {
+   "label": "11 por aburrimiento",
+   "value": -5.1,
+   "text": "−5,1R"
+  },
+  {
+   "label": "Total del mes",
+   "value": -1.9,
+   "text": "−1,9R"
+  }
+ ],
+ "caption": "No hacer nada en esas 11 habría dejado el mes en +3,2R.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: las operaciones son inventadas."
+ }
+}
+```
+
 ## No operar no cuesta nada
 
 Cuando estás en efectivo, no puedes perder dinero en una operación. No hay stop que saltar, ni deslizamiento, ni comisiones. Perder un movimiento no es una pérdida (mira la lección del FOMO). Cada operación, en cambio, lleva riesgo real y coste real.

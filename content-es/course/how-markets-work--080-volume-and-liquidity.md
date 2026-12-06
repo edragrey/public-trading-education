@@ -27,6 +27,31 @@ La **liquidez** es con qué facilidad puedes comprar o vender sin mover mucho el
 
 Ambos gráficos muestran «1 $». Pero en la moneda B, solo entrar y salir podría costarte varios puntos porcentuales, antes de que el precio se haya movido. Y tu stop podría ejecutarse muy por debajo de donde lo fijaste, porque no hay nadie esperando para comprar.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "dec": 2,
+ "title": "Vender 2000 $ de golpe: lo que puede costar",
+ "alt": "Gráfico de barras: en la moneda A el diferencial cuesta unos 0,20 $ sobre 2000 $. En la moneda B el diferencial y el impacto en el precio pueden costar 100 $ o más.",
+ "rows": [
+  {
+   "label": "Moneda A: 500 millones $ al día, diferencial 0,01 %",
+   "value": -0.2
+  },
+  {
+   "label": "Moneda B: 40.000 $ al día, diferencial 3 %",
+   "value": -100,
+   "text": "−100 $ o más"
+  }
+ ],
+ "caption": "Los dos gráficos dicen 1 $. Solo uno te deja salir cerca de ese precio.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Qué hacen los mercados finos a tu plan
 
 Los mercados finos causan tres problemas (Sobrevive primero estudia los costes en detalle):

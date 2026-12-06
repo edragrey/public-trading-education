@@ -26,6 +26,37 @@ Examples, not a full list:
 
 Crypto has been regulated more slowly and unevenly than stocks. Some crypto firms are licensed in one place and not another; some aren't licensed anywhere.
 
+```viz
+{
+ "type": "logos",
+ "alt": "SEC CFTC CNMV ESMA",
+ "caption": "Regulators named above. The SEC seal is public domain; the others are shown by name. A logo on a firm's website proves nothing: check the firm on the regulator's own site. The seal does not mean the SEC endorses this course.",
+ "items": [
+  {
+   "name": "SEC",
+   "src": "/visuals/sec-seal.webp",
+   "width": 40,
+   "height": 40,
+   "credit": {
+    "text": "U.S. Government, via Wikimedia Commons",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Securities_and_Exchange_Commission.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  },
+  {
+   "name": "CFTC"
+  },
+  {
+   "name": "CNMV"
+  },
+  {
+   "name": "ESMA"
+  }
+ ]
+}
+```
+
 ## What a licence does and doesn't mean
 
 - **It can mean:** the firm must follow rules, keep client money separate in some cases, and answer to someone if something goes wrong.
@@ -45,6 +76,51 @@ Scammers target people who are new and hopeful. Typical patterns:
 - **Recovery scams.** After a loss, someone offers to get your money back for a fee.
 
 > **Hypothetical example.** A stranger messages you with a "trading group" that shows screenshots of big wins and says a platform will double your deposit in a week. You deposit $200, and the balance on screen grows. When you try to withdraw, you're asked for a "tax fee". The balance was never real.
+
+```viz
+{
+ "type": "flow",
+ "title": "How the fake “trading group” works",
+ "arrows": true,
+ "items": [
+  {
+   "title": "A stranger messages you",
+   "tone": "ink",
+   "text": "Screenshots of big wins.",
+   "label": "1"
+  },
+  {
+   "title": "You deposit $200",
+   "tone": "ink",
+   "text": "“It will double in a week.”",
+   "label": "2"
+  },
+  {
+   "title": "The balance on screen grows",
+   "tone": "ink",
+   "text": "It is just a number they show you.",
+   "label": "3"
+  },
+  {
+   "title": "You try to withdraw",
+   "tone": "loss",
+   "text": "They ask for a “tax fee”.",
+   "label": "4"
+  },
+  {
+   "title": "−$200, and more if you pay",
+   "tone": "loss",
+   "text": "The balance was never real.",
+   "label": "5"
+  }
+ ],
+ "caption": "Step 4 is where the test withdrawal in rule 4 below catches it, while the amount is still small.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the numbers are made up."
+ }
+}
+```
 
 ## Simple rules to stay safe
 

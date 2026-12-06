@@ -27,6 +27,61 @@ A **shock** is a sudden, surprising event, such as a war starting or a bank fail
 
 > **Hypothetical example.** A conflict escalates overnight. Stocks and crypto drop sharply, oil jumps, and the dollar strengthens. Two weeks later, with no further escalation, prices have partly recovered. The first reaction was fear; the later one was a reassessment.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "A shock: the first reaction, then a second look",
+ "alt": "Animation of a hypothetical asset at 100: a conflict escalates overnight and it falls to 88, then over two weeks with no further escalation it partly recovers to 95.",
+ "y": {
+  "min": 80,
+  "max": 105,
+  "ticks": 6
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 100.3],
+    [2, 99.8],
+    [3, 100.1],
+    [4, 91],
+    [5, 88],
+    [6, 89.5],
+    [7, 91],
+    [8, 92.5],
+    [9, 93],
+    [10, 94.5],
+    [11, 94],
+    [12, 95]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [3, 5]
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Before:** calm, near 100."
+  },
+  {
+   "note": "**Overnight:** the conflict escalates. Fear, thin books and forced selling: **−12%**."
+  },
+  {
+   "note": "**Two weeks later:** no further escalation. A partial recovery to 95 as people reassess."
+  }
+ ],
+ "caption": "Sometimes the real effect turns out bigger, and the fall continues. Nobody knows in the first hour.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: a made-up price path, not a real event."
+ }
+}
+```
+
 ## Why the first reaction is often wrong
 
 Early moves are driven by fear, thin liquidity and forced selling (the liquidity and leverage lessons). Prices often **overshoot** and then settle once the real effect is clearer. Sometimes the effect is bigger than first thought, sometimes smaller. Nobody knows in the first hour.

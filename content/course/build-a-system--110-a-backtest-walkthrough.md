@@ -38,6 +38,93 @@ Go through the chart one candle at a time (cover the right side). Record each tr
 
 Subtract costs. If fees and slippage average 0.1R per trade, expectancy drops to about **+0.23R**. If costs were 0.4R, it would be negative.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "padRight": 70,
+ "compact": {
+  "padRight": 60,
+  "padLeft": 44
+ },
+ "xTicks": [
+  {
+   "x": 0,
+   "label": "0"
+  },
+  {
+   "x": 3,
+   "label": "3"
+  },
+  {
+   "x": 6,
+   "label": "6"
+  },
+  {
+   "x": 9,
+   "label": "9"
+  },
+  {
+   "x": 12,
+   "label": "12"
+  }
+ ],
+ "xLabel": "Trades",
+ "yLabel": "Running total, in R",
+ "title": "The 12 hypothetical trades, added up",
+ "alt": "Running total of the 12 hypothetical backtest trades in R. It starts at 0, dips below zero after the first losses, jumps with the +3.5R sixth trade and ends at +3.9R.",
+ "y": {
+  "min": -2,
+  "max": 6,
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 0,
+   "tone": "muted"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 0],
+    [1, 2.1],
+    [2, 1.1],
+    [3, 0.1],
+    [4, 0.5],
+    [5, -0.5],
+    [6, 3.0],
+    [7, 2.0],
+    [8, 1.4],
+    [9, 3.2],
+    [10, 2.2],
+    [11, 1.2],
+    [12, 3.9]
+   ],
+   "tone": "blue",
+   "end": "+3.9R",
+   "endTone": "gain"
+  }
+ ],
+ "marks": [
+  {
+   "x": 6,
+   "y": 3.0,
+   "dir": "down",
+   "len": 20,
+   "tone": "gain",
+   "label": "Trade 6: +3.5R"
+  }
+ ],
+ "caption": "Without trade 6, the total would be +0.4R. One trade carries a large share of the result.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the trades are made up."
+ }
+}
+```
+
 ## Step 5: look at the shape, not just the total
 
 - **Longest losing streak:** here, 3 in a row at the start and 2 later. Could you stay calm through that?

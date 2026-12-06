@@ -40,6 +40,57 @@ Todo exchange mantiene una lista de todos los que esperan para comprar y vender,
 - Si quieres comprar **ahora mismo**, pagas el ask: **100,05 $**.
 - Si quieres vender **ahora mismo**, recibes el bid: **100,00 $**.
 
+```viz
+{
+ "type": "bars",
+ "animate": false,
+ "title": "El libro de órdenes hipotético",
+ "alt": "Libro de órdenes en barras. Los vendedores esperan a 100,20 $ (15 monedas), 100,10 $ (8) y 100,05 $ (5). Los compradores esperan a 100,00 $ (6 monedas), 99,90 $ (10) y 99,80 $ (20).",
+ "rows": [
+  {
+   "label": "Venden a 100,20 $",
+   "value": 15,
+   "text": "15 monedas",
+   "tone": "muted"
+  },
+  {
+   "label": "Venden a 100,10 $",
+   "value": 8,
+   "text": "8 monedas",
+   "tone": "muted"
+  },
+  {
+   "label": "Venden a 100,05 $",
+   "value": 5,
+   "text": "5 monedas",
+   "tone": "muted"
+  },
+  {
+   "label": "Compran a 100,00 $",
+   "value": 6,
+   "text": "6 monedas",
+   "tone": "blue"
+  },
+  {
+   "label": "Compran a 99,90 $",
+   "value": 10,
+   "text": "10 monedas",
+   "tone": "blue"
+  },
+  {
+   "label": "Compran a 99,80 $",
+   "value": 20,
+   "text": "20 monedas",
+   "tone": "blue"
+  }
+ ],
+ "caption": "Gris: vendedores esperando (ask). Azul: compradores esperando (bid). El hueco entre 100,05 $ y 100,00 $ es el diferencial: 5 céntimos.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Dos tipos de orden
 
 La **orden a mercado** dice «compra (o vende) ahora, al mejor precio disponible». Se ejecuta de inmediato y toma del libro.

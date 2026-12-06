@@ -38,6 +38,89 @@ An **option** gives you the **right, but not the obligation**, to buy or sell at
 
 Selling options is a different story: the seller takes the premium but can face very large losses.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "padRight": 18,
+ "xTicks": [
+  {
+   "x": 45,
+   "label": "$45"
+  },
+  {
+   "x": 50,
+   "label": "$50"
+  },
+  {
+   "x": 55,
+   "label": "$55"
+  },
+  {
+   "x": 60,
+   "label": "$60"
+  }
+ ],
+ "xLabel": "Stock price when the option ends",
+ "title": "The $2 call at $50, when it ends",
+ "alt": "Profit or loss of the hypothetical call option at expiry. Below $50 it loses the $2 premium. It breaks even at $52 and gains $8 at $60.",
+ "y": {
+  "min": -4,
+  "max": 12,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 0,
+   "tone": "muted",
+   "dash": false
+  },
+  {
+   "y": -2,
+   "tone": "loss",
+   "label": "Most you can lose: −$2, the premium",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [45, -2],
+    [50, -2],
+    [60, 8]
+   ],
+   "tone": "blue"
+  }
+ ],
+ "marks": [
+  {
+   "x": 52,
+   "y": 0,
+   "dir": "down",
+   "len": 22,
+   "label": "Break-even: $52",
+   "anchor": "end"
+  },
+  {
+   "x": 60,
+   "y": 8,
+   "dir": "down",
+   "len": 20,
+   "tone": "gain",
+   "label": "+$8 at $60",
+   "anchor": "end"
+  }
+ ],
+ "caption": "Buying the call: the loss is capped at the premium, but the stock has to move far enough, in time.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Why options are not for beginners
 
 - They depend on price, time **and** volatility, so they are hard to value.

@@ -37,6 +37,52 @@ Los mercados tienden a pasar por fases, aunque nunca con calendario:
 
 > **Ejemplo hipotético.** Una moneda sube durante meses. Un taxista, un vecino y un compañero de trabajo te preguntan cómo comprarla. Un aumento de atención de gente a la que nunca le importó suele ser *una señal de entusiasmo tardío*, no la prueba de un techo. Muchas veces el movimiento llega aún más lejos.
 
+```viz
+{
+ "type": "flow",
+ "title": "El ciclo clásico del ánimo",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Calma",
+   "tone": "ink",
+   "text": "Poca gente presta atención, precios bajos.",
+   "label": "1"
+  },
+  {
+   "title": "Subida",
+   "tone": "ink",
+   "text": "Los primeros compradores ganan.",
+   "label": "2"
+  },
+  {
+   "title": "Euforia",
+   "tone": "blue",
+   "text": "Titulares, llegan los nuevos.",
+   "label": "3"
+  },
+  {
+   "title": "Pico",
+   "tone": "blue",
+   "text": "«Esta vez es diferente.»",
+   "label": "4"
+  },
+  {
+   "title": "Caída",
+   "tone": "loss",
+   "text": "La esperanza pasa a preocupación, y después a pánico.",
+   "label": "5"
+  },
+  {
+   "title": "Desánimo",
+   "tone": "ink",
+   "text": "La gente deja de mirar. Vuelve a empezar.",
+   "label": "6"
+  }
+ ]
+}
+```
+
 ## Operaciones abarrotadas
 
 Cuando casi todos están en el mismo lado, quedan pocos compradores para empujar el precio al alza. Eso hace más probables los giros bruscos. Pero una operación «abarrotada» puede seguir así mucho tiempo.

@@ -33,6 +33,84 @@ Each of those breaks a rule from the first three modules.
 
 The coin runs from $1.00 to $1.60 in two days. The beginner buys at $1.55 with no stop. Two days later it's back at $1.20. That's a −23% loss on a trade that never had a plan, made because of a feeling.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Buying the feeling",
+ "alt": "Animation of the made-up coin: it runs from $1.00 to $1.60 in two days. The beginner buys at $1.55 with no stop. Two days later it is back at $1.20, a 23% loss.",
+ "y": {
+  "min": 0.8,
+  "max": 1.8,
+  "unit": "$",
+  "tickDecimals": 2,
+  "ticks": 6
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 1.0],
+    [1, 1.08],
+    [2, 1.15],
+    [3, 1.27],
+    [4, 1.36],
+    [5, 1.48],
+    [6, 1.6],
+    [7, 1.55],
+    [8, 1.47],
+    [9, 1.38],
+    [10, 1.33],
+    [11, 1.24],
+    [12, 1.2]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [7]
+  }
+ ],
+ "marks": [
+  {
+   "x": 7,
+   "y": 1.55,
+   "dir": "down",
+   "len": 12,
+   "label": "Buys at $1.55, no stop",
+   "anchor": "start",
+   "tone": "blue",
+   "step": 2
+  },
+  {
+   "x": 12,
+   "y": 1.2,
+   "dir": "up",
+   "len": 16,
+   "label": "$1.20: −23%",
+   "anchor": "end",
+   "tone": "loss",
+   "step": 3
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Two days:** $1.00 to $1.60. Everyone seems to be winning."
+  },
+  {
+   "note": "**The feeling peaks:** the beginner buys at $1.55, no plan, no stop."
+  },
+  {
+   "note": "**Two days later:** $1.20. **−23%** on a trade that never had a plan."
+  }
+ ],
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the prices are made up."
+ }
+}
+```
+
 ## Why it's so strong
 
 Seeing a gain you didn't get can feel like a **loss**, even though you didn't lose anything. Social media makes it worse: you see the winners posting, not the people who bought late or lost. And price moves fast, which makes waiting feel risky, even though *not trading* costs nothing.

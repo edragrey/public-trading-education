@@ -21,6 +21,90 @@ Un **stop de seguimiento** (trailing stop) es un stop que se mueve **hacia arrib
 
 El stop solo sube. Si el precio gira, sales con casi todo el movimiento.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 92,
+ "compact": {
+  "padRight": 80,
+  "padLeft": 48
+ },
+ "title": "Un stop que solo sube",
+ "alt": "Animación: compra en 100 $ con stop en 95 $. A 110 $ el stop sube a 104 $ y a 125 $ sube a 118 $. Después el precio cae y el stop vende en 118 $, una ganancia de 18 $ por unidad.",
+ "y": {
+  "min": 90,
+  "max": 130,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 100,
+   "tone": "muted",
+   "label": "Entrada 100 $",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 102],
+    [2, 101],
+    [3, 104],
+    [4, 107],
+    [5, 110],
+    [6, 108],
+    [7, 112],
+    [8, 116],
+    [9, 114],
+    [10, 119],
+    [11, 123],
+    [12, 125],
+    [13, 122],
+    [14, 120],
+    [15, 118]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [5, 12]
+  },
+  {
+   "kind": "step",
+   "data": [
+    [0, 95],
+    [5, 104],
+    [12, 118],
+    [15, 118]
+   ],
+   "tone": "blue",
+   "step": 1,
+   "breaks": [1, 2],
+   "end": "Vende 118 $: +18 $",
+   "endTone": "gain"
+  }
+ ],
+ "steps": [
+  {
+   "note": "Compras a **100 $**, stop en **95 $**."
+  },
+  {
+   "note": "El precio llega a 110 $: el stop sube a **104 $**. La operación ya no puede perder."
+  },
+  {
+   "note": "A 125 $ el stop sube a **118 $**. El precio se da la vuelta y el stop vende ahí: **+18 $** por unidad, más que el primer objetivo."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Formas de seguir al precio
 
 - **Bajo los mínimos del swing:** mueve el stop por debajo de cada nuevo mínimo más alto. Sigue la estructura de la tendencia (mira la lección de estructura de mercado).

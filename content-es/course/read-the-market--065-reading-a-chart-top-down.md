@@ -37,6 +37,72 @@ Ya conoces varias herramientas. La habilidad está en usarlas en un **orden** se
 >
 > Varias pistas coinciden. Sigue siendo solo un plan. Si salta el stop, el plan era erróneo y la pérdida es pequeña.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "El ejemplo resuelto como plan",
+ "alt": "La moneda hipotética retrocede de 115 $ a unos 84 $, cerca del soporte de 80 $. Plan: compra en 85 $, stop en 77 $ (2 × ATR de 4 $ por debajo), objetivo cerca de 115 $.",
+ "y": {
+  "min": 70,
+  "max": 125,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 115,
+   "tone": "gain",
+   "label": "Objetivo cerca de 115 $: +30 $",
+   "align": "right"
+  },
+  {
+   "y": 85,
+   "tone": "blue",
+   "label": "Compra 85 $",
+   "align": "right"
+  },
+  {
+   "y": 80,
+   "tone": "muted",
+   "label": "Soporte en torno a 80 $",
+   "align": "left"
+  },
+  {
+   "y": 77,
+   "tone": "loss",
+   "label": "Stop 77 $: −8 $",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 92],
+    [1, 100],
+    [2, 108],
+    [3, 115],
+    [4, 109],
+    [5, 102],
+    [6, 95],
+    [7, 89],
+    [8, 84],
+    [9, 85]
+   ],
+   "tone": "ink"
+  }
+ ],
+ "caption": "Riesgo 8 $, recompensa 30 $: unos 3,75R. Varias pistas coinciden, y sigue siendo solo un plan.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Qué haces cuando las pistas no coinciden
 
 Si la tendencia semanal es bajista pero quieres una compra diaria, o el volumen sube en una caída, **espera** o sáltatela. Un gráfico con señales mezcladas no es un fracaso. Es un gráfico que te dice que no hay una operación clara.

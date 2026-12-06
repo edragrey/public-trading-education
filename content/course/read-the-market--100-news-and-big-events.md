@@ -36,6 +36,33 @@ This confuses almost everyone at first. A company reports record profits and its
 
 Markets react to **news compared with what was expected**, not to news on its own. "Better than feared" can push a price up even when the news sounds bad. This is often called "priced in": if everyone already expected it, there's little left to react to.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "dec": 2,
+ "title": "Record profit, price down",
+ "alt": "Bar chart: expected profit per share $1.20, reported $1.10.",
+ "rows": [
+  {
+   "label": "Expected before the report",
+   "value": 1.2,
+   "tone": "muted"
+  },
+  {
+   "label": "Reported: a record, but less",
+   "value": 1.1,
+   "tone": "blue"
+  }
+ ],
+ "caption": "The price already reflected $1.20. A record that misses what people expected can still push it down.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the numbers are made up."
+ }
+}
+```
+
 ## What happens around big events
 
 - **Fast moves in both directions.** Prices can jump one way, then reverse within minutes.

@@ -51,6 +51,37 @@ A tight stop allows a bigger trade. A wide stop forces a smaller one. Either way
   <p class="calc-verdict" data-out="verdict"></p>
 </div>
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "title": "Same $20 risk, different position sizes",
+ "alt": "Bar chart: with a $20 risk, a stop 2% away allows a $1,000 position, 5% allows $400, 10% allows $200 and 20% allows $100.",
+ "rows": [
+  {
+   "label": "Stop 2% away",
+   "value": 1000
+  },
+  {
+   "label": "Stop 5% away",
+   "value": 400
+  },
+  {
+   "label": "Stop 10% away",
+   "value": 200
+  },
+  {
+   "label": "Stop 20% away",
+   "value": 100
+  }
+ ],
+ "caption": "The further away the stop, the smaller the trade. If any of these stops is hit, the loss is the same **−$20**.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## When the answer is "too big"
 
 Sometimes the sum gives a position bigger than your whole account. With a $2,000 account, a $20 risk and a 0.5% stop, the sum says $4,000.

@@ -18,6 +18,34 @@ Public companies publish regular reports with three main statements:
 - **Balance sheet:** what does it own and owe right now?
 - **Cash flow statement:** how much real cash came in and went out?
 
+```viz
+{
+ "type": "flow",
+ "title": "Three reports, three questions",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Did it make money?",
+   "tone": "blue",
+   "text": "Over a period: revenue, costs, profit.",
+   "label": "Income statement"
+  },
+  {
+   "title": "What does it own and owe?",
+   "tone": "ink",
+   "text": "Right now: assets, debt.",
+   "label": "Balance sheet"
+  },
+  {
+   "title": "How much real cash moved?",
+   "tone": "ink",
+   "text": "Cash in and out, not accounting profit.",
+   "label": "Cash flow statement"
+  }
+ ]
+}
+```
+
 ## The words to know
 
 - **Revenue (sales):** all money coming in from customers.

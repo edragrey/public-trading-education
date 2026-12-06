@@ -11,6 +11,7 @@ import { explainerPage } from "./src/explainer-page.js";
 import { concepts } from "./lib/concepts.js";
 import { CONCEPT_COPY } from "./src/concept-copy.js";
 import { LEARN } from "./src/learn-copy.js";
+import { renderVisuals } from "./lib/visuals.js";
 const SCENARIOS = JSON.parse(fs.readFileSync(new URL("./content/scenarios.json", import.meta.url), "utf8")).scenarios;
 // Accounts are on only when every env var is set in Vercel (see docs/accounts.md). Changing them needs a redeploy.
 const OWNER_GATE = ownerGateOn(process.env); // whole site private to the owner (see docs/owner-gate.md)
@@ -34,6 +35,8 @@ function read(file) {
     }
     body = m[2];
   }
+  // ```viz blocks (charts, animated explainers, source pages, photos) become figures here (lib/visuals.js).
+  if (body.includes("```viz")) body = renderVisuals(body, { lang: file.includes(`${path.sep}content-es${path.sep}`) ? "es" : "en", file });
   return { meta, body, html: marked.parse(body) };
 }
 const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -106,6 +109,7 @@ function page(urlPath, title, content, { description = siteDesc(), wide = false 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/style.css">
+${content.includes('class="viz ') ? '<link rel="stylesheet" href="/visuals.css">' : ""}
 ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/explainer.css">' : ''}
 <link rel="icon" href="/vendara-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/vendara-icon.png">
@@ -141,6 +145,7 @@ ${content}
 <script src="/theme.js" defer></script>
 <script src="/site.js" defer></script>
 ${OWNER_GATE ? '<script type="module" src="/owner-sync.js"></script>' : ""}
+${content.includes("data-anim") ? '<script src="/visuals.js" defer></script>' : ""}
 ${urlPath === "/glossary/" ? '<script type="module" src="/concept-progress.js"></script>' : ""}
 ${urlPath === "/learn/" || urlPath === "/" || urlPath === "/course/" ? '<script type="module" src="/learn.js"></script>' : ""}
 ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" src="/briefings.js"></script>' : ""}
@@ -148,7 +153,7 @@ ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" 
 </html>`;
   // Spanish pages live under /es/ with the same paths. Internal links in templates and lesson text are written
   // as plain /course/... paths and get the prefix here, except assets and the API.
-  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|desk\/|style\.css|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
+  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|desk\/|style\.css|visuals|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
   const alt = ["en", "es"].map((c) => `<link rel="alternate" hreflang="${c}" href="${STR[c].prefix}${urlPath}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${urlPath}">`;
   html = html.replace("@@ALT@@", alt).replace("@@SWITCH@@", `${other.prefix}${urlPath}`);
   const dir = path.join(out, L.prefix, urlPath);
@@ -734,5 +739,7 @@ if (OWNER_GATE) {
 </html>`);
 }
 fs.writeFileSync(path.join(out, "robots.txt"), OWNER_GATE ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n");
-for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "owner-sync.js", "progress-merge.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "owner-sync.js", "progress-merge.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+// Lesson images (compressed webp/svg, credited in the lesson): src/visuals/ -> /visuals/
+fs.cpSync(path.join(root, "src", "visuals"), path.join(out, "visuals"), { recursive: true });
 console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}. Owner gate ${OWNER_GATE ? "ON (whole site private)" : "off"}.`);

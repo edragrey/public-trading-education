@@ -31,6 +31,37 @@ Pones **100 $** con **5x**, así que tu posición es de **500 $**.
 
 El apalancamiento no hace que tengas más razón. Hace que cada movimiento, bueno o malo, golpee más fuerte tu margen. Un pequeño movimiento en tu contra se convierte en una gran pérdida de tu depósito.
 
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "signed": true,
+ "title": "100 $ de margen a 5x: qué le hace cada movimiento",
+ "alt": "Gráfico de barras: con 100 $ a 5x, una subida del 4 % da +20 % sobre tu dinero, una bajada del 4 % da menos 20 % y una bajada del 20 % da menos 100 %, todo.",
+ "rows": [
+  {
+   "label": "El precio sube un 4 %",
+   "value": 20,
+   "tone": "gain"
+  },
+  {
+   "label": "El precio baja un 4 %",
+   "value": -20,
+   "tone": "loss"
+  },
+  {
+   "label": "El precio baja un 20 %",
+   "value": -100,
+   "tone": "loss"
+  }
+ ],
+ "caption": "Cada movimiento pesa cinco veces más sobre tus 100 $. Una caída del 20 % del precio se lo lleva todo.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Dónde te lo encuentras
 
 El apalancamiento suele venir con los **futuros** (a menudo llamados «perps» en cripto) y el **trading con margen**. Comprar una moneda o una acción directamente, con tu propio dinero, no tiene apalancamiento: eso es 1x.

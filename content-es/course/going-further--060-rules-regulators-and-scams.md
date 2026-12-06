@@ -26,6 +26,37 @@ Ejemplos, no una lista completa:
 
 El cripto se ha regulado más despacio y de forma más desigual que las acciones. Algunas empresas cripto tienen licencia en un lugar y no en otro; algunas no la tienen en ninguna parte.
 
+```viz
+{
+ "type": "logos",
+ "alt": "SEC CFTC CNMV ESMA",
+ "caption": "Supervisores citados arriba. El sello de la SEC es de dominio público; los demás se muestran por su nombre. Un logo en la web de una empresa no demuestra nada: busca la empresa en la web del propio supervisor. El sello no significa que la SEC respalde este curso.",
+ "items": [
+  {
+   "name": "SEC",
+   "src": "/visuals/sec-seal.webp",
+   "width": 40,
+   "height": 40,
+   "credit": {
+    "text": "Gobierno de EE. UU., vía Wikimedia Commons",
+    "licence": "Dominio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Securities_and_Exchange_Commission.svg",
+    "urlLabel": "commons.wikimedia.org"
+   }
+  },
+  {
+   "name": "CFTC"
+  },
+  {
+   "name": "CNMV"
+  },
+  {
+   "name": "ESMA"
+  }
+ ]
+}
+```
+
 ## Qué significa y qué no significa una licencia
 
 - **Puede significar:** que la empresa debe cumplir reglas, en algunos casos separar el dinero de los clientes, y responder ante alguien si algo sale mal.
@@ -45,6 +76,51 @@ Los estafadores apuntan a gente nueva y esperanzada. Patrones típicos:
 - **Estafas de recuperación.** Tras una pérdida, alguien se ofrece a recuperar tu dinero a cambio de una tarifa.
 
 > **Ejemplo hipotético.** Un desconocido te escribe con un «grupo de trading» que muestra capturas de grandes ganancias y dice que una plataforma duplicará tu depósito en una semana. Depositas 200 $ y el saldo en pantalla crece. Cuando intentas retirar, te piden una «tasa de impuestos». El saldo nunca fue real.
+
+```viz
+{
+ "type": "flow",
+ "title": "Cómo funciona el falso «grupo de trading»",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Te escribe un desconocido",
+   "tone": "ink",
+   "text": "Capturas de grandes ganancias.",
+   "label": "1"
+  },
+  {
+   "title": "Depositas 200 $",
+   "tone": "ink",
+   "text": "«Se duplicará en una semana».",
+   "label": "2"
+  },
+  {
+   "title": "El saldo en pantalla crece",
+   "tone": "ink",
+   "text": "Es solo un número que te enseñan.",
+   "label": "3"
+  },
+  {
+   "title": "Intentas retirar",
+   "tone": "loss",
+   "text": "Te piden una «comisión fiscal».",
+   "label": "4"
+  },
+  {
+   "title": "−200 $, y más si pagas",
+   "tone": "loss",
+   "text": "El saldo nunca fue real.",
+   "label": "5"
+  }
+ ],
+ "caption": "En el paso 4 es donde lo detecta la retirada de prueba de la regla 4, mientras la cantidad aún es pequeña.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los números son inventados."
+ }
+}
+```
 
 ## Reglas sencillas para estar seguro
 

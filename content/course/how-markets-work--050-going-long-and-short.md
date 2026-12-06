@@ -25,6 +25,47 @@ How it works with a borrowed asset: you borrow 10 coins and sell them at $100 (y
 
 > **Hypothetical example.** Same trade, but it rises to $110 instead. Buying back costs $1,100, so you lose **$100**. If it rose to $200, you'd lose $1,000.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "signed": true,
+ "title": "10 coins at $100: long or short",
+ "alt": "Bar chart: long gains $100 if the price rises to $110 and loses $100 at $90. Short gains $100 at $90, loses $100 at $110 and loses $1,000 at $200.",
+ "rows": [
+  {
+   "label": "Long, price rises to $110",
+   "value": 100,
+   "tone": "gain"
+  },
+  {
+   "label": "Long, price falls to $90",
+   "value": -100,
+   "tone": "loss"
+  },
+  {
+   "label": "Short, price falls to $90",
+   "value": 100,
+   "tone": "gain"
+  },
+  {
+   "label": "Short, price rises to $110",
+   "value": -100,
+   "tone": "loss"
+  },
+  {
+   "label": "Short, price rises to $200",
+   "value": -1000,
+   "tone": "loss"
+  }
+ ],
+ "caption": "A long can lose at most what it paid. A short has no ceiling: the higher the price goes, the bigger the loss.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Why short is riskier
 
 - **A long can fall to zero; a short has no ceiling.** A price can rise without limit, so a loss can in theory grow without limit.

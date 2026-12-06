@@ -37,6 +37,52 @@ Markets tend to move through phases, although never on a schedule:
 
 > **Hypothetical example.** A coin rises for months. A taxi driver, a neighbour and a coworker all ask you how to buy it. A rise in attention from people who never cared before is often *a sign of late excitement*, not proof of a top. Many times the move goes further.
 
+```viz
+{
+ "type": "flow",
+ "title": "The classic mood cycle",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Quiet",
+   "tone": "ink",
+   "text": "Few care, prices low.",
+   "label": "1"
+  },
+  {
+   "title": "Rising",
+   "tone": "ink",
+   "text": "Early buyers rewarded.",
+   "label": "2"
+  },
+  {
+   "title": "Excitement",
+   "tone": "blue",
+   "text": "Headlines, newcomers rush in.",
+   "label": "3"
+  },
+  {
+   "title": "Peak",
+   "tone": "blue",
+   "text": "“This time is different.”",
+   "label": "4"
+  },
+  {
+   "title": "Fall",
+   "tone": "loss",
+   "text": "Hope turns to worry, then panic.",
+   "label": "5"
+  },
+  {
+   "title": "Gloom",
+   "tone": "ink",
+   "text": "People stop watching. It begins again.",
+   "label": "6"
+  }
+ ]
+}
+```
+
 ## Crowded trades
 
 When almost everyone is on one side, there are few buyers left to push the price up. That makes sharp reversals more likely. But a "crowded" trade can stay crowded for a long time.

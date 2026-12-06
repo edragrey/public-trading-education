@@ -33,6 +33,38 @@ When nothing is happening, it's tempting to lower the bar: a smaller timeframe, 
 
 Four good trades made money. Eleven extra trades, taken out of boredom, turned the month negative. And they cost fees each time (see the hidden costs lesson in Survive first).
 
+```viz
+{
+ "type": "bars",
+ "animate": true,
+ "title": "One month: plan trades vs boredom trades",
+ "alt": "Bars: 4 trades that matched the plan made +3.2R; 11 boredom trades lost 5.1R; the month ended at −1.9R.",
+ "rows": [
+  {
+   "label": "4 trades that matched the plan",
+   "value": 3.2,
+   "tone": "gain",
+   "text": "+3.2R"
+  },
+  {
+   "label": "11 boredom trades",
+   "value": -5.1,
+   "text": "−5.1R"
+  },
+  {
+   "label": "Month total",
+   "value": -1.9,
+   "text": "−1.9R"
+  }
+ ],
+ "caption": "Doing nothing for those 11 would have left the month at +3.2R.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the trades are made up."
+ }
+}
+```
+
 ## Not trading costs nothing
 
 When you're in cash, you can't lose money on a trade. There's no stop to get hit, no slippage, no fees. Missing a move is not a loss (see the FOMO lesson). Every trade, on the other hand, carries real risk and real cost.

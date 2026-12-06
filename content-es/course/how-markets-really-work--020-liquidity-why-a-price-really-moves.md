@@ -25,6 +25,33 @@ En un mercado profundo hay muchas órdenes en cada nivel, así que la misma orde
 
 <figure class="fig"><svg viewBox="0 0 320 150" role="img" aria-label="Una compra de mercado de 25 monedas se come 10 a 100 $, 10 a 101 $ y 5 a 103 $, así que el precio sube un 3 %."><text class="lbl" x="10" y="37">$103</text><rect class="bar-ask" x="60" y="20" width="90" height="26" rx="4"/><text class="t-sm" x="158" y="37">5</text><text class="lbl" x="10" y="71">$101</text><rect class="bar-ask" x="60" y="54" width="180" height="26" rx="4"/><text class="t-sm" x="248" y="71">10</text><text class="lbl" x="10" y="105">$100</text><rect class="bar-ask" x="60" y="88" width="180" height="26" rx="4"/><text class="t-sm" x="248" y="105">10</text><text class="t-loss" x="160" y="136" text-anchor="middle">Comprar 25: media 101,20 $, última operación 103 $ (+3 %)</text></svg><figcaption>Los vendedores en el libro, de más barato a más caro. Hipotético.</figcaption></figure>
 
+```viz
+{
+ "type": "flow",
+ "title": "La misma compra de 25 monedas en dos libros de órdenes",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Libro fino: +3 %",
+   "tone": "loss",
+   "text": "10 monedas a 100 $, 10 a 101 $, 5 a 103 $. Pagas 101,20 $ de media y la última operación es a 103 $.",
+   "label": "10 monedas por nivel"
+  },
+  {
+   "title": "Libro profundo: 0 %",
+   "tone": "gain",
+   "text": "Las 25 monedas a 100 $. El precio no se mueve.",
+   "label": "100 monedas por nivel"
+  }
+ ],
+ "caption": "Misma orden, misma moneda, resultado muy distinto. La profundidad decide cuánto empuja tu orden el precio.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los precios son inventados."
+ }
+}
+```
+
 ## Deslizamiento
 
 El **deslizamiento** (slippage) es la diferencia entre el precio que esperabas y el que obtuviste. Es mayor cuando el mercado es fino, cuando se mueve rápido y cuando tu orden es grande frente al libro.

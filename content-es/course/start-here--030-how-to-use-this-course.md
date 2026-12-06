@@ -20,6 +20,43 @@ No necesitas terminarlo todo de una sentada. Una lección corta seguida de un pe
 
 Los tests de cada módulo sirven para comprobar tu comprensión, no para demostrar que estás listo para operar. Si una respuesta te sorprende, vuelve a la lección que hay detrás.
 
+```viz
+{
+ "type": "flow",
+ "title": "Una lección, cinco pasos pequeños",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Lee una lección",
+   "tone": "ink",
+   "label": "1"
+  },
+  {
+   "title": "Busca las palabras nuevas",
+   "tone": "ink",
+   "text": "En el glosario.",
+   "label": "2"
+  },
+  {
+   "title": "Responde sin mirar",
+   "tone": "blue",
+   "label": "3"
+  },
+  {
+   "title": "Escribe una idea con tus palabras",
+   "tone": "blue",
+   "label": "4"
+  },
+  {
+   "title": "Practícala, sin dinero real",
+   "tone": "gain",
+   "text": "En un gráfico o en papel.",
+   "label": "5"
+  }
+ ]
+}
+```
+
 ## No te saltes las partes aburridas
 
 Los principiantes suelen querer saltar a los patrones de gráfico, al apalancamiento o a la última narrativa. Esos temas pueden ser interesantes, pero las habilidades menos emocionantes son las que evitan que una mala operación se convierta en una dañina: decidir tu riesgo, colocar bien una orden, registrar lo que pasó y revisar tu propio comportamiento.

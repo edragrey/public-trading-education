@@ -24,6 +24,76 @@ A **cycle** is one full swing from a low, up through a high, and back down.
 
 > **Hypothetical example.** A coin sits near $10 for months while nobody talks about it (accumulation). Then it rises to $50 as more people notice (markup). It then zigzags between $45 and $55 for weeks while headlines are glowing (distribution), and finally slides to $15 (markdown).
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "One cycle in four phases",
+ "alt": "Animation of the hypothetical coin: quiet near $10 (accumulation), rising to $50 (markup), zigzagging between $45 and $55 (distribution), then sliding to $15 (markdown).",
+ "y": {
+  "min": 0,
+  "max": 60,
+  "unit": "$",
+  "ticks": 4
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 10],
+    [1, 10.5],
+    [2, 9.6],
+    [3, 10.4],
+    [4, 9.9],
+    [5, 10.2],
+    [6, 14],
+    [7, 20],
+    [8, 27],
+    [9, 35],
+    [10, 43],
+    [11, 50],
+    [12, 46],
+    [13, 54],
+    [14, 47],
+    [15, 55],
+    [16, 45],
+    [17, 52],
+    [18, 44],
+    [19, 36],
+    [20, 29],
+    [21, 22],
+    [22, 18],
+    [23, 15]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [5, 11, 17]
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Accumulation:** near $10 for months. Few are interested."
+  },
+  {
+   "note": "**Markup:** up to $50 as more people notice."
+  },
+  {
+   "note": "**Distribution:** $45 to $55 for weeks, headlines glowing. Early buyers sell to late ones."
+  },
+  {
+   "note": "**Markdown:** a slide to $15, −70% from the top."
+  }
+ ],
+ "caption": "On a real chart the phases are only clear afterwards. Nobody rings a bell at the turn.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the prices are made up."
+ }
+}
+```
+
 ## Why cycles happen
 
 - **Psychology:** fear and greed feed on themselves.

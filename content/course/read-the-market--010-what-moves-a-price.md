@@ -39,6 +39,67 @@ More people wanting to buy than sell, at the current price, pushes it up. More w
 
 Four different forces in one day. Only one of them was "news".
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "One hypothetical day, four forces",
+ "alt": "Animation of the hypothetical day: a quiet morning around $100, a jump of 15% to $115 on listing news, profit-taking back to about $107.50, then a liquidation wave down about 8% to about $99.",
+ "y": {
+  "min": 94,
+  "max": 120,
+  "unit": "$",
+  "ticks": 5
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 100.4],
+    [2, 99.8],
+    [3, 100.2],
+    [4, 100.1],
+    [5, 108],
+    [6, 113],
+    [7, 115],
+    [8, 112],
+    [9, 109.5],
+    [10, 107.5],
+    [11, 108],
+    [12, 107.5],
+    [13, 104],
+    [14, 99.5],
+    [15, 99.2],
+    [16, 99.6]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [4, 7, 12]
+  }
+ ],
+ "steps": [
+  {
+   "note": "**Morning:** few orders, small moves."
+  },
+  {
+   "note": "**News:** a big exchange will list the coin. Buyers arrive: **+15%**."
+  },
+  {
+   "note": "**Afternoon:** early buyers take profits. Half the jump is given back."
+  },
+  {
+   "note": "**Evening:** a dip triggers liquidations on leveraged longs: **−8%** in minutes."
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## The honest part: nobody sees all of it
 
 You will never know every reason a price moved. Big funds don't announce their orders. Forced selling isn't on the news. Often, explanations in headlines are written **after** the move, to fit it.

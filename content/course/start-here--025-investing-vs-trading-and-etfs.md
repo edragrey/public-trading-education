@@ -41,6 +41,40 @@ An **index** is a list of many companies, for example the biggest 500 in a count
 
 Many people invest a fixed amount on a schedule, for example monthly. It's called **dollar-cost averaging**. You buy more units when prices are low and fewer when high. It doesn't guarantee a profit. It does remove the need to guess the timing.
 
+```viz
+{
+ "type": "bars",
+ "animate": true,
+ "title": "$100 a month, three different prices",
+ "alt": "Bars of units bought with $100 each month: 10 units at $10, 20 units at $5, 12.5 units at $8. In total 42.5 units for $300, an average of about $7.06 per unit.",
+ "rows": [
+  {
+   "label": "Month 1: price $10",
+   "value": 10,
+   "tone": "blue",
+   "text": "10 units"
+  },
+  {
+   "label": "Month 2: price $5",
+   "value": 20,
+   "tone": "blue",
+   "text": "20 units"
+  },
+  {
+   "label": "Month 3: price $8",
+   "value": 12.5,
+   "tone": "blue",
+   "text": "12.5 units"
+  }
+ ],
+ "caption": "42.5 units for $300: about $7.06 each, below the $7.67 average of the three prices. It removes the timing guess. It doesn't guarantee a profit.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the numbers are made up."
+ }
+}
+```
+
 ## How to decide
 
 Ask yourself:

@@ -41,6 +41,35 @@ Si la racha vino de la suerte, subir tu tamaño justo antes de que la suerte se 
 
 La cuenta queda en torno a **1.920 $**, por debajo de donde empezó, tras una de las mejores rachas que ha tenido.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "Seis ganadoras al 1 %, tres perdedoras al 5 %",
+ "alt": "Barras: seis ganadoras de 2R con un 1 % de riesgo suman 240 $. Tres perdedoras con un 5 % de riesgo restan unos 320 $. Neto: unos 80 $ por debajo del inicio.",
+ "rows": [
+  {
+   "label": "Seis ganadoras, arriesgando un 1 % (20 $)",
+   "value": 240
+  },
+  {
+   "label": "Tres perdedoras, arriesgando un 5 % (unos 112 $)",
+   "value": -320
+  },
+  {
+   "label": "Neto tras nueve operaciones",
+   "value": -80
+  }
+ ],
+ "caption": "Seis ganadoras y tres perdedoras, y la cuenta está por debajo de donde empezó. Lo hizo el cambio de tamaño, no el mercado.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los números son inventados."
+ }
+}
+```
+
 ## Mantenerte firme
 
 - **Mantén fijo el riesgo por operación** como porcentaje. A medida que crece tu cuenta, la cantidad en dólares crece sola. Con eso basta.

@@ -17,6 +17,47 @@ Starting on **9 May 2022**, UST began to lose its $1 peg. As it slipped, more pe
 
 Before the collapse, the linked **Anchor Protocol** was reported to pay about **19.45%** yield to people who deposited UST. That's far above ordinary savings rates.
 
+```viz
+{
+ "type": "flow",
+ "title": "The loop that ran in reverse",
+ "arrows": true,
+ "items": [
+  {
+   "title": "UST slips below $1",
+   "tone": "loss",
+   "text": "Holders start to worry.",
+   "label": "1"
+  },
+  {
+   "title": "People swap UST for LUNA",
+   "tone": "ink",
+   "text": "To get out at close to $1.",
+   "label": "2"
+  },
+  {
+   "title": "More LUNA is created",
+   "tone": "ink",
+   "text": "Supply grows fast.",
+   "label": "3"
+  },
+  {
+   "title": "LUNA's price falls",
+   "tone": "loss",
+   "text": "Each swap is worth less.",
+   "label": "4"
+  },
+  {
+   "title": "The peg is harder to defend",
+   "tone": "loss",
+   "text": "More holders rush out. Back to step 1.",
+   "label": "5"
+  }
+ ],
+ "caption": "The same swap that was meant to hold UST at $1 fed the fall once confidence broke. There were no assets underneath to stop it."
+}
+```
+
 ## What the design depended on
 
 A stable coin backed by assets can be redeemed for those assets. This one was held up by **confidence and by the price of its sister token**. If confidence broke, there was nothing underneath. That kind of loop can run in reverse very fast, a bank-run style event with no bank.
@@ -32,6 +73,23 @@ These are things a beginner can check **before** buying anything, using the cryp
 - **Huge concentration:** a lot of the ecosystem depended on one coin.
 
 Not every warning sign means failure, and many projects with these traits survive for a while. But when several are present, size should be zero or tiny.
+
+```viz
+{
+ "type": "image",
+ "kind": "source",
+ "src": "/visuals/sec-terra-2023-32.webp",
+ "width": 700,
+ "height": 605,
+ "alt": "Screenshot of the SEC press release 2023-32 of 16 February 2023: SEC Charges Terraform and CEO Do Kwon with Defrauding Investors in Crypto Schemes. The text says Terra USD was called an algorithmic stablecoin that supposedly kept its peg by being interchangeable with LUNA.",
+ "caption": "An official record. On 16 February 2023 the US Securities and Exchange Commission charged Terraform Labs and its CEO with fraud. These are the SEC's allegations, as stated in its complaint.",
+ "credit": {
+  "text": "U.S. Securities and Exchange Commission, press release 2023-32, 16 Feb 2023. Screenshot taken 6 Dec 2026.",
+  "licence": "Public domain (work of the US federal government)",
+  "url": "https://www.sec.gov/newsroom/press-releases/2023-32"
+ }
+}
+```
 
 ## Lessons for a trader
 

@@ -25,6 +25,47 @@ Cómo funciona con un activo prestado: pides prestadas 10 monedas y las vendes a
 
 > **Ejemplo hipotético.** La misma operación, pero esta vez sube a 110 $. Recomprar cuesta 1.100 $, así que pierdes **100 $**. Si subiera a 200 $, perderías 1.000 $.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "signed": true,
+ "title": "10 monedas a 100 $: largo o corto",
+ "alt": "Gráfico de barras: el largo gana 100 $ si el precio sube a 110 $ y pierde 100 $ a 90 $. El corto gana 100 $ a 90 $, pierde 100 $ a 110 $ y pierde 1000 $ a 200 $.",
+ "rows": [
+  {
+   "label": "Largo, el precio sube a 110 $",
+   "value": 100,
+   "tone": "gain"
+  },
+  {
+   "label": "Largo, el precio cae a 90 $",
+   "value": -100,
+   "tone": "loss"
+  },
+  {
+   "label": "Corto, el precio cae a 90 $",
+   "value": 100,
+   "tone": "gain"
+  },
+  {
+   "label": "Corto, el precio sube a 110 $",
+   "value": -100,
+   "tone": "loss"
+  },
+  {
+   "label": "Corto, el precio sube a 200 $",
+   "value": -1000,
+   "tone": "loss"
+  }
+ ],
+ "caption": "Un largo puede perder como mucho lo que pagó. Un corto no tiene techo: cuanto más sube el precio, mayor es la pérdida.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Por qué el corto es más arriesgado
 
 - **Un largo puede caer a cero; un corto no tiene techo.** Un precio puede subir sin límite, así que una pérdida puede crecer en teoría sin límite.

@@ -35,6 +35,99 @@ Una **orden stop** espera hasta que el precio alcanza un disparador y entonces s
 - Un **stop a mercado** se convierte en una orden a mercado al activarse, así que se ejecuta rápido pero puede deslizarse en una caída rápida.
 - Un **stop limit** se convierte en una orden limitada al activarse, así que controlas el precio pero puede que no se ejecute si el precio cae atravesándolo.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "Dónde espera cada orden",
+ "alt": "Precio en 100 $. Una orden limitada de compra espera abajo en 98 $, un stop de pérdidas más abajo en 95 $ y una toma de beneficios arriba en 110 $.",
+ "y": {
+  "min": 93,
+  "max": 112,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 110,
+   "tone": "gain",
+   "label": "Toma de beneficios: venta limitada 110 $",
+   "align": "left"
+  },
+  {
+   "y": 98,
+   "tone": "blue",
+   "label": "Compra limitada 98 $: solo se ejecuta si el precio baja",
+   "align": "right",
+   "below": true
+  },
+  {
+   "y": 95,
+   "tone": "loss",
+   "label": "Stop de pérdidas 95 $: vende si la idea falla",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "compact": {
+  "levels": [
+   {
+    "y": 110,
+    "tone": "gain",
+    "label": "Toma de beneficios 110 $",
+    "align": "left"
+   },
+   {
+    "y": 98,
+    "tone": "blue",
+    "label": "Compra limitada 98 $",
+    "align": "right",
+    "below": true
+   },
+   {
+    "y": 95,
+    "tone": "loss",
+    "label": "Stop 95 $",
+    "align": "left",
+    "below": true
+   }
+  ]
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 100],
+    [1, 99.2],
+    [2, 98.4],
+    [3, 98.0],
+    [4, 99.1],
+    [5, 100.6],
+    [6, 101.8],
+    [7, 101.2],
+    [8, 102.5]
+   ],
+   "tone": "ink"
+  }
+ ],
+ "marks": [
+  {
+   "x": 3,
+   "y": 98,
+   "dir": "up",
+   "len": 30,
+   "label": "Ejecutada a 98 $",
+   "anchor": "middle"
+  }
+ ],
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## ¿Cuál y cuándo?
 
 | Situación | Elección habitual |

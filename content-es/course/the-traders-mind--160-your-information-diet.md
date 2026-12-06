@@ -25,6 +25,46 @@ Operar viene con un flujo interminable de noticias, publicaciones, gráficos y o
 - **Redes sociales y chats:** rápidos y ruidosos. Trátalos como rumores hasta comprobarlos.
 - **Cuentas anónimas y promociones de pago:** la menor confianza.
 
+```viz
+{
+ "type": "flow",
+ "title": "Fuentes, de más a menos confianza",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Datos primarios",
+   "tone": "gain",
+   "text": "Registros oficiales, avisos de exchanges, exploradores de bloques, comunicados oficiales.",
+   "label": "1"
+  },
+  {
+   "title": "Prensa seria",
+   "tone": "gain",
+   "text": "Fuentes con nombre, rectificaciones.",
+   "label": "2"
+  },
+  {
+   "title": "Análisis y opinión",
+   "tone": "blue",
+   "text": "Ideas, pero opinión.",
+   "label": "3"
+  },
+  {
+   "title": "Redes y chats",
+   "tone": "ink",
+   "text": "Rumores hasta comprobarlos.",
+   "label": "4"
+  },
+  {
+   "title": "Cuentas anónimas, promoción pagada",
+   "tone": "loss",
+   "text": "La menor confianza.",
+   "label": "5"
+  }
+ ]
+}
+```
+
 ## Una prueba sencilla para cualquier afirmación
 
 1. **¿Quién lo dice y qué gana con ello?**

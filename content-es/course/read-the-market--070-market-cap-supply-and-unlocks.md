@@ -41,6 +41,31 @@ La moneda A parece barata a un céntimo. Pero el mercado ya la valora en **diez 
   <p class="calc-out">Capitalización: <strong data-out="mcap">$5 billion</strong>. Valor totalmente diluido: <b data-out="fdv">$10 billion</b>. Aún por liberar: <b data-out="locked">50%</b> de la oferta.</p>
 </div>
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "title": "Precio por moneda frente al valor total",
+ "alt": "Gráfico de barras de capitalización: la moneda A a 0,01 $ con 500.000 millones de monedas vale 5000 millones $. La moneda B a 50 $ con 10 millones de monedas vale 500 millones $.",
+ "rows": [
+  {
+   "label": "Moneda A: 0,01 $ × 500.000 millones",
+   "value": 5000,
+   "text": "5000 millones $"
+  },
+  {
+   "label": "Moneda B: 50 $ × 10 millones",
+   "value": 500,
+   "text": "500 millones $"
+  }
+ ],
+ "caption": "La moneda «barata» ya vale diez veces más que la otra.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Las acciones funcionan igual
 
 Una acción de 500 $ no es más «cara» que una de 5 $. Lo que importa es el valor total de la empresa comparado con lo que gana y posee. Los sitios que listan empresas por capitalización lo muestran lado a lado.

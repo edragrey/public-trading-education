@@ -19,6 +19,28 @@ section: Understand yourself
 
 No es culparte. Es mirar tu lado de la mesa, porque es el único lado que puedes mejorar.
 
+```viz
+{
+ "type": "flow",
+ "title": "La misma pérdida, dicha de dos formas",
+ "arrows": false,
+ "items": [
+  {
+   "title": "«El mercado me sacó por el stop y luego se dio la vuelta.»",
+   "tone": "loss",
+   "text": "Nada que aprender, nada que cambiar.",
+   "label": "Culpa"
+  },
+  {
+   "title": "«Mi stop estaba donde decía el plan. El resultado estuvo dentro del riesgo aceptado.»",
+   "tone": "gain",
+   "text": "Sigues al mando de lo que puedes controlar.",
+   "label": "Responsabilidad"
+  }
+ ]
+}
+```
+
 ## Practica de forma segura
 
 Estos hábitos se aprenden como un deporte: repitiendo ejercicios pequeños y de bajo riesgo.

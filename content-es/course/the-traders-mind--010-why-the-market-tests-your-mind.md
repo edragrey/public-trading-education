@@ -21,6 +21,32 @@ Esa libertad es emocionante, y también es el riesgo. Si no aportas tú la estru
 
 El movimiento es solo información. La reacción es la parte que controlas.
 
+```viz
+{
+ "type": "flow",
+ "title": "De dónde viene de verdad el dolor",
+ "arrows": true,
+ "items": [
+  {
+   "title": "El precio cae un 3 %",
+   "tone": "ink",
+   "text": "Justo después de comprar. El mercado solo se movió.",
+   "label": "Lo que pasa"
+  },
+  {
+   "title": "«Me he equivocado. Tengo que arreglarlo ya.»",
+   "tone": "blue",
+   "label": "Lo que te dices"
+  },
+  {
+   "title": "Cerrar antes, añadir más o mover el stop",
+   "tone": "loss",
+   "label": "A lo que te empuja"
+  }
+ ]
+}
+```
+
 ## Dos habilidades, no una
 
 - **Análisis:** encontrar setups, leer gráficos.

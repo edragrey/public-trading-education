@@ -19,6 +19,52 @@ Thousands of coins exist, and many are copies, jokes or scams. You can't know ev
 5. **How does it make money, and where does value go?** Some projects earn fees. Others only exist if new buyers keep arriving.
 6. **Is the code checked?** Has an independent firm audited it? An audit lowers risk; it never removes it.
 
+```viz
+{
+ "type": "flow",
+ "title": "Six questions before you buy",
+ "arrows": false,
+ "items": [
+  {
+   "title": "What does it do?",
+   "tone": "ink",
+   "text": "In one sentence, no buzzwords.",
+   "label": "1"
+  },
+  {
+   "title": "Who is behind it?",
+   "tone": "ink",
+   "text": "A public, traceable team, or only code.",
+   "label": "2"
+  },
+  {
+   "title": "Who holds the supply?",
+   "tone": "ink",
+   "text": "A few wallets can sell a lot. Check unlocks.",
+   "label": "3"
+  },
+  {
+   "title": "Does anyone use it?",
+   "tone": "ink",
+   "text": "Users, fees, money locked. Watch for faked numbers.",
+   "label": "4"
+  },
+  {
+   "title": "Where does value go?",
+   "tone": "ink",
+   "text": "Real fees, or only new buyers?",
+   "label": "5"
+  },
+  {
+   "title": "Is the code checked?",
+   "tone": "ink",
+   "text": "An audit lowers risk, never removes it.",
+   "label": "6"
+  }
+ ]
+}
+```
+
 ## Red flags
 
 - Promises of fixed or guaranteed returns.

@@ -39,6 +39,57 @@ Every exchange keeps a list of everyone waiting to buy and sell, at what price a
 - If you want to buy **right now**, you pay the ask: **$100.05**.
 - If you want to sell **right now**, you get the bid: **$100.00**.
 
+```viz
+{
+ "type": "bars",
+ "animate": false,
+ "title": "The hypothetical order book",
+ "alt": "Order book as bars. Sellers wait at $100.20 (15 coins), $100.10 (8) and $100.05 (5). Buyers wait at $100.00 (6 coins), $99.90 (10) and $99.80 (20).",
+ "rows": [
+  {
+   "label": "Selling at $100.20",
+   "value": 15,
+   "text": "15 coins",
+   "tone": "muted"
+  },
+  {
+   "label": "Selling at $100.10",
+   "value": 8,
+   "text": "8 coins",
+   "tone": "muted"
+  },
+  {
+   "label": "Selling at $100.05",
+   "value": 5,
+   "text": "5 coins",
+   "tone": "muted"
+  },
+  {
+   "label": "Buying at $100.00",
+   "value": 6,
+   "text": "6 coins",
+   "tone": "blue"
+  },
+  {
+   "label": "Buying at $99.90",
+   "value": 10,
+   "text": "10 coins",
+   "tone": "blue"
+  },
+  {
+   "label": "Buying at $99.80",
+   "value": 20,
+   "text": "20 coins",
+   "tone": "blue"
+  }
+ ],
+ "caption": "Grey: sellers waiting (asks). Blue: buyers waiting (bids). The gap between $100.05 and $100.00 is the spread: 5 cents.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Two kinds of order
 
 **Market order** says "buy (or sell) now, at the best price available". It fills straight away, and takes from the book.

@@ -28,6 +28,86 @@ Incluso con una ventaja real, las ganadoras y las perdedoras llegan en un orden 
 
 **Úsalo:** espera rachas. No cambies un buen plan por una racha corta.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "padRight": 18,
+ "title": "20 operaciones de un plan con ventaja",
+ "alt": "Total acumulado en R de 20 operaciones simuladas. Baja de cero tras tres pérdidas al principio, se recupera, vuelve a cero con cuatro pérdidas seguidas y termina en +4R.",
+ "xLabel": "Número de operación",
+ "y": {
+  "min": -4,
+  "max": 6,
+  "ticks": 6
+ },
+ "levels": [
+  {
+   "y": 0,
+   "tone": "muted"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 0],
+    [1, 1.5],
+    [2, 0.5],
+    [3, -0.5],
+    [4, -1.5],
+    [5, 0.5],
+    [6, 2.0],
+    [7, 1.0],
+    [8, 2.5],
+    [9, 1.5],
+    [10, 0.5],
+    [11, 2.5],
+    [12, 4.0],
+    [13, 3.0],
+    [14, 2.0],
+    [15, 1.0],
+    [16, 0.0],
+    [17, 2.0],
+    [18, 3.5],
+    [19, 2.5],
+    [20, 4.0]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "end": "+4R"
+  }
+ ],
+ "marks": [
+  {
+   "x": 4,
+   "y": -1.5,
+   "dir": "up",
+   "len": 14,
+   "label": "3 pérdidas seguidas",
+   "anchor": "start",
+   "tone": "loss",
+   "step": 1
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "dir": "up",
+   "len": 14,
+   "label": "4 seguidas",
+   "anchor": "end",
+   "tone": "loss",
+   "step": 1
+  }
+ ],
+ "caption": "El mismo plan, las mismas reglas, las 20 operaciones. Las rachas estaban en el orden, no en el plan.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: las operaciones son inventadas."
+ }
+}
+```
+
 ## 4. Una ventaja es solo una mayor probabilidad de un resultado
 
 Es una inclinación, no una garantía. Un 55 % sigue siendo un 45 % hacia el otro lado.

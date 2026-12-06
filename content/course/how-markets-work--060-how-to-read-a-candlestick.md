@@ -22,6 +22,55 @@ It shows four prices:
 
 Traders call this **OHLC**.
 
+```viz
+{
+ "type": "candle-build",
+ "title": "Watch one candle form",
+ "alt": "Animation: on the left, the price during one period moves from $100 up to $110, down to $97 and ends at $106. On the right, the candle for that period grows as the price moves, and ends green with a body from $100 to $106 and wicks from $97 to $110.",
+ "path": [
+  100,
+  102,
+  105,
+  110,
+  107,
+  103,
+  97,
+  99,
+  103,
+  106
+ ],
+ "leftTitle": "Price during the period",
+ "rightTitle": "The candle",
+ "labels": {
+  "open": "Open",
+  "high": "High",
+  "low": "Low",
+  "close": "Close"
+ },
+ "steps": [
+  {
+   "at": 3,
+   "label": "high",
+   "note": "The period opens at **$100**. The price climbs to **$110**: that is the **high**, the top of the upper wick."
+  },
+  {
+   "at": 6,
+   "label": "low",
+   "note": "Then it falls to **$97**, below the open. That is the **low**, the bottom of the lower wick. For now the candle is red."
+  },
+  {
+   "at": 9,
+   "label": "close",
+   "note": "The period ends at **$106**: the **close**. The close is above the open, so the finished candle is green."
+  }
+ ],
+ "caption": "The same prices as the candle below. The wicks keep the extremes, the body keeps only the open and the close.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## The body and the wicks
 
 The thick part is the **body**. It runs from the open to the close.
@@ -50,6 +99,42 @@ A candle is a summary of a fight between buyers and sellers during that period:
 - **A long wick:** the price went far in one direction, then came back. That direction was tried, and pushed back.
 
 <figure class="fig"><svg viewBox="0 0 320 200" role="img" aria-label="A candle with a small body near the top and a long lower wick."><line class="up wick" x1="160" y1="30" x2="160" y2="185"/><rect class="up" x="140" y="40" width="40" height="22" rx="3"/><text class="lbl" x="192" y="56">Small body</text><text class="lbl" x="192" y="150">Long lower wick</text></svg><figcaption>Price fell a long way during the period, then most of the fall was bought back before the close.</figcaption></figure>
+
+```viz
+{
+ "type": "chart",
+ "title": "Real candles: Bitcoin, 10 to 30 November 2026",
+ "alt": "Daily Bitcoin candles from 10 to 30 November 2026. The price falls from about $75,000 to about $60,000. On 21 November one candle has a long lower wick reaching about $55,100, with the close near $60,200.",
+ "series": [
+  {
+   "kind": "candles",
+   "data": "@btc-daily-2026-11",
+   "from": "2026-11-10",
+   "to": "2026-11-30"
+  }
+ ],
+ "y": {
+  "min": 45000,
+  "max": 76000,
+  "unit": "$"
+ },
+ "marks": [
+  {
+   "x": "2026-11-21",
+   "y": 55134,
+   "dir": "up",
+   "label": "21 Nov: low about $55,100,\nclose about $60,200",
+   "tone": "ink",
+   "len": 26
+  }
+ ],
+ "caption": "One candle per day (UTC). On **21 November** the price fell to about $55,100 during the day and closed near $60,200: a long lower wick. It describes that day. It did not tell anyone what the next days would do.",
+ "provenance": {
+  "sources": "@btc-daily-2026-11",
+  "note": "Bitcoin priced in USDT, a dollar stablecoin. Values are OKX's; CoinGecko's agree within 0.7%."
+ }
+}
+```
 
 ## What a candle doesn't tell you
 

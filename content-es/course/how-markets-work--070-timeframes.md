@@ -27,6 +27,114 @@ Los más habituales: 1 minuto, 5 minutos, 15 minutos, 1 hora, 4 horas, 1 día, 1
 
 Ninguna es «la verdad». Cada una responde a una pregunta distinta: qué ha pasado en meses, en días, en la última hora.
 
+```viz
+{
+ "type": "chart",
+ "padRight": 18,
+ "title": "Bitcoin real, cierres semanales: de mayo a noviembre de 2026",
+ "alt": "Cierres semanales de bitcoin desde la semana del 11 de mayo hasta la del 23 de noviembre de 2026. El precio sube hasta unos 86.500 $ a finales de septiembre y después cae hasta unos 60.000 $ a finales de noviembre.",
+ "y": {
+  "unit": "$",
+  "ticks": 5
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": "@btc-weekly-2026",
+   "tone": "ink"
+  }
+ ],
+ "caption": "En el gráfico semanal: un máximo cerca de 86.500 $ a finales de septiembre y después un −31 % en dos meses.",
+ "provenance": {
+  "sources": "@btc-weekly-2026",
+  "note": "Cierre de cada semana (de lunes a domingo, UTC), BTC en USDT. Los valores son de OKX."
+ }
+}
+```
+
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [
+  {
+   "x": 0,
+   "label": "5 dic 19:00"
+  },
+  {
+   "x": 12,
+   "label": "6 dic 07:00"
+  },
+  {
+   "x": 24,
+   "label": "6 dic 19:00"
+  }
+ ],
+ "padRight": 44,
+ "compact": {
+  "padRight": 24,
+  "xTicks": [
+   {
+    "x": 0,
+    "label": "19:00"
+   },
+   {
+    "x": 12,
+    "label": "07:00"
+   },
+   {
+    "x": 24,
+    "label": "19:00"
+   }
+  ]
+ },
+ "title": "El mismo bitcoin, cierres por hora: las últimas 24 horas",
+ "alt": "Cierres por hora de bitcoin desde las 19:00 UTC del 5 de diciembre hasta las 19:00 UTC del 6 de diciembre de 2026: de unos 43.200 $ a unos 46.700 $, una subida de un 8 %.",
+ "y": {
+  "unit": "$",
+  "ticks": 5
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 43208.3],
+    [1, 43234.4],
+    [2, 43667.2],
+    [3, 42900.0],
+    [4, 43078.9],
+    [5, 43124.4],
+    [6, 43535.3],
+    [7, 43747.1],
+    [8, 44143.8],
+    [9, 44038.0],
+    [10, 43975.4],
+    [11, 43622.6],
+    [12, 44015.5],
+    [13, 43966.6],
+    [14, 44622.8],
+    [15, 44951.5],
+    [16, 44983.7],
+    [17, 46490.1],
+    [18, 46053.7],
+    [19, 45991.1],
+    [20, 46415.9],
+    [21, 46693.9],
+    [22, 46458.5],
+    [23, 46066.8],
+    [24, 46692.9]
+   ],
+   "tone": "blue"
+  }
+ ],
+ "caption": "En el gráfico de una hora, la misma moneda una semana después: un rebote de un +8 % en un día. Los dos gráficos son ciertos. Responden a preguntas distintas.",
+ "provenance": {
+  "sources": "@btc-hourly-2026-12-06",
+  "note": "Cierres por hora, UTC, BTC en USDT. Los valores son de OKX."
+ }
+}
+```
+
 ## Los marcos más cortos tienen más ruido
 
 Cuanto más corto es el marco temporal, más vaivén aleatorio ves. En un gráfico de 1 minuto, gran parte del movimiento son solo órdenes sueltas empujando el precio. En un gráfico diario o semanal, esos vaivenes se compensan y destacan los movimientos mayores.

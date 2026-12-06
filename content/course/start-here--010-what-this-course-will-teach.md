@@ -34,6 +34,53 @@ The course has three stages. Do them in order: each one uses the words and habit
 
 Your first paper trade, at the end of How markets work, follows you through the course: you size it, set its stop, and write its plan and journal entry.
 
+```viz
+{
+ "type": "flow",
+ "title": "The path through the course",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Start here",
+   "tone": "ink",
+   "label": "1"
+  },
+  {
+   "title": "How markets work",
+   "tone": "ink",
+   "text": "Ends with your first paper trade.",
+   "label": "2"
+  },
+  {
+   "title": "Survive first",
+   "tone": "loss",
+   "text": "How to limit a loss.",
+   "label": "3"
+  },
+  {
+   "title": "Read the market",
+   "tone": "blue",
+   "label": "4"
+  },
+  {
+   "title": "Build a system",
+   "tone": "blue",
+   "label": "5"
+  },
+  {
+   "title": "The trader's mind",
+   "tone": "blue",
+   "label": "6"
+  },
+  {
+   "title": "Going further",
+   "tone": "gain",
+   "label": "7"
+  }
+ ]
+}
+```
+
 ## What this course does not promise
 
 - It does not give buy or sell signals.

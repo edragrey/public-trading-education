@@ -39,6 +39,57 @@ A rough rule: **the price only has to move about 100% ÷ your leverage against y
 
 Real liquidation sits a little closer than this table, for the reasons above. At 50x or 100x, a normal wobble in a busy hour can be enough.
 
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "title": "How far the price can move against you before your margin is gone",
+ "alt": "Bar chart: at 2x the price can move about 50% against you, at 5x about 20%, at 10x about 10%, at 20x about 5%, at 50x about 2% and at 100x about 1%.",
+ "rows": [
+  {
+   "label": "2x",
+   "value": 50,
+   "text": "about 50%",
+   "tone": "loss"
+  },
+  {
+   "label": "5x",
+   "value": 20,
+   "text": "about 20%",
+   "tone": "loss"
+  },
+  {
+   "label": "10x",
+   "value": 10,
+   "text": "about 10%",
+   "tone": "loss"
+  },
+  {
+   "label": "20x",
+   "value": 5,
+   "text": "about 5%",
+   "tone": "loss"
+  },
+  {
+   "label": "50x",
+   "value": 2,
+   "text": "about 2%",
+   "tone": "loss"
+  },
+  {
+   "label": "100x",
+   "value": 1,
+   "text": "about 1%",
+   "tone": "loss"
+  }
+ ],
+ "caption": "Roughly 100% ÷ leverage. Real liquidation comes a little sooner, because of the exchange's buffer and fees.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Same leverage, very different damage
 
 Here's where "never use leverage" stops being the whole story. Take the same $1,000 account:
@@ -52,6 +103,33 @@ Here's where "never use leverage" stops being the whole story. Take the same $1,
 A and B use the **same leverage**. The difference is how much money they put in, so how big the position is. And C, with no leverage at all, loses more than A because it had no plan for getting out.
 
 So leverage on its own doesn't decide how much you lose. **Your position size and your exit do.** And if you never set an exit, your liquidation price becomes your exit, whether you checked it or not.
+
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "title": "Same $1,000 account, three trades",
+ "alt": "Bar chart of losses: trade A loses $100, trade B loses $1,000, trade C loses $300.",
+ "rows": [
+  {
+   "label": "A: 10x, $100 margin",
+   "value": -100
+  },
+  {
+   "label": "B: 10x, all $1,000 as margin",
+   "value": -1000
+  },
+  {
+   "label": "C: no leverage, no stop",
+   "value": -300
+  }
+ ],
+ "caption": "A and B use the same leverage; B's position is ten times bigger. C uses none and still loses more than A, because it had no exit.",
+ "provenance": {
+  "math": true
+ }
+}
+```
 
 ## What actually sets your risk
 

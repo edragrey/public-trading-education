@@ -30,6 +30,39 @@ Con menos de 30 operaciones, los resultados son sobre todo varianza (mira la lec
 **3. ¿Es concreto el problema?**
 «No funciona» no es concreto. «Las pérdidas son mayores que −1R en un tercio de las operaciones, todas en la primera hora tras la apertura del mercado de EE. UU.» sí lo es. Un problema concreto sugiere una solución concreta.
 
+```viz
+{
+ "type": "flow",
+ "title": "Tres preguntas antes de cambiar nada",
+ "arrows": true,
+ "items": [
+  {
+   "title": "¿Seguí las reglas?",
+   "tone": "ink",
+   "text": "Si no, el problema es de conducta, no del sistema.",
+   "label": "1"
+  },
+  {
+   "title": "¿La muestra es suficiente?",
+   "tone": "ink",
+   "text": "Con menos de 30 operaciones, es sobre todo varianza. Espera.",
+   "label": "2"
+  },
+  {
+   "title": "¿El problema es concreto?",
+   "tone": "ink",
+   "text": "Un problema concreto sugiere un arreglo concreto.",
+   "label": "3"
+  },
+  {
+   "title": "Cambia una sola cosa",
+   "tone": "gain",
+   "text": "Ponle fecha y dale 30 operaciones."
+  }
+ ]
+}
+```
+
 ## Cómo cambiar, cuando lo haces
 
 - **Un cambio cada vez.** Si no, nunca sabrás qué cambio ayudó.

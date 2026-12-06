@@ -49,6 +49,45 @@ Also: you don't have to trade at all. Understanding how markets work is valuable
 4. If, and only if, you followed your plan and the results are reasonable, **go small with real money**, at a fraction of your normal risk.
 5. **Keep learning.** Re-read lessons when they become relevant. They'll mean more once you've lived them.
 
+```viz
+{
+ "type": "flow",
+ "title": "Sensible next steps, in order",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Finish your one-page plan",
+   "tone": "ink",
+   "text": "And the pre-trade checklist.",
+   "label": "1"
+  },
+  {
+   "title": "Paper trade 30 trades",
+   "tone": "ink",
+   "text": "Full checklist and journal.",
+   "label": "2"
+  },
+  {
+   "title": "Review every week",
+   "tone": "ink",
+   "label": "3"
+  },
+  {
+   "title": "Go small with real money",
+   "tone": "gain",
+   "text": "Only if you followed the plan.",
+   "label": "4"
+  },
+  {
+   "title": "Keep learning",
+   "tone": "blue",
+   "text": "Re-read lessons as they become relevant.",
+   "label": "5"
+  }
+ ]
+}
+```
+
 ## Common mistakes
 
 - Racing through the course without practising.

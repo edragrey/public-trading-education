@@ -19,6 +19,52 @@ Existen miles de monedas, y muchas son copias, bromas o estafas. No puedes saber
 5. **¿Cómo gana dinero y adónde va el valor?** Algunos proyectos ganan comisiones. Otros solo existen mientras siguen llegando compradores nuevos.
 6. **¿Está revisado el código?** ¿Lo ha auditado una firma independiente? Una auditoría reduce el riesgo; nunca lo elimina.
 
+```viz
+{
+ "type": "flow",
+ "title": "Seis preguntas antes de comprar",
+ "arrows": false,
+ "items": [
+  {
+   "title": "¿Qué hace?",
+   "tone": "ink",
+   "text": "En una frase, sin palabras de moda.",
+   "label": "1"
+  },
+  {
+   "title": "¿Quién está detrás?",
+   "tone": "ink",
+   "text": "Un equipo público y localizable, o solo código.",
+   "label": "2"
+  },
+  {
+   "title": "¿Quién tiene la oferta?",
+   "tone": "ink",
+   "text": "Pocas carteras pueden vender mucho. Mira los desbloqueos.",
+   "label": "3"
+  },
+  {
+   "title": "¿Alguien lo usa?",
+   "tone": "ink",
+   "text": "Usuarios, comisiones, dinero bloqueado. Ojo con cifras infladas.",
+   "label": "4"
+  },
+  {
+   "title": "¿Adónde va el valor?",
+   "tone": "ink",
+   "text": "¿Comisiones reales, o solo compradores nuevos?",
+   "label": "5"
+  },
+  {
+   "title": "¿Se ha revisado el código?",
+   "tone": "ink",
+   "text": "Una auditoría baja el riesgo, nunca lo elimina.",
+   "label": "6"
+  }
+ ]
+}
+```
+
 ## Señales de alarma
 
 - Promesas de rendimientos fijos o garantizados.

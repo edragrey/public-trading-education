@@ -21,6 +21,35 @@ El **tamaño de muestra** es de cuántas operaciones (o tiradas) juzgas.
 
 Con pocas operaciones puede pasar casi cualquier cosa por azar. Con muchas, los resultados se acercan a la verdad. Por eso una gran semana no prueba nada y una mala semana tampoco.
 
+```viz
+{
+ "type": "bars",
+ "unit": "%",
+ "dec": 1,
+ "animate": true,
+ "title": "Un trader sin ventaja que gana el 70 % o más, por suerte",
+ "alt": "Barras: en 10 operaciones, un trader 50/50 gana 7 o más en torno al 17,2 % de las veces; en 100 operaciones, ganar 70 o más ocurre en torno al 0,004 % de las veces, demasiado poco para verse.",
+ "rows": [
+  {
+   "label": "De 10 operaciones: 7 o más ganadoras",
+   "value": 17.2,
+   "tone": "blue"
+  },
+  {
+   "label": "De 100 operaciones: 70 o más ganadoras",
+   "value": 0.004,
+   "tone": "blue",
+   "text": "0,004 %"
+  }
+ ],
+ "caption": "Más o menos 1 de cada 6 en 10 operaciones. Más o menos 1 de cada 25.000 en 100. Las muestras pequeñas hacen pasar la suerte por talento.",
+ "provenance": {
+  "math": true,
+  "note": "Probabilidades binomiales con un 50/50 justo."
+ }
+}
+```
+
 ## Las rachas ocurren en datos aleatorios
 
 Tira una moneda justa 100 veces y una racha de 6 o 7 caras o cruces seguidas es **normal**. Una racha perdedora no significa que estés roto, y una ganadora no significa que seas hábil. Por eso la lección de las rachas perdedoras te dice que planees tiradas de pérdidas.

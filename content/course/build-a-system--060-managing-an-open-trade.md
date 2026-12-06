@@ -38,6 +38,28 @@ Ask: **has anything changed about the reasons I entered?**
 - If **yes** (for example the structure broke), the plan may say to exit.
 - If **no**, only your feelings changed. That's the signal to do nothing.
 
+```viz
+{
+ "type": "flow",
+ "title": "Has anything changed about the reasons you entered?",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Your plan may say: exit",
+   "tone": "blue",
+   "text": "The structure you relied on broke. The idea is invalid.",
+   "label": "Yes"
+  },
+  {
+   "title": "Do nothing",
+   "tone": "gain",
+   "text": "Only your feelings changed. The stop is where the idea fails, not where you get nervous.",
+   "label": "No"
+  }
+ ]
+}
+```
+
 ## Reduce the temptation
 
 - Size so a loss at your stop is genuinely tolerable.

@@ -18,6 +18,41 @@ Antes de escribir reglas, decide **qué tipo de trader intentas ser**. El estilo
 | **Swing trading** | De días a semanas | De 4 horas a diario | Unas pocas a la semana |
 | **Trading de posición / inversión** | De meses a años | De diario a semanal | Unas pocas al año |
 
+```viz
+{
+ "type": "flow",
+ "title": "Cuatro estilos, del más rápido al más lento",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Scalping",
+   "tone": "ink",
+   "text": "De segundos a minutos. Decenas de operaciones al día.",
+   "label": "Gráficos de 1 a 5 min"
+  },
+  {
+   "title": "Day trading",
+   "tone": "ink",
+   "text": "De minutos a horas, cerrado antes de acabar el día.",
+   "label": "De 5 min a 1 hora"
+  },
+  {
+   "title": "Swing trading",
+   "tone": "blue",
+   "text": "De días a semanas. Unas pocas operaciones a la semana.",
+   "label": "De 4 horas a diario"
+  },
+  {
+   "title": "Inversión a largo plazo",
+   "tone": "ink",
+   "text": "De meses a años. Unas pocas operaciones al año.",
+   "label": "De diario a semanal"
+  }
+ ],
+ "caption": "Los estilos rápidos exigen más horas de pantalla y pagan más comisiones. El swing trading suele ser el más fácil de compaginar con un trabajo."
+}
+```
+
 ## Qué cambia con cada estilo
 
 - **Tiempo:** el scalping y el day trading te necesitan delante de la pantalla. El swing trading puede encajar con un trabajo. Invertir es lo que menos tiempo pide.

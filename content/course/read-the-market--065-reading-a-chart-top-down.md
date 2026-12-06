@@ -37,6 +37,72 @@ You now know several tools. The skill is using them in a sensible **order**, so 
 >
 > Several clues agree. It is still only a plan. If the stop is hit, the plan was wrong and the loss is small.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "The worked example as a plan",
+ "alt": "Hypothetical coin pulls back from $115 to about $84, near support at $80. Plan: buy at $85, stop at $77 (2 × ATR of $4 below), target near $115.",
+ "y": {
+  "min": 70,
+  "max": 125,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 115,
+   "tone": "gain",
+   "label": "Target near $115: +$30",
+   "align": "right"
+  },
+  {
+   "y": 85,
+   "tone": "blue",
+   "label": "Buy $85",
+   "align": "right"
+  },
+  {
+   "y": 80,
+   "tone": "muted",
+   "label": "Support about $80",
+   "align": "left"
+  },
+  {
+   "y": 77,
+   "tone": "loss",
+   "label": "Stop $77: −$8",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 92],
+    [1, 100],
+    [2, 108],
+    [3, 115],
+    [4, 109],
+    [5, 102],
+    [6, 95],
+    [7, 89],
+    [8, 84],
+    [9, 85]
+   ],
+   "tone": "ink"
+  }
+ ],
+ "caption": "Risk $8, reward $30: about 3.75R. Several clues agree, and it is still only a plan.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## What you do when clues disagree
 
 If the weekly trend is down but you want a daily buy, or volume rises on a drop, **wait** or skip. A chart with mixed signals is not a failure. It is a chart telling you there is no clear trade.

@@ -21,6 +21,32 @@ That freedom is exciting, and it's also the risk. If you don't supply the struct
 
 The move is just information. The reaction is the part you control.
 
+```viz
+{
+ "type": "flow",
+ "title": "Where the pain really comes from",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Price drops 3%",
+   "tone": "ink",
+   "text": "Right after you buy. The market just moved.",
+   "label": "What happens"
+  },
+  {
+   "title": "“I'm wrong. I must fix this now.”",
+   "tone": "blue",
+   "label": "What you tell yourself"
+  },
+  {
+   "title": "Close early, add more, or move the stop",
+   "tone": "loss",
+   "label": "What it pushes you to do"
+  }
+ ]
+}
+```
+
 ## Two skills, not one
 
 - **Analysis:** finding setups, reading charts.

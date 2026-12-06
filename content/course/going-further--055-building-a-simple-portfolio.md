@@ -26,6 +26,43 @@ Many people think in three layers:
 
 Your split depends on your age, income, goals and how well you sleep when prices drop. There's no perfect one. The point is to **decide it on purpose**.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "$10,000 in three layers",
+ "alt": "Bars: safety $4,000, core $5,500, trading slice $500. If the slice falls 50%, the loss is $250, 2.5% of the whole.",
+ "rows": [
+  {
+   "label": "Safety (cash)",
+   "value": 4000,
+   "tone": "muted"
+  },
+  {
+   "label": "Core (long-term)",
+   "value": 5500,
+   "tone": "blue"
+  },
+  {
+   "label": "Trading slice",
+   "value": 500,
+   "tone": "ink"
+  },
+  {
+   "label": "If the slice falls 50%",
+   "value": -250,
+   "tone": "loss"
+  }
+ ],
+ "caption": "The worst case for the slice is $250, 2.5% of the whole. Your learning has a ceiling.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the numbers are made up."
+ }
+}
+```
+
 ## Why the slice protects you
 
 A small trading slice gives you room to practise without risking the money you can't lose. It also helps with psychology: when a loss can't hurt your life, you can follow your plan more calmly.
@@ -35,6 +72,34 @@ A small trading slice gives you room to practise without risking the money you c
 Prices move your split without you doing anything. If your core doubles, it becomes a bigger share. Once or twice a year, check your numbers and move money back toward your plan. It forces a calm habit: trimming what grew and topping up what shrank.
 
 > **Hypothetical example.** You planned 70% core and 30% other. After a strong year it's 85% and 15%. You sell a little of the core, or put new money into the other part, to get back to 70/30.
+
+```viz
+{
+ "type": "flow",
+ "title": "Rebalancing back to the plan",
+ "arrows": true,
+ "items": [
+  {
+   "title": "70% / 30%",
+   "tone": "ink",
+   "text": "The plan: core / other.",
+   "label": "Plan"
+  },
+  {
+   "title": "85% / 15%",
+   "tone": "blue",
+   "text": "A strong year moved it.",
+   "label": "After a year"
+  },
+  {
+   "title": "70% / 30%",
+   "tone": "gain",
+   "text": "Trim the core, or add new money to the other part.",
+   "label": "Rebalanced"
+  }
+ ]
+}
+```
 
 ## Common mistakes
 
