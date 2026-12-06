@@ -27,6 +27,40 @@ The second made a good decision and took a normal loss. The first had a bad proc
 
 Most traders feel the top-left and bottom-right boxes. The two others are where the real lessons are.
 
+```viz
+{
+ "type": "flow",
+ "title": "The four boxes",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Deserved win",
+   "tone": "gain",
+   "text": "Good process, good result.",
+   "label": "Good process"
+  },
+  {
+   "title": "Bad luck: carry on",
+   "tone": "blue",
+   "text": "Good process, bad result.",
+   "label": "Good process"
+  },
+  {
+   "title": "Dumb luck: dangerous",
+   "tone": "loss",
+   "text": "Bad process, good result. It teaches the wrong lesson.",
+   "label": "Bad process"
+  },
+  {
+   "title": "Deserved loss: fix it",
+   "tone": "loss",
+   "text": "Bad process, bad result.",
+   "label": "Bad process"
+  }
+ ]
+}
+```
+
 ## What counts as good process
 
 - The trade matched a **written setup**.

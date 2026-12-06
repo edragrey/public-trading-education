@@ -26,6 +26,31 @@ Survive first showed that small losses are easy to recover from and big ones are
 - Worst possible day: about **−3%**. Easily recovered.
 - Without the limit, the revenge spiral from the revenge trading lesson cost **over 11%** in one afternoon.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "The worst day, with and without a limit ($2,000 account)",
+ "alt": "Bars: with a 3% daily limit the worst day is $60 lost; the revenge spiral without a limit lost $230, about 11.5%.",
+ "rows": [
+  {
+   "label": "Three losses, then the 3% limit stops you",
+   "value": -60
+  },
+  {
+   "label": "No limit: the revenge spiral",
+   "value": -230
+  }
+ ],
+ "caption": "−3% is easily recovered. −11.5% needs about +13% just to get back.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the numbers are made up."
+ }
+}
+```
+
 ## Setting your limits
 
 Common starting points (pick your own, and write them down):

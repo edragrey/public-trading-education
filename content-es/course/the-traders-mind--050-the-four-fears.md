@@ -33,6 +33,40 @@ Sales de una ganadora según el plan, luego sigue subiendo y te sientes estafado
 
 **Detéctalo:** cambias tu regla de salida tras un solo movimiento perdido.
 
+```viz
+{
+ "type": "flow",
+ "title": "Cuatro miedos y lo que te hace hacer cada uno",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Equivocarte",
+   "tone": "loss",
+   "text": "Aguantar perdedoras, cerrar ganadoras demasiado pronto.",
+   "label": "Miedo 1"
+  },
+  {
+   "title": "Perder dinero",
+   "tone": "loss",
+   "text": "Dudar en entradas válidas, quedarte quieto en el stop.",
+   "label": "Miedo 2"
+  },
+  {
+   "title": "Quedarte fuera",
+   "tone": "loss",
+   "text": "Perseguir el precio, tarde y con demasiado tamaño.",
+   "label": "Miedo 3"
+  },
+  {
+   "title": "Dejar dinero en la mesa",
+   "tone": "loss",
+   "text": "Aguantar demasiado, saltarte el objetivo.",
+   "label": "Miedo 4"
+  }
+ ]
+}
+```
+
 ## Qué ayuda
 
 - **Ponle nombre al miedo.** «Esto es miedo a quedarme fuera» le quita algo de poder.

@@ -41,6 +41,40 @@ Un **índice** es una lista de muchas empresas, por ejemplo las 500 mayores de u
 
 Mucha gente invierte una cantidad fija con un calendario, por ejemplo cada mes. Se llama **promediar el coste** (dollar-cost averaging). Compras más unidades cuando los precios están bajos y menos cuando están altos. No garantiza un beneficio. Sí elimina la necesidad de adivinar el momento.
 
+```viz
+{
+ "type": "bars",
+ "animate": true,
+ "title": "100 $ al mes, tres precios distintos",
+ "alt": "Barras de unidades compradas con 100 $ cada mes: 10 unidades a 10 $, 20 a 5 $ y 12,5 a 8 $. En total 42,5 unidades por 300 $, una media de unos 7,06 $ por unidad.",
+ "rows": [
+  {
+   "label": "Mes 1: precio 10 $",
+   "value": 10,
+   "tone": "blue",
+   "text": "10 unidades"
+  },
+  {
+   "label": "Mes 2: precio 5 $",
+   "value": 20,
+   "tone": "blue",
+   "text": "20 unidades"
+  },
+  {
+   "label": "Mes 3: precio 8 $",
+   "value": 12.5,
+   "tone": "blue",
+   "text": "12,5 unidades"
+  }
+ ],
+ "caption": "42,5 unidades por 300 $: unos 7,06 $ cada una, por debajo de la media de los tres precios, 7,67 $. Quita la apuesta sobre el momento. No garantiza beneficios.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los números son inventados."
+ }
+}
+```
+
 ## Cómo decidir
 
 Pregúntate:

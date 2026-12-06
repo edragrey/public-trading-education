@@ -26,6 +26,31 @@ Pain comes from a gap between what you expected and what happened. If you expect
 
 > **Hypothetical example.** Account $5,000. You risk 1% ($50). You've accepted that $50 is the price of the trade. The stop is hit: −$50. Annoying, nothing more. Compare the trader who risked 10% ($500) without thinking about it, and now feels sick.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "The same stop, two sizes, on a $5,000 account",
+ "alt": "Bars: risking 1% loses $50 when the stop is hit; risking 10% loses $500.",
+ "rows": [
+  {
+   "label": "Risk 1%, accepted in advance",
+   "value": -50
+  },
+  {
+   "label": "Risk 10%, never thought about",
+   "value": -500
+  }
+ ],
+ "caption": "The first loss is annoying. The second makes you feel sick, and that feeling drives the next decision.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the numbers are made up."
+ }
+}
+```
+
 ## A pre-trade statement
 
 Try saying (or writing) this before each trade:

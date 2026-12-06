@@ -35,6 +35,34 @@ La mayor parte de este curso son reglas. Las reglas funcionan mejor envueltas en
 2. **Una línea sobre cómo te sentiste.** ¿Tranquilo? ¿Con prisa? ¿Aburrido?
 3. **Cierra la app.**
 
+```viz
+{
+ "type": "flow",
+ "title": "Una rutina en tres partes",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Revísate a ti y el día",
+   "tone": "ink",
+   "text": "¿Cómo estoy? Calendario, zonas, plan, límite de hoy.",
+   "label": "Antes, 10 min"
+  },
+  {
+   "title": "Seis filtros, stop al momento",
+   "tone": "blue",
+   "text": "Después apártate de la pantalla.",
+   "label": "Durante"
+  },
+  {
+   "title": "Diario, una línea sobre cómo te sentiste",
+   "tone": "gain",
+   "text": "Después cierra la app.",
+   "label": "Después, 5 min"
+  }
+ ]
+}
+```
+
 ## Lo básico que importa en silencio
 
 A nadie le gusta esta parte, pero es verdad: el **sueño, la comida, el estrés y el alcohol** afectan a las decisiones. Los traders cansados hacen peores operaciones. Si no conducirías en cierto estado, piénsalo dos veces antes de operar en él.

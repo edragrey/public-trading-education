@@ -26,6 +26,31 @@ Survive first mostró que las pérdidas pequeñas son fáciles de recuperar y la
 - Peor día posible: alrededor de **−3 %**. Se recupera fácilmente.
 - Sin el límite, la espiral de venganza de la lección de operar por venganza costó **más del 11 %** en una sola tarde.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "El peor día, con y sin límite (cuenta de 2000 $)",
+ "alt": "Barras: con un límite diario del 3 % el peor día son 60 $ perdidos; la espiral de revancha sin límite perdió 230 $, en torno al 11,5 %.",
+ "rows": [
+  {
+   "label": "Tres pérdidas y el límite del 3 % te para",
+   "value": -60
+  },
+  {
+   "label": "Sin límite: la espiral de revancha",
+   "value": -230
+  }
+ ],
+ "caption": "Un −3 % se recupera fácil. Un −11,5 % necesita en torno a un +13 % solo para volver.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los números son inventados."
+ }
+}
+```
+
 ## Fijar tus límites
 
 Puntos de partida habituales (elige los tuyos y escríbelos):

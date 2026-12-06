@@ -20,6 +20,43 @@ You do not need to finish everything in one sitting. A short lesson followed by 
 
 The module quizzes are for checking your understanding, not for proving that you are ready to trade. If an answer surprises you, go back to the lesson behind it.
 
+```viz
+{
+ "type": "flow",
+ "title": "One lesson, five small steps",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Read one lesson",
+   "tone": "ink",
+   "label": "1"
+  },
+  {
+   "title": "Look up new words",
+   "tone": "ink",
+   "text": "In the glossary.",
+   "label": "2"
+  },
+  {
+   "title": "Answer without looking",
+   "tone": "blue",
+   "label": "3"
+  },
+  {
+   "title": "Write one idea in your words",
+   "tone": "blue",
+   "label": "4"
+  },
+  {
+   "title": "Practise it, no real money",
+   "tone": "gain",
+   "text": "On a chart or a paper trade.",
+   "label": "5"
+  }
+ ]
+}
+```
+
 ## Do not skip the boring parts
 
 Beginners often want to jump to chart patterns, leverage or the latest narrative. Those topics can be interesting, but the less exciting skills are the ones that keep a bad trade from becoming a damaging one: deciding your risk, placing an order correctly, recording what happened and reviewing your own behaviour.

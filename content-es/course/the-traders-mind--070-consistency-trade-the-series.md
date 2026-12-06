@@ -16,6 +16,64 @@ En lugar de preguntarte «¿ganará esta operación?», pregúntate «si hago mi
 
 > **Ejemplo hipotético.** Plan: 40 % de acierto, beneficio de 2 a 1, riesgo del 1 %. En 20 operaciones esperarías unas 8 ganadoras y 12 perdedoras: 8 × 2 − 12 × 1 = +4R. Pero unas 20 concretas podrían verse bastante distintas. El objetivo es hacer las 20 de la misma manera.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "padRight": 30,
+ "title": "8 ganadoras, 12 perdedoras y aun así +4R",
+ "alt": "Total acumulado de 20 operaciones hipotéticas con un 40 % de aciertos y beneficio 2 a 1: 8 ganadoras de +2R y 12 perdedoras de −1R. Baja de cero al principio y termina en +4R.",
+ "xLabel": "Número de operación",
+ "y": {
+  "min": -4,
+  "max": 6,
+  "ticks": 6
+ },
+ "levels": [
+  {
+   "y": 0,
+   "tone": "muted"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 0],
+    [1, -1],
+    [2, 1],
+    [3, 0],
+    [4, -1],
+    [5, -2],
+    [6, 0],
+    [7, -1],
+    [8, -2],
+    [9, 0],
+    [10, -1],
+    [11, 1],
+    [12, 0],
+    [13, -1],
+    [14, 1],
+    [15, 0],
+    [16, 2],
+    [17, 1],
+    [18, 3],
+    [19, 2],
+    [20, 4]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "end": "+4R"
+  }
+ ],
+ "caption": "8 × 2R - 12 × 1R = +4R. Sáltate tres de las ganadoras por dudas y la misma serie termina en −2R.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: las operaciones son inventadas."
+ }
+}
+```
+
 ## Qué incluye la consistencia
 
 - El mismo riesgo por operación (un porcentaje fijo).

@@ -33,6 +33,40 @@ You exit a winner on plan, then it keeps going, and you feel cheated. The next t
 
 **Spot it:** you change your exit rule after one missed run.
 
+```viz
+{
+ "type": "flow",
+ "title": "Four fears and what each one makes you do",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Being wrong",
+   "tone": "loss",
+   "text": "Hold losers, close winners too fast.",
+   "label": "Fear 1"
+  },
+  {
+   "title": "Losing money",
+   "tone": "loss",
+   "text": "Hesitate on valid setups, freeze at the stop.",
+   "label": "Fear 2"
+  },
+  {
+   "title": "Missing out",
+   "tone": "loss",
+   "text": "Chase, late and too big.",
+   "label": "Fear 3"
+  },
+  {
+   "title": "Leaving money on the table",
+   "tone": "loss",
+   "text": "Hold too long, skip the target.",
+   "label": "Fear 4"
+  }
+ ]
+}
+```
+
 ## What helps
 
 - **Name the fear.** "This is fear of missing out" takes away some of its power.

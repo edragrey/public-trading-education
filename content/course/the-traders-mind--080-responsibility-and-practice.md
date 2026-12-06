@@ -19,6 +19,28 @@ section: Understand yourself
 
 It isn't self-blame. It's looking at your own side of the table, because that's the only side you can improve.
 
+```viz
+{
+ "type": "flow",
+ "title": "The same loss, said two ways",
+ "arrows": false,
+ "items": [
+  {
+   "title": "“The market stopped me out and then reversed.”",
+   "tone": "loss",
+   "text": "Nothing to learn, nothing to change.",
+   "label": "Blame"
+  },
+  {
+   "title": "“My stop was where my plan said. The result was within my accepted risk.”",
+   "tone": "gain",
+   "text": "You stay in charge of what you can control.",
+   "label": "Responsibility"
+  }
+ ]
+}
+```
+
 ## Practise in a safe way
 
 You learn these habits the way you learn a sport: by repeating small, low-stakes reps.

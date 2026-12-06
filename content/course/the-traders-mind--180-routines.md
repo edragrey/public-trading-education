@@ -35,6 +35,34 @@ Most of this course is rules. Rules work best when they're wrapped in a **routin
 2. **One line on how you felt.** Calm? Rushed? Bored?
 3. **Close the app.**
 
+```viz
+{
+ "type": "flow",
+ "title": "A routine in three parts",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Check yourself and the day",
+   "tone": "ink",
+   "text": "How am I? Calendar, areas, plan, today's limit.",
+   "label": "Before, 10 min"
+  },
+  {
+   "title": "Six gates, stop set at once",
+   "tone": "blue",
+   "text": "Then step back from the screen.",
+   "label": "During"
+  },
+  {
+   "title": "Journal, one line on how you felt",
+   "tone": "gain",
+   "text": "Then close the app.",
+   "label": "After, 5 min"
+  }
+ ]
+}
+```
+
 ## The basics that quietly matter
 
 Nobody likes this part, but it's true: **sleep, food, stress and alcohol** all affect decisions. Tired traders take worse trades. If you wouldn't drive in a certain state, think twice before trading in it.

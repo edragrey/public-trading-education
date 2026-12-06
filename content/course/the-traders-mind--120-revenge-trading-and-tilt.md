@@ -29,6 +29,39 @@ Total: **−$230**, over 11% of the account. Only the first $20 was part of the 
 
 Each step felt reasonable in the moment. That's what tilt does.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "One afternoon on tilt, $2,000 account",
+ "alt": "Bars for the four losses: $20, $20, $40 at double size, and $150 with the stop removed. Together $230, about 11.5% of the account.",
+ "rows": [
+  {
+   "label": "1. Planned trade hits its stop",
+   "value": -20
+  },
+  {
+   "label": "2. Straight back in, no setup",
+   "value": -20
+  },
+  {
+   "label": "3. Double size “to fix it”",
+   "value": -40
+  },
+  {
+   "label": "4. Stop removed “just this once”",
+   "value": -150
+  }
+ ],
+ "caption": "Only the first $20 was planned. The total, $230, is about 11.5% of the account in one afternoon.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the numbers are made up."
+ }
+}
+```
+
 ## Signs you're on tilt
 
 - You want to trade **right now**, and the reason is a recent loss.

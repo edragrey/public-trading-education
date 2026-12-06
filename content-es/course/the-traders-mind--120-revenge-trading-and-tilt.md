@@ -29,6 +29,39 @@ Total: **−230 $**, más del 11 % de la cuenta. Solo los primeros 20 $ formaban
 
 Cada paso pareció razonable en el momento. Eso es lo que hace el tilt.
 
+```viz
+{
+ "type": "bars",
+ "unit": "$",
+ "animate": true,
+ "title": "Una tarde en tilt, cuenta de 2000 $",
+ "alt": "Barras de las cuatro pérdidas: 20 $, 20 $, 40 $ con el doble de tamaño y 150 $ sin stop. En total 230 $, en torno al 11,5 % de la cuenta.",
+ "rows": [
+  {
+   "label": "1. Operación planeada, salta el stop",
+   "value": -20
+  },
+  {
+   "label": "2. Vuelta a entrar, sin señal",
+   "value": -20
+  },
+  {
+   "label": "3. Doble tamaño «para arreglarlo»",
+   "value": -40
+  },
+  {
+   "label": "4. Sin stop «solo esta vez»",
+   "value": -150
+  }
+ ],
+ "caption": "Solo los primeros 20 $ estaban planeados. El total, 230 $, es en torno al 11,5 % de la cuenta en una tarde.",
+ "provenance": {
+  "constructed": true,
+  "text": "Ejemplo construido: los números son inventados."
+ }
+}
+```
+
 ## Señales de que estás en tilt
 
 - Quieres operar **ahora mismo**, y el motivo es una pérdida reciente.

@@ -28,6 +28,86 @@ Even with a real edge, winners and losers arrive in an order you can't predict. 
 
 **Use it:** expect streaks. Don't change a good plan because of a short run.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "padRight": 18,
+ "title": "20 trades from a plan with an edge",
+ "alt": "A running total in R over 20 simulated trades. It drops below zero after three early losses, recovers, falls back to zero during four losses in a row, and ends at +4R.",
+ "xLabel": "Trade number",
+ "y": {
+  "min": -4,
+  "max": 6,
+  "ticks": 6
+ },
+ "levels": [
+  {
+   "y": 0,
+   "tone": "muted"
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 0],
+    [1, 1.5],
+    [2, 0.5],
+    [3, -0.5],
+    [4, -1.5],
+    [5, 0.5],
+    [6, 2.0],
+    [7, 1.0],
+    [8, 2.5],
+    [9, 1.5],
+    [10, 0.5],
+    [11, 2.5],
+    [12, 4.0],
+    [13, 3.0],
+    [14, 2.0],
+    [15, 1.0],
+    [16, 0.0],
+    [17, 2.0],
+    [18, 3.5],
+    [19, 2.5],
+    [20, 4.0]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "end": "+4R"
+  }
+ ],
+ "marks": [
+  {
+   "x": 4,
+   "y": -1.5,
+   "dir": "up",
+   "len": 14,
+   "label": "3 losses in a row",
+   "anchor": "start",
+   "tone": "loss",
+   "step": 1
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "dir": "up",
+   "len": 14,
+   "label": "4 in a row",
+   "anchor": "end",
+   "tone": "loss",
+   "step": 1
+  }
+ ],
+ "caption": "Same plan, same rules, all 20 trades. The streaks were in the order, not in the plan.",
+ "provenance": {
+  "constructed": true,
+  "text": "Constructed example: the trades are made up."
+ }
+}
+```
+
 ## 4. An edge is just a higher chance of one outcome
 
 It's a tilt, not a guarantee. 55% is still 45% the other way.

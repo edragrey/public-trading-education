@@ -41,6 +41,40 @@ Cada una empuja un comportamiento que lamentarías: mantener perdedoras, buscar 
 
 Lleva tiempo. Espera un progreso lento e irregular, y no te juzgues con dureza por ello.
 
+```viz
+{
+ "type": "flow",
+ "title": "Cambiar una creencia",
+ "arrows": true,
+ "items": [
+  {
+   "title": "Detéctala",
+   "tone": "loss",
+   "text": "«Perder significa que he fracasado.»",
+   "label": "1"
+  },
+  {
+   "title": "Cuestiónala",
+   "tone": "ink",
+   "text": "¿Hecho o costumbre?",
+   "label": "2"
+  },
+  {
+   "title": "Sustitúyela",
+   "tone": "gain",
+   "text": "«Las pérdidas son un coste normal del negocio.»",
+   "label": "3"
+  },
+  {
+   "title": "Actúa según ella",
+   "tone": "blue",
+   "text": "Con poco tamaño, una y otra vez.",
+   "label": "4"
+  }
+ ]
+}
+```
+
 ## Errores comunes
 
 - Tratar una creencia como un hecho.
