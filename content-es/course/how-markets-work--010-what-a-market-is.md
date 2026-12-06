@@ -39,6 +39,29 @@ Hay dos formas muy distintas de participar:
 
 > **Ejemplo hipotético.** Compras 1 moneda a 100 $. Eso es al contado: tienes la moneda. Alternativamente, abres un contrato que sigue el precio de la moneda. No tienes moneda, solo una apuesta que se mueve con ella. El mismo gráfico, riesgos muy distintos.
 
+```viz
+{
+ "type": "flow",
+ "title": "Dos formas de participar",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Tienes la moneda o la acción",
+   "tone": "blue",
+   "text": "Si sube, ganas; en una compra normal, lo máximo que puedes perder es lo que pagaste.",
+   "label": "Contado (spot)"
+  },
+  {
+   "title": "Tienes un contrato sobre su precio",
+   "tone": "ink",
+   "text": "Ninguna moneda, solo una posición que gana o pierde con el precio. Futuros, opciones, perpetuos.",
+   "label": "Derivado"
+  }
+ ],
+ "caption": "El mismo gráfico, riesgos muy distintos."
+}
+```
+
 ## Por qué los traders prefieren algunos mercados
 
 - Los mercados **líquidos** tienen muchos compradores y vendedores, así que puedes entrar y salir con facilidad a un precio justo.

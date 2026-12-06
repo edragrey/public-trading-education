@@ -38,6 +38,29 @@ There are two very different ways to take part:
 
 > **Hypothetical example.** You buy 1 coin at $100. That's spot: you hold the coin. Alternatively you open a contract that tracks the coin's price. You hold no coin, only a bet that moves with it. Same chart, very different risks.
 
+```viz
+{
+ "type": "flow",
+ "title": "Two ways to take part",
+ "arrows": false,
+ "items": [
+  {
+   "title": "You own the coin or the share",
+   "tone": "blue",
+   "text": "If it rises you gain; on a plain buy, the most you can lose is what you paid.",
+   "label": "Spot"
+  },
+  {
+   "title": "You hold a contract on its price",
+   "tone": "ink",
+   "text": "No coin, only a position that gains or loses as the price moves. Futures, options, perpetuals.",
+   "label": "Derivative"
+  }
+ ],
+ "caption": "Same chart, very different risks."
+}
+```
+
 ## Why traders prefer some markets
 
 - **Liquid** markets have lots of buyers and sellers, so you can get in and out easily at a fair price.

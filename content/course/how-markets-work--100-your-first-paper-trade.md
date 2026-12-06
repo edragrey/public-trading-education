@@ -44,6 +44,68 @@ The Survive first module shows how to size a trade from your stop and why about 
 
 That's a 2-to-1 reward for the risk. It still might lose. Many sensible trades do.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "The paper trade on one chart",
+ "alt": "Hypothetical paper trade: buy limit at $50, stop-loss at $48 (minus $100 for 50 coins) and sell limit at $54 (+$200).",
+ "y": {
+  "min": 47,
+  "max": 55,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 54,
+   "tone": "gain",
+   "label": "Sell limit $54: +$200",
+   "align": "left"
+  },
+  {
+   "y": 50,
+   "tone": "blue",
+   "label": "Buy limit $50",
+   "align": "right",
+   "below": true
+  },
+  {
+   "y": 48,
+   "tone": "loss",
+   "label": "Stop-loss $48: −$100",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 50.6],
+    [1, 50.2],
+    [2, 50],
+    [3, 49.4],
+    [4, 50.3],
+    [5, 51.2],
+    [6, 50.8],
+    [7, 52.1],
+    [8, 53],
+    [9, 52.6],
+    [10, 54]
+   ],
+   "tone": "ink"
+  }
+ ],
+ "caption": "50 coins, because $100 ÷ $2 = 50. Reward $200 for a $100 risk: 2 to 1. It still might lose.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Step by step
 
 1. **Pick one asset** you can follow. Look at the chart on two timeframes.

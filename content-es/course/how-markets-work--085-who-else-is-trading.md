@@ -24,6 +24,37 @@ Cada operación tiene a alguien enfrente. Saber quién puede ser cambia cómo pi
 | **Inversores a largo plazo** | Personas y empresas que compran y mantienen durante años | Variable |
 | **Grandes tenedores** | En cripto, quienes tienen cantidades muy grandes, llamados «ballenas» | Grande |
 
+```viz
+{
+ "type": "flow",
+ "title": "Quién puede estar al otro lado",
+ "arrows": false,
+ "items": [
+  {
+   "title": "Traders minoristas",
+   "tone": "blue",
+   "text": "Particulares. Pequeños uno a uno, grandes en conjunto."
+  },
+  {
+   "title": "Fondos y profesionales",
+   "tone": "ink",
+   "text": "Grandes, con equipos y datos."
+  },
+  {
+   "title": "Creadores de mercado",
+   "tone": "ink",
+   "text": "Cotizan compra y venta todo el día, casi siempre automatizados."
+  },
+  {
+   "title": "Grandes tenedores",
+   "tone": "ink",
+   "text": "En cripto, «ballenas». Una venta puede mover una moneda pequeña."
+  }
+ ],
+ "caption": "Tu ventaja no es la velocidad ni el tamaño. Es la paciencia, operar pequeño y tener un plan."
+}
+```
+
 ## Por qué importa
 
 - **El tamaño mueve el precio.** Una orden grande se come el libro de órdenes y empuja el precio. Tú, operando en pequeño, casi nunca lo haces.

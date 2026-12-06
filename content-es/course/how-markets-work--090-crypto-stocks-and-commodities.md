@@ -28,6 +28,41 @@ Las **criptomonedas** y los tokens son activos digitales que viven en una cadena
 
 Algunos brókeres ofrecen horas extra antes y después de la sesión principal, normalmente con menos negociación y diferenciales más amplios.
 
+```viz
+{
+ "type": "flow",
+ "title": "Cuándo abre cada mercado",
+ "arrows": false,
+ "items": [
+  {
+   "title": "24 horas, 7 días",
+   "tone": "blue",
+   "text": "Incluidas noches, fines de semana y festivos.",
+   "label": "Cripto"
+  },
+  {
+   "title": "De 9:30 a 16:00, de lunes a viernes",
+   "tone": "ink",
+   "text": "Hora de Nueva York, sesión principal.",
+   "label": "Acciones de EE. UU."
+  },
+  {
+   "title": "De 9:00 a 17:30, de lunes a viernes",
+   "tone": "ink",
+   "text": "Hora de Madrid, sesión principal.",
+   "label": "Acciones españolas"
+  },
+  {
+   "title": "Casi todo el día",
+   "tone": "ink",
+   "text": "Días laborables, con pausas diarias cortas.",
+   "label": "Futuros de materias primas"
+  }
+ ],
+ "caption": "Los mercados que cierran pueden abrir con hueco. Los que nunca cierran pueden moverse mientras duermes."
+}
+```
+
 ## Por qué el horario importa para tu riesgo
 
 **Los mercados que cierran pueden dar gaps.** Si llega una mala noticia por la noche o en fin de semana, una acción puede abrir muy por debajo de donde cerró. Tu stop no puede ejecutarse entre medias, así que se ejecuta al precio de apertura, que puede ser mucho peor.

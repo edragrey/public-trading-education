@@ -28,6 +28,41 @@ Most of this course works for any market. But crypto, stocks and commodities eac
 
 Some brokers offer extra hours before and after the main session, usually with less trading and wider spreads.
 
+```viz
+{
+ "type": "flow",
+ "title": "When each market is open",
+ "arrows": false,
+ "items": [
+  {
+   "title": "24 hours, 7 days",
+   "tone": "blue",
+   "text": "Including nights, weekends and holidays.",
+   "label": "Crypto"
+  },
+  {
+   "title": "9:30 to 16:00, Mon to Fri",
+   "tone": "ink",
+   "text": "New York time, main session.",
+   "label": "US stocks"
+  },
+  {
+   "title": "9:00 to 17:30, Mon to Fri",
+   "tone": "ink",
+   "text": "Madrid time, main session.",
+   "label": "Spanish stocks"
+  },
+  {
+   "title": "Nearly round the clock",
+   "tone": "ink",
+   "text": "Weekdays, with short daily breaks.",
+   "label": "Commodity futures"
+  }
+ ],
+ "caption": "Markets that close can gap overnight. Markets that never close can move while you sleep."
+}
+```
+
 ## Why opening hours matter for your risk
 
 **Markets that close can gap.** If bad news arrives at night or over a weekend, a stock can open far below where it closed. Your stop can't fill in between, so it fills at the opening price, which may be much worse.

@@ -27,6 +27,114 @@ Common ones: 1 minute, 5 minutes, 15 minutes, 1 hour, 4 hours, 1 day, 1 week.
 
 None of these is "the truth". Each one answers a different question: what's happened over months, over days, over the last hour.
 
+```viz
+{
+ "type": "chart",
+ "padRight": 18,
+ "title": "Real Bitcoin, weekly closes: May to November 2026",
+ "alt": "Weekly closes of Bitcoin from the week of 11 May to the week of 23 November 2026. The price rises to about $86,500 at the end of September, then falls to about $60,000 by late November.",
+ "y": {
+  "unit": "$",
+  "ticks": 5
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": "@btc-weekly-2026",
+   "tone": "ink"
+  }
+ ],
+ "caption": "On the weekly chart: a peak near $86,500 in late September, then about −31% in two months.",
+ "provenance": {
+  "sources": "@btc-weekly-2026",
+  "note": "Close of each week (Monday to Sunday, UTC), BTC in USDT. Values are OKX's."
+ }
+}
+```
+
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [
+  {
+   "x": 0,
+   "label": "5 Dec 19:00"
+  },
+  {
+   "x": 12,
+   "label": "6 Dec 07:00"
+  },
+  {
+   "x": 24,
+   "label": "6 Dec 19:00"
+  }
+ ],
+ "padRight": 44,
+ "compact": {
+  "padRight": 24,
+  "xTicks": [
+   {
+    "x": 0,
+    "label": "19:00"
+   },
+   {
+    "x": 12,
+    "label": "07:00"
+   },
+   {
+    "x": 24,
+    "label": "19:00"
+   }
+  ]
+ },
+ "title": "The same Bitcoin, hourly closes: the last 24 hours",
+ "alt": "Hourly closes of Bitcoin from 19:00 UTC on 5 December to 19:00 UTC on 6 December 2026: from about $43,200 up to about $46,700, a rise of about 8%.",
+ "y": {
+  "unit": "$",
+  "ticks": 5
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 43208.3],
+    [1, 43234.4],
+    [2, 43667.2],
+    [3, 42900.0],
+    [4, 43078.9],
+    [5, 43124.4],
+    [6, 43535.3],
+    [7, 43747.1],
+    [8, 44143.8],
+    [9, 44038.0],
+    [10, 43975.4],
+    [11, 43622.6],
+    [12, 44015.5],
+    [13, 43966.6],
+    [14, 44622.8],
+    [15, 44951.5],
+    [16, 44983.7],
+    [17, 46490.1],
+    [18, 46053.7],
+    [19, 45991.1],
+    [20, 46415.9],
+    [21, 46693.9],
+    [22, 46458.5],
+    [23, 46066.8],
+    [24, 46692.9]
+   ],
+   "tone": "blue"
+  }
+ ],
+ "caption": "On the hourly chart, the same coin a week later: a bounce of about +8% in one day. Both charts are true. They answer different questions.",
+ "provenance": {
+  "sources": "@btc-hourly-2026-12-06",
+  "note": "Hourly closes, UTC, BTC in USDT. Values are OKX's."
+ }
+}
+```
+
 ## Shorter timeframes are noisier
 
 The shorter the timeframe, the more random wobble you see. On a 1-minute chart, a lot of the movement is just individual orders bumping the price around. On a daily or weekly chart, those wobbles average out and bigger moves stand out.

@@ -38,6 +38,89 @@ Una **opción** te da el **derecho, pero no la obligación**, de comprar o vende
 
 Vender opciones es otra historia: el vendedor cobra la prima pero puede enfrentarse a pérdidas muy grandes.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "padRight": 18,
+ "xTicks": [
+  {
+   "x": 45,
+   "label": "45 $"
+  },
+  {
+   "x": 50,
+   "label": "50 $"
+  },
+  {
+   "x": 55,
+   "label": "55 $"
+  },
+  {
+   "x": 60,
+   "label": "60 $"
+  }
+ ],
+ "xLabel": "Precio de la acción al vencer la opción",
+ "title": "La call de 2 $ a 50 $, al vencer",
+ "alt": "Ganancia o pérdida de la opción call hipotética al vencer. Por debajo de 50 $ pierde la prima de 2 $. Queda en cero a 52 $ y gana 8 $ a 60 $.",
+ "y": {
+  "min": -4,
+  "max": 12,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 0,
+   "tone": "muted",
+   "dash": false
+  },
+  {
+   "y": -2,
+   "tone": "loss",
+   "label": "Lo máximo que pierdes: −2 $, la prima",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [45, -2],
+    [50, -2],
+    [60, 8]
+   ],
+   "tone": "blue"
+  }
+ ],
+ "marks": [
+  {
+   "x": 52,
+   "y": 0,
+   "dir": "down",
+   "len": 22,
+   "label": "Sin ganar ni perder: 52 $",
+   "anchor": "end"
+  },
+  {
+   "x": 60,
+   "y": 8,
+   "dir": "down",
+   "len": 20,
+   "tone": "gain",
+   "label": "+8 $ a 60 $",
+   "anchor": "end"
+  }
+ ],
+ "caption": "Comprar la call: la pérdida se limita a la prima, pero la acción tiene que moverse lo suficiente, a tiempo.",
+ "provenance": {
+  "math": true
+ }
+}
+```
+
 ## Por qué las opciones no son para principiantes
 
 - Dependen del precio, del tiempo **y** de la volatilidad, así que son difíciles de valorar.

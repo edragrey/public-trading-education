@@ -44,6 +44,68 @@ El módulo Sobrevive primero muestra cómo calcular el tamaño de una operación
 
 Es una relación de 2 a 1 respecto al riesgo. Aun así podría perder. Muchas operaciones sensatas pierden.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "xTicks": [],
+ "padRight": 18,
+ "title": "La operación en papel en un gráfico",
+ "alt": "Operación hipotética en papel: compra limitada a 50 $, stop de pérdidas a 48 $ (menos 100 $ con 50 monedas) y venta limitada a 54 $ (+200 $).",
+ "y": {
+  "min": 47,
+  "max": 55,
+  "unit": "$",
+  "ticks": 5
+ },
+ "levels": [
+  {
+   "y": 54,
+   "tone": "gain",
+   "label": "Venta limitada 54 $: +200 $",
+   "align": "left"
+  },
+  {
+   "y": 50,
+   "tone": "blue",
+   "label": "Compra limitada 50 $",
+   "align": "right",
+   "below": true
+  },
+  {
+   "y": 48,
+   "tone": "loss",
+   "label": "Stop 48 $: −100 $",
+   "align": "left",
+   "below": true
+  }
+ ],
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [0, 50.6],
+    [1, 50.2],
+    [2, 50],
+    [3, 49.4],
+    [4, 50.3],
+    [5, 51.2],
+    [6, 50.8],
+    [7, 52.1],
+    [8, 53],
+    [9, 52.6],
+    [10, 54]
+   ],
+   "tone": "ink"
+  }
+ ],
+ "caption": "50 monedas, porque 100 $ ÷ 2 $ = 50. Recompensa de 200 $ para un riesgo de 100 $: 2 a 1. Aun así, puede perder.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Paso a paso
 
 1. **Elige un activo** que puedas seguir. Mira el gráfico en dos marcos temporales.
