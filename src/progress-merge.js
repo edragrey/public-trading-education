@@ -11,6 +11,7 @@ const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 export function mergeLearn(a, b) {
   const x = cleanState(a), y = cleanState(b), out = cleanState(null);
   out.goal = y.goal;
+  if (y.focus || x.focus) out.focus = y.focus || x.focus; // learning-path focus (kept by cleanState once PR 40 lands)
   for (const s of [x, y]) {
     for (const [k, d] of Object.entries(s.intro)) if (!out.intro[k] || d < out.intro[k]) out.intro[k] = d;
     for (const [k, c] of Object.entries(s.cards)) {
