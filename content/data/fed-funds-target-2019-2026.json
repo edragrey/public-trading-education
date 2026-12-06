@@ -1,0 +1,147 @@
+{
+ "meta": {
+  "title": "US Federal Reserve target range for the federal funds rate (FOMC decision dates)",
+  "columns": [
+   "date",
+   "lower",
+   "upper"
+  ],
+  "sources": [
+   {
+    "name": "Federal Reserve Board",
+    "detail": "Open Market Operations: FOMC's target federal funds rate or range (page last updated 16 Sep 2026)",
+    "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+   },
+   {
+    "name": "FRED, Federal Reserve Bank of St. Louis",
+    "detail": "series DFEDTARU and DFEDTARL (upper and lower limit)",
+    "url": "https://fred.stlouisfed.org/series/DFEDTARU"
+   }
+  ],
+  "checked": "2026-12-06",
+  "check": "Every level matches in both sources. FRED dates some changes one day later (the day it took effect); dates here are the Fed's decision dates. The first row is the level already in place on 1 Jan 2019.",
+  "until": "2026-12-06"
+ },
+ "rows": [
+  [
+   "2019-01-01",
+   2.25,
+   2.5
+  ],
+  [
+   "2019-08-01",
+   2.0,
+   2.25
+  ],
+  [
+   "2019-09-19",
+   1.75,
+   2.0
+  ],
+  [
+   "2019-10-31",
+   1.5,
+   1.75
+  ],
+  [
+   "2020-03-04",
+   1.0,
+   1.25
+  ],
+  [
+   "2020-03-16",
+   0.0,
+   0.25
+  ],
+  [
+   "2022-03-17",
+   0.25,
+   0.5
+  ],
+  [
+   "2022-05-05",
+   0.75,
+   1.0
+  ],
+  [
+   "2022-06-16",
+   1.5,
+   1.75
+  ],
+  [
+   "2022-07-28",
+   2.25,
+   2.5
+  ],
+  [
+   "2022-09-22",
+   3.0,
+   3.25
+  ],
+  [
+   "2022-11-03",
+   3.75,
+   4.0
+  ],
+  [
+   "2022-12-15",
+   4.25,
+   4.5
+  ],
+  [
+   "2023-02-02",
+   4.5,
+   4.75
+  ],
+  [
+   "2023-03-23",
+   4.75,
+   5.0
+  ],
+  [
+   "2023-05-04",
+   5.0,
+   5.25
+  ],
+  [
+   "2023-07-27",
+   5.25,
+   5.5
+  ],
+  [
+   "2024-09-19",
+   4.75,
+   5.0
+  ],
+  [
+   "2024-11-08",
+   4.5,
+   4.75
+  ],
+  [
+   "2024-12-19",
+   4.25,
+   4.5
+  ],
+  [
+   "2025-09-18",
+   4.0,
+   4.25
+  ],
+  [
+   "2025-10-30",
+   3.75,
+   4.0
+  ],
+  [
+   "2025-12-11",
+   3.5,
+   3.75
+  ],
+  [
+   "2026-09-17",
+   3.75,
+   4.0
+  ]
+ ]
+}

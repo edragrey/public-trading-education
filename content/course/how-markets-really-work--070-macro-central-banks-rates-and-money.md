@@ -51,6 +51,88 @@ Rate moves in the US matter globally because the dollar sits at the centre of wo
 
 *A longer article on how to follow a Fed meeting is planned in the Articles section.*
 
+```viz
+{
+ "type": "chart",
+ "title": "The Fed's policy rate since 2019",
+ "alt": "Step chart of the top of the US Federal Reserve's target range from 2019 to December 2026: 2.50% in early 2019, cut to 0.25% in March 2020, raised to 5.50% by July 2023, cut to 3.75% by December 2025, and raised to 4.00% in September 2026.",
+ "yLabel": "Top of the target range",
+ "until": "2026-12-06",
+ "y": {
+  "min": 0,
+  "max": 7,
+  "unit": "%",
+  "ticks": 8
+ },
+ "compact": {
+  "padLeft": 44,
+  "marks": [
+   {
+    "x": "2023-07-27",
+    "y": 5.5,
+    "dir": "down",
+    "label": "Jul 2023: 5.25–5.50%",
+    "tone": "ink",
+    "len": 22
+   },
+   {
+    "x": "2026-09-17",
+    "y": 3.75,
+    "dir": "up",
+    "label": "Sep 2026:\nraised to 3.75–4.00%",
+    "tone": "ink",
+    "anchor": "end",
+    "dx": 4,
+    "len": 30
+   }
+  ]
+ },
+ "series": [
+  {
+   "kind": "step",
+   "data": "@fed-funds-target-2019-2026",
+   "column": 2,
+   "tone": "blue"
+  }
+ ],
+ "marks": [
+  {
+   "x": "2020-03-16",
+   "y": 0.25,
+   "dir": "down",
+   "label": "Mar 2020: 0–0.25%",
+   "tone": "ink",
+   "anchor": "start",
+   "dx": 6,
+   "len": 40
+  },
+  {
+   "x": "2023-07-27",
+   "y": 5.5,
+   "dir": "down",
+   "label": "Jul 2023: 5.25–5.50%",
+   "tone": "ink",
+   "len": 22
+  },
+  {
+   "x": "2026-09-17",
+   "y": 3.75,
+   "dir": "up",
+   "label": "Sep 2026: raised to 3.75–4.00%",
+   "tone": "ink",
+   "anchor": "end",
+   "dx": 4,
+   "len": 36
+  }
+ ],
+ "caption": "Each step is an FOMC decision. Cut to almost zero in March 2020, raised fast in 2022 and 2023, cut from September 2024 to December 2025, then raised in September 2026.",
+ "provenance": {
+  "sources": "@fed-funds-target-2019-2026",
+  "note": "Decision dates from the Fed; levels match in both sources."
+ }
+}
+```
+
 ## Why traders watch central banks
 
 - Meetings and statements can move many markets at once.

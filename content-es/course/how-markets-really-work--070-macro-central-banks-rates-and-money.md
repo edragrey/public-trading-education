@@ -51,6 +51,88 @@ Los movimientos de tipos en EE. UU. importan en todo el mundo porque el dólar e
 
 *Está previsto un artículo más largo sobre cómo seguir una reunión de la Fed en la sección de Artículos.*
 
+```viz
+{
+ "type": "chart",
+ "title": "El tipo oficial de la Fed desde 2019",
+ "alt": "Gráfico escalonado del techo del rango objetivo de la Reserva Federal de 2019 a diciembre de 2026: 2,50 % a principios de 2019, recortado al 0,25 % en marzo de 2020, subido al 5,50 % en julio de 2023, recortado al 3,75 % en diciembre de 2025 y subido al 4,00 % en septiembre de 2026.",
+ "yLabel": "Techo del rango objetivo",
+ "until": "2026-12-06",
+ "y": {
+  "min": 0,
+  "max": 7,
+  "unit": "%",
+  "ticks": 8
+ },
+ "compact": {
+  "padLeft": 44,
+  "marks": [
+   {
+    "x": "2023-07-27",
+    "y": 5.5,
+    "dir": "down",
+    "label": "Jul 2023: 5,25–5,50 %",
+    "tone": "ink",
+    "len": 22
+   },
+   {
+    "x": "2026-09-17",
+    "y": 3.75,
+    "dir": "up",
+    "label": "Sept 2026:\nsubida a 3,75–4,00 %",
+    "tone": "ink",
+    "anchor": "end",
+    "dx": 4,
+    "len": 30
+   }
+  ]
+ },
+ "series": [
+  {
+   "kind": "step",
+   "data": "@fed-funds-target-2019-2026",
+   "column": 2,
+   "tone": "blue"
+  }
+ ],
+ "marks": [
+  {
+   "x": "2020-03-16",
+   "y": 0.25,
+   "dir": "down",
+   "label": "Mar 2020: 0–0,25 %",
+   "tone": "ink",
+   "anchor": "start",
+   "dx": 6,
+   "len": 40
+  },
+  {
+   "x": "2023-07-27",
+   "y": 5.5,
+   "dir": "down",
+   "label": "Jul 2023: 5,25–5,50 %",
+   "tone": "ink",
+   "len": 22
+  },
+  {
+   "x": "2026-09-17",
+   "y": 3.75,
+   "dir": "up",
+   "label": "Sept 2026: subida a 3,75–4,00 %",
+   "tone": "ink",
+   "anchor": "end",
+   "dx": 4,
+   "len": 36
+  }
+ ],
+ "caption": "Cada escalón es una decisión del FOMC. Recorte casi a cero en marzo de 2020, subidas rápidas en 2022 y 2023, recortes de septiembre de 2024 a diciembre de 2025 y una subida en septiembre de 2026.",
+ "provenance": {
+  "sources": "@fed-funds-target-2019-2026",
+  "note": "Fechas de decisión de la Fed; los niveles coinciden en ambas fuentes."
+ }
+}
+```
+
 ## Por qué los traders vigilan a los bancos centrales
 
 - Las reuniones y los comunicados pueden mover muchos mercados a la vez.

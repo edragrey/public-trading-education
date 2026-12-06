@@ -15,6 +15,24 @@ An **exchange** is the marketplace itself, with the order book from the last les
 - In crypto you can often sign up to an exchange directly and trade there.
 - Stock exchanges usually don't take retail customers directly. You reach them through a broker.
 
+```viz
+{
+ "type": "image",
+ "kind": "photo",
+ "src": "/visuals/nyse-trading-floor-highsmith.webp",
+ "width": 1000,
+ "height": 670,
+ "alt": "Wide view of the New York Stock Exchange trading floor: trading posts full of screens, cables overhead, people on the floor and a large NYSE banner.",
+ "caption": "A real exchange: the New York Stock Exchange trading floor on Wall Street, photographed by Carol M. Highsmith sometime between 1980 and 2006.",
+ "credit": {
+  "text": "Carol M. Highsmith, Library of Congress, via Wikimedia Commons",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_trading_floor_on_Wall_Street,_New_York,_New_York_LCCN2011634218.tif",
+  "urlLabel": "Wikimedia Commons"
+ }
+}
+```
+
 ## Broker
 
 A **broker** is a company that sends your orders to an exchange for you. Stock trading apps are brokers. Many crypto exchanges also act like brokers: you deposit money and they handle the rest.

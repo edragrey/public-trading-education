@@ -42,6 +42,243 @@ You buy a coin at **$50** because it has bounced off **$48** three times in the 
 
 Then, as the position size lesson showed, your position size follows from that stop distance.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "title": "A stop doing its job",
+ "alt": "Animation of the hypothetical example: the price falls to about $48 three times and bounces. You buy at $50 with a stop at $47.50. The price breaks below $48 and the stop sells at $47.50, a loss of $20 on a $400 position. A dashed line shows the price carrying on down to $40, where the same position would be down $80.",
+ "padRight": 112,
+ "compact": {
+  "padRight": 96,
+  "padLeft": 44
+ },
+ "xTicks": [],
+ "y": {
+  "min": 37,
+  "max": 56,
+  "unit": "$",
+  "ticks": 6
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [
+     0,
+     55
+    ],
+    [
+     1,
+     53.5
+    ],
+    [
+     2,
+     52
+    ],
+    [
+     3,
+     50.5
+    ],
+    [
+     4,
+     49.5
+    ],
+    [
+     5,
+     48.6
+    ],
+    [
+     6,
+     48.2
+    ],
+    [
+     7,
+     49.5
+    ],
+    [
+     8,
+     51
+    ],
+    [
+     9,
+     52.5
+    ],
+    [
+     10,
+     53
+    ],
+    [
+     11,
+     51.5
+    ],
+    [
+     12,
+     49.8
+    ],
+    [
+     13,
+     47.9
+    ],
+    [
+     14,
+     49.2
+    ],
+    [
+     15,
+     51
+    ],
+    [
+     16,
+     52.5
+    ],
+    [
+     17,
+     50.5
+    ],
+    [
+     18,
+     49
+    ],
+    [
+     19,
+     48.3
+    ],
+    [
+     20,
+     49.2
+    ],
+    [
+     21,
+     50
+    ],
+    [
+     22,
+     50.8
+    ],
+    [
+     23,
+     51.5
+    ],
+    [
+     24,
+     50.2
+    ],
+    [
+     25,
+     48.6
+    ],
+    [
+     26,
+     47.5
+    ]
+   ],
+   "tone": "ink",
+   "step": 1,
+   "breaks": [
+    19,
+    21
+   ]
+  },
+  {
+   "kind": "line",
+   "data": [
+    [
+     26,
+     47.5
+    ],
+    [
+     27,
+     45.8
+    ],
+    [
+     28,
+     43.5
+    ],
+    [
+     29,
+     41.6
+    ],
+    [
+     30,
+     40
+    ]
+   ],
+   "tone": "muted",
+   "dash": true,
+   "step": 4
+  }
+ ],
+ "levels": [
+  {
+   "y": 48,
+   "label": "Support ~$48",
+   "tone": "blue",
+   "align": "out",
+   "step": 1,
+   "dy": -4
+  },
+  {
+   "y": 50,
+   "label": "Buy $50",
+   "tone": "ink",
+   "align": "out",
+   "step": 2
+  },
+  {
+   "y": 47.5,
+   "label": "Stop $47.50",
+   "tone": "loss",
+   "align": "out",
+   "step": 2,
+   "dy": 10
+  }
+ ],
+ "marks": [
+  {
+   "x": 26,
+   "y": 47.5,
+   "dir": "up",
+   "label": "Stop sells: −$20",
+   "tone": "loss",
+   "step": 3,
+   "anchor": "end",
+   "dx": -4,
+   "len": 34
+  },
+  {
+   "x": 30,
+   "y": 40,
+   "dir": "up",
+   "label": "No stop: −$80",
+   "tone": "loss",
+   "step": 4,
+   "anchor": "end",
+   "dx": -4,
+   "len": 16
+  }
+ ],
+ "steps": [
+  {
+   "note": "The price falls to about **$48** three times and bounces each time: buyers showed up there."
+  },
+  {
+   "note": "You buy at **$50** and put the stop just below that area, at **$47.50**, where your idea is proven wrong."
+  },
+  {
+   "note": "The price breaks below $48. The stop sells at about $47.50: −$20 on a $400 position, plus fees."
+  },
+  {
+   "note": "Without a stop: the price carried on to $40, and the same position is down −$80."
+  }
+ ],
+ "caption": "The hypothetical example from this lesson. $400 at $50 is 8 coins; 8 × $2.50 = $20.",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Loss at your stop
 
 Once you know your position size and stop, you know your loss before you trade:

@@ -17,6 +17,23 @@ En su descripción del fracaso, el tribunal dice que el «préstamo» que hizo e
 
 En palabras sencillas: el dinero que los clientes creían a salvo en el exchange se había usado en otro sitio. Cuando muchos clientes pidieron su dinero de vuelta, no estaba todo.
 
+```viz
+{
+ "type": "image",
+ "kind": "source",
+ "src": "/visuals/sec-ftx-press-release-2022-219.webp",
+ "width": 680,
+ "height": 662,
+ "alt": "Captura del comunicado de prensa 2022-219 de la SEC, del 13 de diciembre de 2022: la SEC acusa a Samuel Bankman-Fried de defraudar a inversores en la plataforma de criptoactivos FTX. Subtítulo: el acusado ocultó que desviaba fondos de clientes de FTX a la firma de trading Alameda Research mientras captaba más de 1800 millones de dólares de inversores.",
+ "caption": "Un segundo registro oficial (en inglés). El 13 de diciembre de 2022 la Comisión de Bolsa y Valores de EE. UU. (SEC) acusó al cofundador y consejero delegado de FTX. Su demanda sostiene que el dinero de los clientes de FTX se desvió a Alameda Research.",
+ "credit": {
+  "text": "Comisión de Bolsa y Valores de EE. UU. (SEC), comunicado de prensa 2022-219, 13 dic 2022. Captura tomada el 6 dic 2026.",
+  "licence": "Dominio público (obra del Gobierno federal de EE. UU.)",
+  "url": "https://www.sec.gov/newsroom/press-releases/2022-219"
+ }
+}
+```
+
 ## Por qué te importa
 
 1. **El riesgo de plataforma es real.** La lección de dónde operas decía que si no tienes las claves, tienes una promesa. Esto es lo que parece una promesa rota.

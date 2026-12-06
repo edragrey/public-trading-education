@@ -35,6 +35,285 @@ A **range** is when the price moves sideways, bouncing between a rough ceiling a
 - It rose to around **$60** twice, and each time fell back. They'd call **$60 an area of resistance**.
 - Between them, the coin was in a **range** from about $48 to $60.
 
+```viz
+{
+ "type": "chart",
+ "x": "index",
+ "title": "A range, step by step",
+ "alt": "Animation of the hypothetical coin over three months: the price moves between about $48 and $60. A support line at $48 is drawn where it bounced three times, and a resistance line at $60 where it turned down twice.",
+ "padRight": 130,
+ "compact": {
+  "padRight": 116,
+  "padLeft": 44
+ },
+ "xTicks": [
+  {
+   "x": 0,
+   "label": "Month 1"
+  },
+  {
+   "x": 13,
+   "label": "Month 2"
+  },
+  {
+   "x": 26,
+   "label": "Month 3"
+  }
+ ],
+ "y": {
+  "min": 44,
+  "max": 64,
+  "unit": "$"
+ },
+ "series": [
+  {
+   "kind": "line",
+   "data": [
+    [
+     0,
+     54
+    ],
+    [
+     1,
+     55.5
+    ],
+    [
+     2,
+     56.8
+    ],
+    [
+     3,
+     58
+    ],
+    [
+     4,
+     59.2
+    ],
+    [
+     5,
+     59.8
+    ],
+    [
+     6,
+     59.6
+    ],
+    [
+     7,
+     58
+    ],
+    [
+     8,
+     56
+    ],
+    [
+     9,
+     53.8
+    ],
+    [
+     10,
+     51.5
+    ],
+    [
+     11,
+     49.6
+    ],
+    [
+     12,
+     48.3
+    ],
+    [
+     13,
+     49.8
+    ],
+    [
+     14,
+     52
+    ],
+    [
+     15,
+     54.5
+    ],
+    [
+     16,
+     56.9
+    ],
+    [
+     17,
+     58.6
+    ],
+    [
+     18,
+     59.5
+    ],
+    [
+     19,
+     59.8
+    ],
+    [
+     20,
+     58.2
+    ],
+    [
+     21,
+     55.6
+    ],
+    [
+     22,
+     53
+    ],
+    [
+     23,
+     50.5
+    ],
+    [
+     24,
+     48.9
+    ],
+    [
+     25,
+     47.9
+    ],
+    [
+     26,
+     48.6
+    ],
+    [
+     27,
+     50.6
+    ],
+    [
+     28,
+     53
+    ],
+    [
+     29,
+     55.2
+    ],
+    [
+     30,
+     56.1
+    ],
+    [
+     31,
+     54.6
+    ],
+    [
+     32,
+     52.4
+    ],
+    [
+     33,
+     50.2
+    ],
+    [
+     34,
+     48.8
+    ],
+    [
+     35,
+     48.4
+    ],
+    [
+     36,
+     49.5
+    ],
+    [
+     37,
+     50.8
+    ],
+    [
+     38,
+     51.5
+    ]
+   ],
+   "tone": "ink",
+   "step": 1
+  }
+ ],
+ "levels": [
+  {
+   "y": 48,
+   "label": "Support ~$48",
+   "tone": "blue",
+   "align": "out",
+   "step": 2
+  },
+  {
+   "y": 60,
+   "label": "Resistance ~$60",
+   "tone": "blue",
+   "align": "out",
+   "step": 3
+  }
+ ],
+ "marks": [
+  {
+   "x": 12,
+   "y": 48.3,
+   "dir": "up",
+   "label": "",
+   "tone": "blue",
+   "step": 2,
+   "len": 18
+  },
+  {
+   "x": 25,
+   "y": 47.9,
+   "dir": "up",
+   "label": "",
+   "tone": "blue",
+   "step": 2,
+   "len": 18
+  },
+  {
+   "x": 35,
+   "y": 48.4,
+   "dir": "up",
+   "label": "",
+   "tone": "blue",
+   "step": 2,
+   "len": 18
+  },
+  {
+   "x": 5,
+   "y": 59.8,
+   "dir": "down",
+   "label": "",
+   "tone": "blue",
+   "step": 3,
+   "len": 18
+  },
+  {
+   "x": 19,
+   "y": 59.8,
+   "dir": "down",
+   "label": "",
+   "tone": "blue",
+   "step": 3,
+   "len": 18
+  }
+ ],
+ "steps": [
+  {
+   "note": "Three months of a made-up coin."
+  },
+  {
+   "note": "It fell to about **$48** three times and bounced: an area of **support**."
+  },
+  {
+   "note": "It rose to about **$60** twice and fell back: an area of **resistance**."
+  },
+  {
+   "note": "Between them, the coin moved sideways: a **range** from about $48 to $60. The chart describes the past only."
+  }
+ ],
+ "caption": "",
+ "provenance": {
+  "constructed": true
+ }
+}
+```
+
 ## Why these areas can matter
 
 There's no magic in a number. These areas matter only because **people remember them**. Buyers who missed the last bounce at $48 may place orders there. Sellers who were stuck at $60 may sell when they get their money back. Lots of people watching the same area can make it act like a floor or ceiling, for a while.

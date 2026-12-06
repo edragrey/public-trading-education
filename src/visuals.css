@@ -1,0 +1,96 @@
+/* Lesson visuals (lib/visuals.js). Calm: green = gains/accent, red = losses, blue = neutral information,
+   ink/grey for everything else. No gold. Animations play once, only when JS arms them, never with reduced motion. */
+:root { --viz-blue: #2f6aa8; --viz-blue-soft: #e4edf7; --viz-step: 2.4s; }
+:root[data-theme="dark"] { --viz-blue: #84b4e6; --viz-blue-soft: #1a2633; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --viz-blue: #84b4e6; --viz-blue-soft: #1a2633; } }
+
+.viz { margin: 1.75rem 0; padding: 16px 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); position: relative; }
+.viz-media svg { display: block; width: 100%; height: auto; overflow: visible; }
+.viz-title { margin: 0 0 8px; font: 600 1rem var(--sans); color: var(--ink); }
+.viz figcaption { margin-top: 10px; }
+.viz-cap { margin: 0; font-size: .95rem; color: var(--ink); line-height: 1.45; }
+.viz-prov { margin: 6px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.45; }
+.viz-prov a { color: inherit; }
+
+/* svg pieces */
+.viz text { font-family: var(--sans); }
+.viz-grid { stroke: var(--line); stroke-width: 1; }
+.viz-axis { stroke: var(--muted); stroke-width: 1; opacity: .6; }
+.viz-tick { fill: var(--muted); font: 500 12px var(--mono) !important; }
+.viz-axis-label { fill: var(--muted); font: 600 12.5px var(--sans); }
+.viz-guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+.viz-line { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.viz-line.dashed { stroke-dasharray: 5 6; stroke-width: 2; }
+.viz-line.t-ink { stroke: var(--ink); } .viz-line.t-muted { stroke: var(--muted); }
+.viz-line.t-gain, .viz-line.t-accent { stroke: var(--gain); } .viz-line.t-loss { stroke: var(--loss); } .viz-line.t-blue { stroke: var(--viz-blue); }
+.viz-end { font: 600 12.5px var(--sans); }
+.viz .t-ink.viz-end, .viz-mark.t-ink text { fill: var(--ink); }
+.viz .t-gain:is(text), .viz-mark.t-gain text { fill: var(--gain); }
+.viz .t-loss:is(text), .viz-mark.t-loss text { fill: var(--loss); }
+.viz .t-blue:is(text), .viz-mark.t-blue text { fill: var(--viz-blue); }
+.viz .t-muted:is(text), .viz-mark.t-muted text { fill: var(--muted); }
+.viz-candle line { stroke-width: 1.4; }
+.viz-candle.t-gain line { stroke: var(--gain); } .viz-candle.t-gain rect { fill: var(--gain); }
+.viz-candle.t-loss line { stroke: var(--loss); } .viz-candle.t-loss rect { fill: var(--loss); }
+.viz-candle-build .viz-candle line { stroke-width: 3; }
+.viz-level line { stroke-width: 1.6; }
+.viz-level.t-blue line { stroke: var(--viz-blue); } .viz-level.t-loss line { stroke: var(--loss); } .viz-level.t-gain line { stroke: var(--gain); } .viz-level.t-ink line, .viz-level.t-muted line { stroke: var(--muted); }
+.viz-level-label { font: 600 12.5px var(--sans); }
+.viz-level.t-blue text { fill: var(--viz-blue); } .viz-level.t-loss text { fill: var(--loss); } .viz-level.t-gain text { fill: var(--gain); } .viz-level.t-ink text, .viz-level.t-muted text { fill: var(--muted); }
+.viz-mark line, .viz-mark path { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+.viz-mark text { font: 600 12.5px var(--sans); }
+.viz-row-label { fill: var(--ink); font: 600 13px var(--sans); }
+.viz-bar.t-loss { fill: var(--loss); } .viz-bar.t-gain { fill: var(--gain); }
+.viz-val { font: 600 13px var(--mono) !important; }
+
+/* numbered step notes under an animated figure */
+.viz-steps { margin: 12px 0 0; padding-left: 1.4rem; font-size: .95rem; line-height: 1.45; }
+.viz-steps li { margin: 4px 0; }
+.viz-replay { position: absolute; top: 10px; right: 10px; font: 600 .8rem var(--sans); color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.viz-replay:hover { color: var(--ink); }
+.viz[data-anim] .viz-title, .viz[data-anim] .viz-media { padding-right: 0; }
+.viz[data-anim] .viz-title { margin-right: 80px; }
+
+/* images, real source pages, logos */
+.viz-image .viz-media img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.viz-source .viz-media { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-height: 460px; }
+.viz-source .viz-media img { border-radius: 0; }
+.viz-chip { display: inline-block; margin-bottom: 10px; font: 600 .75rem var(--sans); letter-spacing: .02em; text-transform: uppercase; color: var(--viz-blue); background: var(--viz-blue-soft); border-radius: 999px; padding: 3px 10px; }
+.viz-logo-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: center; }
+.viz-logo-row li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); }
+.viz-logo-row img { height: 40px; width: auto; background: #fff; border-radius: 8px; padding: 6px; }
+.viz-credits { margin: 8px 0 0; padding: 0; list-style: none; font-size: .8rem; color: var(--muted); }
+
+/* ---------- animation (only when visuals.js adds .viz-armed; plays once on .is-on) ---------- */
+.viz:not(.viz-armed) .only { display: none; }
+.viz-armed .s1, .viz-armed .s2, .viz-armed .s3, .viz-armed .s4, .viz-armed .s5, .viz-armed .s6, .viz-armed .s7, .viz-armed .s8 { opacity: 0; }
+.viz-armed .draw { opacity: 1; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.viz-armed .viz-steps li { opacity: .3; transition: opacity .4s; }
+@keyframes viz-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes viz-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes viz-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes viz-grow-l { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes viz-note { from { opacity: .3; } to { opacity: 1; } }
+.viz-armed .grow-l { transform-box: fill-box; transform-origin: right center; }
+.viz-armed .grow-r { transform-box: fill-box; transform-origin: left center; }
+.viz-armed.is-on .s1 { --n: 0; } .viz-armed.is-on .s2 { --n: 1; } .viz-armed.is-on .s3 { --n: 2; } .viz-armed.is-on .s4 { --n: 3; }
+.viz-armed.is-on .s5 { --n: 4; } .viz-armed.is-on .s6 { --n: 5; } .viz-armed.is-on .s7 { --n: 6; } .viz-armed.is-on .s8 { --n: 7; }
+.viz-armed.is-on :is(.s1,.s2,.s3,.s4,.s5,.s6,.s7,.s8):not(.draw):not(li) { animation: viz-in .5s ease calc(var(--n) * var(--viz-step) + .15s) both; }
+.viz-armed.is-on :is(.s1,.s2,.s3,.s4,.s5,.s6,.s7,.s8).only:not(.draw):not(li) { animation: viz-in .3s ease calc(var(--n) * var(--viz-step)) both, viz-out .3s ease calc((var(--n) + 1) * var(--viz-step)) forwards; }
+.viz-armed.is-on .draw { animation: viz-draw calc(var(--viz-step) * .85) ease-in-out calc(var(--n) * var(--viz-step)) both; }
+.viz-armed.is-on .viz-row .grow-l, .viz-armed.is-on .viz-row .grow-r { animation: viz-grow-l .9s ease-out calc(var(--n) * var(--viz-step) + .1s) both; }
+.viz-armed.is-on .viz-steps li { animation: viz-note .5s ease calc(var(--n) * var(--viz-step)) both; }
+.viz-pairs { --viz-step: .9s; }
+@media (prefers-reduced-motion: reduce) {
+  .viz-armed * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
+  .viz-armed .only { display: none; }
+}
+@media print { .viz-replay { display: none; } .viz-armed * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } }
+.viz .neg { color: var(--loss); font-weight: 600; }
+/* phone drawing (about 360 units wide) replaces the wide one on small screens */
+.viz-narrow { display: none; }
+@media (max-width: 560px) {
+  .viz { padding: 14px 12px 10px; margin-left: -4px; margin-right: -4px; }
+  .viz-wide { display: none; }
+  .viz-narrow { display: block; }
+}

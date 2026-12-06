@@ -17,6 +17,23 @@ In its description of the failure, the court says the founder's "borrowing" of c
 
 In plain words: money customers believed was sitting safely on the exchange had been used elsewhere. When many customers asked for their money back, it wasn't all there.
 
+```viz
+{
+ "type": "image",
+ "kind": "source",
+ "src": "/visuals/sec-ftx-press-release-2022-219.webp",
+ "width": 680,
+ "height": 662,
+ "alt": "Screenshot of the SEC press release 2022-219 of 13 December 2022: SEC Charges Samuel Bankman-Fried with Defrauding Investors in Crypto Asset Trading Platform FTX. Subtitle: Defendant concealed his diversion of FTX customers' funds to crypto trading firm Alameda Research while raising more than $1.8 billion from investors.",
+ "caption": "A second official record. On 13 December 2022 the US Securities and Exchange Commission charged FTX's co-founder and CEO. Its complaint alleges that FTX customers' money was diverted to Alameda Research.",
+ "credit": {
+  "text": "U.S. Securities and Exchange Commission, press release 2022-219, 13 Dec 2022. Screenshot taken 6 Dec 2026.",
+  "licence": "Public domain (work of the US federal government)",
+  "url": "https://www.sec.gov/newsroom/press-releases/2022-219"
+ }
+}
+```
+
 ## Why this matters to you
 
 1. **Platform risk is real.** The where you trade lesson said that if you don't hold the keys, you hold a promise. This is what a broken promise looks like.
