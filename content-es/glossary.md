@@ -23,6 +23,13 @@ La referencia es el máximo anterior, no necesariamente el saldo inicial. Para r
 
 **Ejemplo hipotético.** Una cuenta baja de 1.000 $ a 800 $: un drawdown del 20%. Para volver a 1.000 $, esos 800 $ deben subir un 25%.
 
+## ETF (fondo cotizado)
+Un fondo que contiene muchas inversiones, como acciones de cientos de empresas, y que compras y vendes en un mercado como si fuera una sola acción.
+
+Muchos ETF siguen un índice, así que buscan igualar la rentabilidad del mercado, menos la comisión anual del fondo (el ratio de gastos). Tener muchas posiciones reparte el riesgo de que una empresa quiebre, pero el fondo sigue cayendo cuando cae el mercado que sigue. Revisa lo que contiene, porque algunos ETF usan apalancamiento o estrategias complejas.
+
+**Ejemplo hipotético.** Compras 1.000 $ de un ETF que contiene 500 empresas. Si una quiebra, pierdes una parte pequeña de los 1.000 $. Si todo el mercado cae un 20 %, tus 1.000 $ caen también cerca de un 20 %.
+
 ## Expectativa (expectancy)
 Lo que una estrategia gana o pierde de media por operación a lo largo de muchas operaciones. Combina la frecuencia con la que ganas y cuánto ganas o pierdes cada vez.
 

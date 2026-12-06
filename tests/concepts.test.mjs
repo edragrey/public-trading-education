@@ -13,7 +13,7 @@ import { COPY } from '../src/explainer-copy.js';
 const request = (body, origin = 'https://example.test') => new Request('https://example.test/api/concepts/', { method: 'PATCH', headers: { origin, 'content-type': 'application/json' }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 
 test('catalogue has a unique shared ID and EN/ES glossary heading for every concept', () => {
-  assert.equal(concepts.length, 118);
+  assert.equal(concepts.length, 119);
   assert.equal(conceptIds.size, concepts.length);
   for (const lang of ['en', 'es']) {
     const glossary = fs.readFileSync(new URL(`../${lang === 'es' ? 'content-es' : 'content'}/glossary.md`, import.meta.url), 'utf8');

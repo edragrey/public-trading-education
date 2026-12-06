@@ -179,6 +179,24 @@
       "courseCoverage": "covered"
     },
     {
+      "id": "etf",
+      "terms": {
+        "en": "ETF (exchange-traded fund)",
+        "es": "ETF (fondo cotizado)"
+      },
+      "aliases": [
+        "ETF",
+        "ETFs",
+        "Exchange-traded fund",
+        "Fondo cotizado"
+      ],
+      "lessons": [
+        "what-an-etf-is"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
       "id": "expectancy",
       "terms": {
         "en": "Expectancy",
@@ -221,7 +239,7 @@
         "Índice"
       ],
       "lessons": [
-        "investing-vs-trading-and-etfs"
+        "what-an-etf-is"
       ],
       "sources": [],
       "courseCoverage": "covered"
@@ -374,7 +392,7 @@
         "S&P 500"
       ],
       "lessons": [
-        "investing-vs-trading-and-etfs"
+        "what-an-etf-is"
       ],
       "sources": [
         "wealth-transfer"
