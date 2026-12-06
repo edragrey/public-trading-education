@@ -143,6 +143,7 @@ ${content}
   </div>
 </footer>
 <script src="/theme.js" defer></script>
+<script type="module" src="/migrate-progress.js"></script>
 <script src="/site.js" defer></script>
 ${OWNER_GATE ? '<script type="module" src="/owner-sync.js"></script>' : ""}
 ${content.includes("data-anim") ? '<script src="/visuals.js" defer></script>' : ""}
@@ -739,7 +740,7 @@ if (OWNER_GATE) {
 </html>`);
 }
 fs.writeFileSync(path.join(out, "robots.txt"), OWNER_GATE ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n");
-for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "owner-sync.js", "progress-merge.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 // Lesson images (compressed webp/svg, credited in the lesson): src/visuals/ -> /visuals/
 fs.cpSync(path.join(root, "src", "visuals"), path.join(out, "visuals"), { recursive: true });
 console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}. Owner gate ${OWNER_GATE ? "ON (whole site private)" : "off"}.`);

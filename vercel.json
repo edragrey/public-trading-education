@@ -60,13 +60,33 @@
       "permanent": true
     },
     {
+      "source": "/course/start-here/investing-vs-trading-and-etfs/",
+      "destination": "/course/start-here/investing-vs-trading/",
+      "permanent": true
+    },
+    {
+      "source": "/course/start-here/investing-vs-trading-and-etfs/steps/",
+      "destination": "/course/start-here/investing-vs-trading/steps/",
+      "permanent": true
+    },
+    {
+      "source": "/es/course/start-here/investing-vs-trading-and-etfs/",
+      "destination": "/es/course/start-here/investing-vs-trading/",
+      "permanent": true
+    },
+    {
+      "source": "/es/course/start-here/investing-vs-trading-and-etfs/steps/",
+      "destination": "/es/course/start-here/investing-vs-trading/steps/",
+      "permanent": true
+    },
+    {
       "source": "/course/going-further/investing-vs-trading-and-etfs/",
-      "destination": "/course/start-here/investing-vs-trading-and-etfs/",
+      "destination": "/course/start-here/investing-vs-trading/",
       "permanent": true
     },
     {
       "source": "/course/going-further/investing-vs-trading-and-etfs/steps/",
-      "destination": "/course/start-here/investing-vs-trading-and-etfs/steps/",
+      "destination": "/course/start-here/investing-vs-trading/steps/",
       "permanent": true
     },
     {
@@ -201,12 +221,12 @@
     },
     {
       "source": "/es/course/going-further/investing-vs-trading-and-etfs/",
-      "destination": "/es/course/start-here/investing-vs-trading-and-etfs/",
+      "destination": "/es/course/start-here/investing-vs-trading/",
       "permanent": true
     },
     {
       "source": "/es/course/going-further/investing-vs-trading-and-etfs/steps/",
-      "destination": "/es/course/start-here/investing-vs-trading-and-etfs/steps/",
+      "destination": "/es/course/start-here/investing-vs-trading/steps/",
       "permanent": true
     },
     {

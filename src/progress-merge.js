@@ -1,6 +1,7 @@
 // Merges two copies of the same progress (this browser and the private copy saved for the owner),
 // so practice done on two devices is never lost. Pure functions, shared by owner-sync.js and the tests.
 import { cleanState, LOG_LIMIT } from "./learn-model.js";
+import { migrateKey } from "./lesson-renames.js";
 
 export const SYNC_KEYS = ["tb-learn-v1", "tb-course-completed-v1", "tb-quiz-v1", "tb-concept-progress-v1"];
 
@@ -41,7 +42,11 @@ export function mergeKey(key, a, b) {
 // Decide one key. `local`/`server` are parsed values (undefined = missing); `localChanged` = edited here since the
 // last sync; `serverChanged` = another device saved since then.
 export function resolveKey(key, local, server, localChanged, serverChanged) {
-  if (!localChanged) return server === undefined ? local : server;
-  if (!serverChanged || server === undefined) return local;
-  return mergeKey(key, server, local);
+  // Progress saved under a lesson's old slug (before a split or rename) is moved to the new ones.
+  const pick = () => {
+    if (!localChanged) return server === undefined ? local : server;
+    if (!serverChanged || server === undefined) return local;
+    return mergeKey(key, server, local);
+  };
+  return migrateKey(key, pick());
 }

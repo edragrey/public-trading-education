@@ -23,6 +23,13 @@ The reference point is the previous peak, not necessarily your starting balance.
 
 **Hypothetical example.** An account falls from $1,000 to $800: a 20% drawdown. It then needs to gain 25% on $800 to return to $1,000.
 
+## ETF (exchange-traded fund)
+A fund that holds many investments, such as shares in hundreds of companies, and that you buy and sell on an exchange like a single share.
+
+Many ETFs follow an index, so they aim to match the market's return, minus the fund's yearly fee (the expense ratio). Owning many holdings spreads the risk of one company failing, but the fund still falls when the market it tracks falls. Check what it holds, because some ETFs use leverage or complex strategies.
+
+**Hypothetical example.** You buy $1,000 of an ETF that holds 500 companies. If one of them fails, you lose a small part of the $1,000. If the whole market falls 20%, your $1,000 falls about 20% too.
+
 ## Expectancy
 What a strategy makes or loses on average per trade over many trades. It combines how often you win with how much you win or lose each time.
 
