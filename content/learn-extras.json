@@ -1,0 +1,69 @@
+{
+  "_note": "Extras for the daily session and progress map (/learn/). canDo: one plain line per module on the map. tryIt: one optional practical task per module, offered once its lessons are all met. focus: optional goals that bring related lessons forward. Every text needs en and es. See docs/learning-sessions.md.",
+  "canDo": {
+    "start-here": { "en": "Decide whether trading or investing fits you, and how to use this course.", "es": "Decidir si te encaja más operar o invertir, y cómo usar este curso." },
+    "how-markets-work": { "en": "Read a price, a candle and an order, and place a paper trade.", "es": "Leer un precio, una vela y una orden, y hacer una operación en papel." },
+    "trading-math": { "en": "Work out percent changes, R-multiples and what a fee really costs.", "es": "Calcular variaciones en porcentaje, múltiplos de R y lo que cuesta de verdad una comisión." },
+    "survive-first": { "en": "Size a trade from your stop so one loss stays small.", "es": "Calcular el tamaño de una operación a partir de tu stop para que una pérdida siga siendo pequeña." },
+    "how-markets-really-work": { "en": "Explain why a price moved: liquidity, leverage, money flows and the economy.", "es": "Explicar por qué se movió un precio: liquidez, apalancamiento, flujos de dinero y economía." },
+    "read-the-market": { "en": "Describe what a chart is doing and the story behind it.", "es": "Describir qué hace un gráfico y la historia que hay detrás." },
+    "build-a-system": { "en": "Write your entries, exits and profit-taking as rules before you trade.", "es": "Escribir tus entradas, salidas y toma de beneficios como reglas antes de operar." },
+    "the-traders-mind": { "en": "Notice fear, FOMO and tilt, and follow your plan anyway.", "es": "Notar el miedo, el FOMO y el tilt, y seguir tu plan de todos modos." },
+    "going-further": { "en": "Learn from real crises like FTX and Terra, and spot scams and hidden costs.", "es": "Aprender de crisis reales como FTX o Terra, y detectar estafas y costes ocultos." },
+    "finish-line": { "en": "Write your own one-page trading plan.", "es": "Escribir tu propio plan de trading en una página." }
+  },
+  "tryIt": {
+    "how-markets-work": {
+      "en": { "title": "Place one paper trade", "task": "Open a demo account, or use a notebook, and place one pretend trade. Write down the order type you used, the price you got and why you chose that order." },
+      "es": { "title": "Haz una operación en papel", "task": "Abre una cuenta demo, o usa una libreta, y haz una operación de mentira. Anota el tipo de orden que usaste, el precio que obtuviste y por qué elegiste esa orden." }
+    },
+    "trading-math": {
+      "en": { "title": "Turn one trade into R", "task": "Take one trade, real or made up. Write how much you risked, what you got back, and the result in R. Then work it out again after fees." },
+      "es": { "title": "Pasa una operación a R", "task": "Coge una operación, real o inventada. Anota cuánto arriesgaste, cuánto recuperaste y el resultado en R. Después vuelve a calcularlo descontando las comisiones." }
+    },
+    "survive-first": {
+      "en": { "title": "Size one trade from a stop", "task": "Pick an account size and a stop on any chart. Work out the position size that risks 1% of the account. Write the three numbers down: account, money at risk, size." },
+      "es": { "title": "Calcula un tamaño a partir de un stop", "task": "Elige un tamaño de cuenta y un stop en cualquier gráfico. Calcula el tamaño de posición que arriesga el 1 % de la cuenta. Anota los tres números: cuenta, dinero en riesgo y tamaño." }
+    },
+    "how-markets-really-work": {
+      "en": { "title": "Explain one move", "task": "Pick one big price move from this week's news. In three sentences, write the cause, how it reached the price and how the market reacted. Use only what a source says." },
+      "es": { "title": "Explica un movimiento", "task": "Elige un movimiento fuerte de precio de las noticias de esta semana. En tres frases, escribe la causa, cómo llegó al precio y cómo reaccionó el mercado. Usa solo lo que diga una fuente." }
+    },
+    "read-the-market": {
+      "en": { "title": "Describe one chart", "task": "Open any daily chart. Write two sentences: is it trending or moving sideways, and where are the nearest support and resistance? No forecast, only what you see." },
+      "es": { "title": "Describe un gráfico", "task": "Abre cualquier gráfico diario. Escribe dos frases: ¿tiene tendencia o va de lado, y dónde están el soporte y la resistencia más cercanos? Sin predicciones, solo lo que ves." }
+    },
+    "build-a-system": {
+      "en": { "title": "Write two exit rules", "task": "Before your next trade, write one rule for taking profit and one for cutting a loss, one sentence each. Keep them where you'll see them while the trade is open." },
+      "es": { "title": "Escribe dos reglas de salida", "task": "Antes de tu próxima operación, escribe una regla para recoger beneficios y otra para cortar una pérdida, una frase cada una. Tenlas a la vista mientras la operación esté abierta." }
+    },
+    "the-traders-mind": {
+      "en": { "title": "Name what you felt", "task": "After your next trade or paper trade, write one line: what you felt when you entered, what you felt when you exited, and whether you followed your plan." },
+      "es": { "title": "Pon nombre a lo que sentiste", "task": "Después de tu próxima operación, real o en papel, escribe una línea: qué sentiste al entrar, qué sentiste al salir y si seguiste tu plan." }
+    },
+    "going-further": {
+      "en": { "title": "Check your own platform", "task": "Look up the exchange or broker you use: who regulates it, what it charges, and what happens to your money if it fails. Write the three answers down." },
+      "es": { "title": "Revisa tu propia plataforma", "task": "Busca información sobre el exchange o bróker que usas: quién lo regula, cuánto cobra y qué pasa con tu dinero si quiebra. Anota las tres respuestas." }
+    }
+  },
+  "focus": [
+    {
+      "id": "sell-in-profit",
+      "en": { "title": "Selling in profit", "note": "Exits, taking profits, letting winners run and why selling is hard." },
+      "es": { "title": "Vender con beneficio", "note": "Salidas, recoger beneficios, dejar correr las ganancias y por qué cuesta vender." },
+      "lessons": ["risk-and-reward", "exits", "a-plan-for-taking-profits", "trailing-stops-and-letting-winners-run", "protecting-a-big-win", "managing-an-open-trade", "why-selling-is-harder-than-buying", "process-over-outcome"]
+    },
+    {
+      "id": "size-and-risk",
+      "en": { "title": "Sizing and risk", "note": "How much to risk, stops, leverage and losing streaks." },
+      "es": { "title": "Tamaño y riesgo", "note": "Cuánto arriesgar, stops, apalancamiento y rachas de pérdidas." },
+      "lessons": ["how-much-to-risk-on-one-trade", "size-your-trade-from-your-stop", "stop-losses", "leverage-in-plain-words", "what-happens-when-you-get-liquidated", "losing-streaks-and-drawdowns", "daily-loss-limits"]
+    },
+    {
+      "id": "after-a-loss",
+      "en": { "title": "Staying calm after a loss", "note": "Big losses, tilt, FOMO and the choice to do nothing." },
+      "es": { "title": "Mantener la calma tras una pérdida", "note": "Pérdidas grandes, tilt, FOMO y la opción de no hacer nada." },
+      "lessons": ["handling-a-big-loss", "rebuilding-after-a-big-loss", "revenge-trading-and-tilt", "daily-loss-limits", "fomo", "doing-nothing"]
+    }
+  ]
+}

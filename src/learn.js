@@ -1,7 +1,7 @@
 // Daily session + progress map on /learn/. Logic lives in learn-model.js; text in learn-copy.js.
 // Progress is saved in this browser (localStorage) until accounts are switched on.
 import { LEARN } from "./learn-copy.js";
-import { STATE_KEY, cleanState, dayOf, buildSession, answer, finishSession, lessonStats, lessonStatus, weakSpots, weakScenarios, weekSummary, topicMastery } from "./learn-model.js";
+import { STATE_KEY, cleanState, dayOf, buildSession, answer, finishSession, lessonStats, lessonStatus, weakSpots, weakScenarios, weekSummary, topicMastery, needsRefresh, isMet, checkpointOpen, checkpointDone, buildCheck, checkAnswer, markTry, tryState } from "./learn-model.js";
 
 const root = document.querySelector("[data-learn]");
 const band = document.querySelector("[data-learn-band]");
@@ -19,6 +19,8 @@ const ICON = {
 };
 
 let data = null;
+const focusLessons = () => (data?.focus || []).find((f) => f.id === state.focus)?.lessons || [];
+const planFor = (extra) => buildSession({ lessons: data.lessons, scenarios: data.scenarios, state, today: today(), done: doneSet(), extra, modules: data.modules, focusLessons: focusLessons(), tryIt: data.tryIt || {} });
 let state = load();
 const today = () => dayOf();
 
@@ -44,6 +46,12 @@ async function init() {
   renderHub();
   root.querySelector("[data-learn-start]").addEventListener("click", () => runSession(false));
   root.querySelector("[data-learn-again]").addEventListener("click", () => runSession(true));
+  root.querySelector("[data-learn-map]").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-learn-check], [data-learn-checkpoint]");
+    if (!b) return;
+    const m = data.modules.find((x) => x.slug === b.dataset.module);
+    if (m) runModule(m, b.hasAttribute("data-learn-checkpoint") ? "checkpoint" : "check");
+  });
   wireSaveTools();
 }
 
@@ -52,7 +60,7 @@ function renderHub() {
   const done = doneSet();
   const stats = lessonStats(state);
   const day = today();
-  const plan = buildSession({ lessons: data.lessons, scenarios: data.scenarios, state, today: day, done });
+  const plan = planFor(false);
   const finished = Boolean(state.sessions[day]);
 
   const status = root.querySelector("[data-learn-status]");
@@ -60,9 +68,10 @@ function renderHub() {
   status.textContent = finished ? T.doneToday : T.plan;
   status.classList.toggle("is-done", finished);
   list.innerHTML = finished ? "" : [
-    plan.idea ? `<li>${esc(T.planIdea(plan.idea.title))}</li>` : `<li>${esc(T.allMet)}</li>`,
-    `<li>${esc(T.planReviews(plan.reviews.length))}</li>`,
+    plan.idea ? `<li>${esc(T.planIdea(plan.idea.title))}${plan.fromFocus ? ` <span class="pill neutral">${esc(T.focusTag)}</span>` : ""}</li>` : `<li>${esc(T.allMet)}</li>`,
+    `<li>${esc(T.planReviews(plan.reviews.length))}${plan.reviews.some((c) => c.lesson.checkpoint) ? `<br><span class="fine">${esc(T.planCheckpoint)}</span>` : ""}</li>`,
     plan.scenario ? `<li>${esc(T.planCase(plan.scenario.title))}</li>` : "",
+    plan.tryTask ? `<li>${esc(T.planTry(plan.tryTask.title))}</li>` : "",
   ].join("");
   list.hidden = finished;
   root.querySelector("[data-learn-start]").hidden = finished;
@@ -75,6 +84,17 @@ function renderHub() {
   const goalSel = root.querySelector("[data-learn-goal]");
   goalSel.value = String(state.goal);
   goalSel.onchange = () => { state.goal = Number(goalSel.value); save(state); renderHub(); };
+
+  // Focus
+  const focusSel = root.querySelector("[data-learn-focus]");
+  if (focusSel) {
+    focusSel.value = state.focus || "";
+    const fl = focusLessons();
+    const left = fl.filter((slug) => !isMet(slug, state, stats, done)).length;
+    const f = (data.focus || []).find((x) => x.id === state.focus);
+    root.querySelector("[data-learn-focus-note]").textContent = f ? `${f.note} ${T.focusLeft(left)}` : "";
+    focusSel.onchange = () => { state.focus = focusSel.value; save(state); renderHub(); };
+  }
 
   // Topics
   const topics = topicMastery(data.modules, data.lessons, state, stats, done);
@@ -90,28 +110,51 @@ function renderHub() {
     : `<li class="muted">${esc(T.weakNone)}</li>`;
 
   // Map
-  const counts = { new: 0, progress: 0, mastered: 0 };
+  const counts = { new: 0, progress: 0, mastered: 0, refresh: 0 };
   root.querySelector("[data-learn-map]").innerHTML = data.stages.map((st) => `<div class="map-stage"><h3>${esc(st.title)}</h3>${st.modules.map((slug) => {
     const m = data.modules.find((x) => x.slug === slug);
     if (!m) return "";
     const ls = data.lessons.filter((l) => l.module === slug);
-    return `<div class="map-module"><p class="map-mod-title">${esc(m.title)}</p><ol class="map-tiles">${ls.map((l, i) => {
-      const s = lessonStatus(l.slug, state, stats, done);
+    const unmet = ls.filter((l) => l.cards.length && !isMet(l.slug, state, stats, done)).length;
+    const open = checkpointOpen(m, data.lessons, state, stats, done);
+    const passed = checkpointDone(m, state);
+    const tried = data.tryIt?.[slug] && tryState(slug, state)?.done;
+    const marks = [passed ? `<span class="map-mark">${ICON.check} ${esc(T.checked)}</span>` : "", tried ? `<span class="map-mark">${ICON.check} ${esc(T.tried)}</span>` : ""].join("");
+    const action = unmet ? `<button type="button" class="text-button" data-learn-check data-module="${esc(slug)}" title="${esc(T.checkBtnNote)}">${esc(T.checkBtn)}</button>`
+      : open && !passed ? `<button type="button" class="text-button" data-learn-checkpoint data-module="${esc(slug)}">${esc(T.checkpointBtn)}</button>` : "";
+    return `<div class="map-module"><div class="map-mod-info"><p class="map-mod-title">${esc(m.title)}</p>
+${m.canDo ? `<p class="map-cando"><span>${esc(T.canDoLead)}</span> ${esc(m.canDo)}</p>` : ""}${marks ? `<p class="map-marks">${marks}</p>` : ""}</div><div class="map-mod-body"><ol class="map-tiles">${ls.map((l, i) => {
+      let s = lessonStatus(l.slug, state, stats, done);
+      if (s === "mastered" && needsRefresh(l, state, stats, day, done)) s = "refresh";
       counts[s]++;
-      return `<li><a class="tile is-${s}" href="${esc(l.url)}" title="${esc(`${i + 1}. ${l.title} · ${T.status[s]}`)}" aria-label="${esc(`${l.title}: ${T.status[s]}`)}">${s === "mastered" ? ICON.check : `<span>${i + 1}</span>`}</a></li>`;
-    }).join("")}</ol></div>`;
+      return `<li><a class="tile is-${s}" href="${esc(l.url)}" title="${esc(`${i + 1}. ${l.title} · ${T.status[s]}`)}" aria-label="${esc(`${l.title}: ${T.status[s]}`)}">${s === "mastered" || s === "refresh" ? ICON.check : `<span>${i + 1}</span>`}</a></li>`;
+    }).join("")}</ol>${action ? `<p class="map-action">${action}</p>` : ""}</div></div>`;
   }).join("")}</div>`).join("");
-  root.querySelector("[data-learn-legend]").innerHTML = `<li><span class="tile is-new" aria-hidden="true"></span>${esc(T.legendNew)} · ${counts.new}</li><li><span class="tile is-progress" aria-hidden="true"></span>${esc(T.legendProgress)} · ${counts.progress}</li><li><span class="tile is-mastered" aria-hidden="true">${ICON.check}</span>${esc(T.legendMastered)} · ${counts.mastered}</li>`;
+  root.querySelector("[data-learn-legend]").innerHTML = `<li><span class="tile is-new" aria-hidden="true"></span>${esc(T.legendNew)} · ${counts.new}</li><li><span class="tile is-progress" aria-hidden="true"></span>${esc(T.legendProgress)} · ${counts.progress}</li><li><span class="tile is-mastered" aria-hidden="true">${ICON.check}</span>${esc(T.legendMastered)} · ${counts.mastered}</li>${counts.refresh ? `<li><span class="tile is-refresh" aria-hidden="true">${ICON.check}</span>${esc(T.legendRefresh)} · ${counts.refresh}</li><li class="legend-note fine">${esc(T.refreshNote)}</li>` : ""}`;
 }
 
 // ---------- Session ----------
 function runSession(extra) {
-  const day = today();
-  const plan = buildSession({ lessons: data.lessons, scenarios: data.scenarios, state, today: day, done: doneSet(), extra });
+  const plan = planFor(extra);
   const steps = [];
-  if (plan.idea) steps.push({ kind: "idea", lesson: plan.idea });
+  if (plan.idea) steps.push({ kind: "idea", lesson: plan.idea, focus: plan.fromFocus });
   for (const c of plan.reviews) steps.push({ kind: c.type, card: c });
   if (plan.scenario) steps.push({ kind: "scenario", s: plan.scenario });
+  if (plan.tryTask) steps.push({ kind: "try", t: plan.tryTask });
+  runSteps(steps, extra ? "extra" : "daily");
+}
+
+// "Check what I know" (questions from lessons you haven't met) or a module checkpoint (its quiz questions).
+function runModule(m, mode) {
+  const cards = mode === "check" ? buildCheck(m, data.lessons, state, doneSet())
+    : (m.quiz || []).map((c) => ({ ...c, lesson: { slug: "q:" + m.slug, title: m.title, url: m.url, checkpoint: true } }));
+  if (!cards.length) return;
+  runSteps(cards.map((c) => ({ kind: c.type, card: c })), mode, m);
+}
+
+function runSteps(steps, mode, mod = null) {
+  const day = today();
+  const extra = mode !== "daily";
   let i = 0, right = 0, asked = 0;
 
   const box = root.querySelector("[data-learn-session]");
@@ -120,7 +163,14 @@ function runSession(extra) {
   const head = document.querySelector(".page-head");
   hub.hidden = true; todayBox.hidden = true; box.hidden = false; if (head) head.hidden = true;
 
-  const record = (id, ok) => { answer(state, id, ok, day); asked++; if (ok) right++; save(state); };
+  const record = (id, ok) => {
+    const st = steps[i];
+    if (mode === "check" && st.card) checkAnswer(state, st.card, ok, day); else answer(state, id, ok, day);
+    asked++; if (ok) right++; save(state);
+  };
+  const eyebrowFor = (c) => (mode === "check" ? `${esc(T.checkEyebrow)} · ${esc(T.fromLesson)} <a href="${esc(c.lesson.url)}">${esc(c.lesson.title)}</a>`
+    : c.lesson.checkpoint ? `${esc(T.checkpointEyebrow)} · <a href="${esc(c.lesson.url)}">${esc(c.lesson.title)}</a>`
+    : `${esc(T.review)} · ${esc(T.fromLesson)} <a href="${esc(c.lesson.url)}">${esc(c.lesson.title)}</a>`);
   const frame = (inner) => {
     box.innerHTML = `<div class="sess-top"><span class="sess-count" aria-live="polite">${esc(T.stepOf(Math.min(i + 1, steps.length), steps.length))}</span><button type="button" class="text-button" data-sess-close>${esc(T.close)}</button></div>
 <div class="walk-bar" aria-hidden="true"><span style="width:${(Math.min(i + 1, steps.length) / Math.max(steps.length, 1)) * 100}%"></span></div>
@@ -156,7 +206,7 @@ function runSession(extra) {
     const st = steps[i];
     if (st.kind === "idea") {
       const l = st.lesson;
-      frame(`<p class="eyebrow">${esc(T.newIdea)} · ${esc(l.moduleTitle)}</p><h2>${esc(l.title)}</h2>
+      frame(`<p class="eyebrow">${esc(T.newIdea)} · ${esc(l.moduleTitle)}${st.focus ? ` · ${esc(T.focusTag)}` : ""}</p><h2>${esc(l.title)}</h2>
 ${l.summary ? `<p class="lead">${esc(l.summary)}</p>` : ""}
 ${l.key ? `<div class="key-idea">${ICON.check}<p><strong>${esc(T.keyIdea)}:</strong> ${l.key}</p></div>` : ""}
 <ul class="sess-links"><li><a href="${esc(l.url)}">${esc(T.readFull(l.mins))} ${ICON.arrow}</a></li>${l.guided ? `<li><a href="${esc(l.guided)}">${esc(T.guided)} ${ICON.arrow}</a></li>` : ""}</ul>
@@ -167,7 +217,7 @@ ${l.key ? `<div class="key-idea">${ICON.check}<p><strong>${esc(T.keyIdea)}:</str
     }
     if (st.kind === "recall") {
       const c = st.card;
-      frame(`<p class="eyebrow">${esc(T.review)} · ${esc(T.fromLesson)} <a href="${esc(c.lesson.url)}">${esc(c.lesson.title)}</a></p>
+      frame(`<p class="eyebrow">${eyebrowFor(c)}</p>
 ${c.constructed ? `<p class="pill-row"><span class="pill neutral" title="${esc(T.constructedTip)}">${esc(T.constructed)}</span></p>` : ""}
 <h2 class="sess-q">${c.q}</h2><p class="fine">${esc(T.think)}</p>
 <p class="sess-actions"><button type="button" class="btn ghost" data-sess-show>${esc(T.show)}</button></p>
@@ -180,10 +230,19 @@ ${c.constructed ? `<p class="pill-row"><span class="pill neutral" title="${esc(T
     if (st.kind === "mc") {
       const c = st.card;
       const mc = mcBlock(c.opts, c.ans, c.why, c.id);
-      frame(`<p class="eyebrow">${esc(T.review)} · ${esc(T.fromLesson)} <a href="${esc(c.lesson.url)}">${esc(c.lesson.title)}</a></p>
+      frame(`<p class="eyebrow">${eyebrowFor(c)}</p>
 ${c.constructed ? `<p class="pill-row"><span class="pill neutral" title="${esc(T.constructedTip)}">${esc(T.constructed)}</span></p>` : ""}
 <h2 class="sess-q">${c.q}</h2>${mc.html}`);
       mc.wire();
+      return;
+    }
+    if (st.kind === "try") {
+      const t = st.t;
+      frame(`<p class="eyebrow">${esc(T.tryEyebrow)} · ${esc(t.module.title)}</p><h2>${esc(t.title)}</h2>
+<p class="lead">${esc(t.task)}</p><p class="fine">${esc(T.tryNote)}</p>
+<p class="sess-actions two"><button type="button" class="btn" data-try-done>${ICON.check} ${esc(T.tryDone)}</button><button type="button" class="btn ghost" data-try-later>${esc(T.tryLater)}</button></p><p class="fine">${esc(T.tryLaterNote)}</p>`);
+      box.querySelector("[data-try-done]").onclick = () => { markTry(state, t.module.slug, true, day); save(state); i++; show(); };
+      box.querySelector("[data-try-later]").onclick = () => { markTry(state, t.module.slug, false, day); save(state); i++; show(); };
       return;
     }
     if (st.kind === "scenario") {
@@ -203,7 +262,10 @@ ${s.constructedNote ? `<p class="pill-row"><span class="pill neutral">${esc(T.co
   function finish() {
     if (!extra || !state.sessions[day]) finishSession(state, day);
     save(state);
-    frame(`<p class="eyebrow">${esc(T.eyebrow)}</p><h2>${esc(T.finished)}</h2><p class="lead">${esc(T.score(right, asked))}</p><p>${esc(T.finishedNote)}</p>
+    const title = mode === "check" ? T.checkFinished : mode === "checkpoint" ? (mod?.checkTitle || T.checkpointEyebrow) : T.finished;
+    const lead = mode === "check" ? T.checkScore(right, asked) : T.score(right, asked);
+    const note = mode === "check" ? T.checkNote : mode === "checkpoint" ? T.checkpointNote : T.finishedNote;
+    frame(`<p class="eyebrow">${esc(T.eyebrow)}</p><h2>${esc(title)}</h2><p class="lead">${esc(lead)}</p><p>${esc(note)}</p>
 <p class="sess-actions"><button type="button" class="btn" data-sess-map>${esc(T.seeMap)} ${ICON.arrow}</button></p>`);
     box.querySelector(".sess-count").textContent = ""; box.querySelector("[data-sess-close]").hidden = true;
     box.querySelector("[data-sess-map]").onclick = close;

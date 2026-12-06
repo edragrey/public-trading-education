@@ -599,7 +599,7 @@ button.btn { font-family: var(--sans); cursor: pointer; }
 .map-legend .tile { width: 20px; height: 20px; border-radius: 6px; }
 .map-stage h3 { margin: 18px 0 8px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .map-stage:first-child h3 { margin-top: 0; }
-.map-module { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 6px 16px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.map-module { display: grid; grid-template-columns: minmax(170px, 250px) 1fr; gap: 6px 16px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
 .map-mod-title { margin: 0; font-size: .95rem; font-weight: 600; }
 @media (max-width: 620px) { .map-module { grid-template-columns: 1fr; } }
 .map-tiles { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
@@ -607,6 +607,17 @@ button.btn { font-family: var(--sans); cursor: pointer; }
 a.tile:hover { border-color: var(--accent); color: var(--ink); }
 .tile.is-progress { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--accent); }
 .tile.is-mastered { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Mastered but due for practice: lighter, never demoted. */
+.tile.is-refresh { background: color-mix(in srgb, var(--accent) 38%, var(--bg)); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); border-style: dashed; color: var(--accent-ink); }
+.map-mod-info { align-self: start; padding-top: 4px; }
+.map-cando { margin: 4px 0 0; font-size: .84rem; line-height: 1.4; color: var(--muted); }
+.map-cando span { font-weight: 600; color: var(--ink); }
+.map-marks { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.map-mark { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 9px 2px 7px; border-radius: 999px; }
+.map-action { margin: 8px 0 0; }
+.map-action .text-button { padding: 4px 0; color: var(--accent); font-size: .86rem; }
+.map-legend .legend-note { flex-basis: 100%; margin: 0; }
+.learn-focus select { max-width: 100%; }
 .learn-save { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--radius); background: var(--bg-2); color: var(--muted); font-size: .92rem; }
 .learn-save p { margin: 0 0 6px; }
 .learn-save-tools { display: flex; flex-wrap: wrap; gap: 6px 18px; }
