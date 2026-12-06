@@ -127,7 +127,7 @@ ${m.canDo ? `<p class="map-cando"><span>${esc(T.canDoLead)}</span> ${esc(m.canDo
       let s = lessonStatus(l.slug, state, stats, done);
       if (s === "mastered" && needsRefresh(l, state, stats, day, done)) s = "refresh";
       counts[s]++;
-      return `<li><a class="tile is-${s}" href="${esc(l.url)}" title="${esc(`${i + 1}. ${l.title} · ${T.status[s]}`)}" aria-label="${esc(`${l.title}: ${T.status[s]}`)}">${s === "mastered" || s === "refresh" ? ICON.check : `<span>${i + 1}</span>`}</a></li>`;
+      return `<li><a class="tile is-${s}" href="${esc(l.url)}" title="${esc(`${i + 1}. ${l.title} · ${s === "refresh" ? T.statusRefresh : T.status[s]}`)}" aria-label="${esc(`${l.title}: ${s === "refresh" ? T.statusRefresh : T.status[s]}`)}">${s === "mastered" || s === "refresh" ? ICON.check : `<span>${i + 1}</span>`}</a></li>`;
     }).join("")}</ol>${action ? `<p class="map-action">${action}</p>` : ""}</div></div>`;
   }).join("")}</div>`).join("");
   root.querySelector("[data-learn-legend]").innerHTML = `<li><span class="tile is-new" aria-hidden="true"></span>${esc(T.legendNew)} · ${counts.new}</li><li><span class="tile is-progress" aria-hidden="true"></span>${esc(T.legendProgress)} · ${counts.progress}</li><li><span class="tile is-mastered" aria-hidden="true">${ICON.check}</span>${esc(T.legendMastered)} · ${counts.mastered}</li>${counts.refresh ? `<li><span class="tile is-refresh" aria-hidden="true">${ICON.check}</span>${esc(T.legendRefresh)} · ${counts.refresh}</li><li class="legend-note fine">${esc(T.refreshNote)}</li>` : ""}`;
