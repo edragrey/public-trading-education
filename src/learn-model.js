@@ -3,7 +3,9 @@
 //
 // Ideas:
 // - A card is one question. Its id is "<lesson-slug>#c<n>" (Check yourself) or "<lesson-slug>#m<n>" (quick check).
-//   Scenario ids are "s:<scenario-id>".
+//   Scenario ids are "s:<scenario-id>". Module checkpoint questions are "q:<module>#<n>".
+// - "Try it" tasks are log entries only: [day, "t:<module>", 1 = done | 0 = not now]. Ids with a prefix ("x:") never
+//   count toward a lesson. Everything is derived from intro/cards/log, so a merged copy from another device keeps it.
 // - Spacing: a right answer moves a card up one box and pushes it further out; a wrong one sends it back to box 0.
 // - Mastery comes only from answers: a lesson is mastered after right answers on at least two different days,
 //   with the most recent answer right. Opening or ticking a lesson only makes it "in progress".
@@ -13,14 +15,18 @@ export const INTERVALS = [1, 2, 4, 8, 16, 32]; // days until a card comes back, 
 export const REVIEWS_PER_SESSION = 4;
 export const DEFAULT_GOAL = 4; // sessions a week; soft, the learner can change it
 export const LOG_LIMIT = 4000;
+export const REFRESH_AFTER = 3; // a mastered lesson whose card is this many days overdue shows "needs a refresh"
+export const CHECK_MAX = 10; // questions in one "Check what I know" round
+export const TRY_AGAIN_DAYS = 7; // a skipped "Try it" comes back after this many days
 
-export const emptyState = () => ({ v: 1, goal: DEFAULT_GOAL, intro: {}, cards: {}, log: [], sessions: {} });
+export const emptyState = () => ({ v: 1, goal: DEFAULT_GOAL, focus: "", intro: {}, cards: {}, log: [], sessions: {} });
 
 export function cleanState(raw) {
   const s = emptyState();
   if (!raw || typeof raw !== "object") return s;
   const goal = Number(raw.goal);
   if (Number.isInteger(goal) && goal >= 1 && goal <= 7) s.goal = goal;
+  if (typeof raw.focus === "string" && /^[a-z0-9-]{1,40}$/.test(raw.focus)) s.focus = raw.focus;
   const isDay = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
   for (const [k, d] of Object.entries(raw.intro || {})) if (isDay(d)) s.intro[k] = d;
   for (const [k, c] of Object.entries(raw.cards || {})) {
@@ -41,7 +47,8 @@ export const weekDays = (day) => { // Monday to Sunday of the week that holds `d
   return Array.from({ length: 7 }, (_, i) => addDays(day, i - back));
 };
 
-export const lessonOfCard = (id) => (id.startsWith("s:") ? null : id.split("#")[0]);
+export const lessonOfCard = (id) => (/^[a-z]:/.test(id) ? null : id.split("#")[0]);
+export const moduleOfCard = (id) => (id.startsWith("q:") ? id.slice(2).split("#")[0] : null);
 
 export function answer(state, id, right, today) {
   const prev = state.cards[id] || { box: 0 };
@@ -73,6 +80,66 @@ export function lessonStatus(slug, state, stats, done = new Set()) {
   return "new";
 }
 
+// A mastered lesson whose questions are well overdue: shown lighter on the map, never demoted. One right answer
+// pushes the card out again and the mark goes away.
+export function needsRefresh(lesson, state, stats, today, done = new Set()) {
+  if (lessonStatus(lesson.slug, state, stats, done) !== "mastered") return false;
+  const limit = addDays(today, -REFRESH_AFTER);
+  return lesson.cards.some((c) => state.cards[c.id] && state.cards[c.id].due < limit);
+}
+
+// A lesson is "met" once introduced, ticked, or answered.
+export const isMet = (slug, state, stats, done = new Set()) => Boolean(state.intro[slug] || done.has(slug) || stats[slug]);
+
+// Module checkpoint: its questions join the review pool once every lesson with questions in the module is met.
+// "Checked" = every checkpoint question answered right at least once (no score is kept).
+export function checkpointOpen(module, lessons, state, stats, done = new Set()) {
+  const ls = lessons.filter((l) => l.module === module.slug && l.cards.length);
+  return Boolean(module.quiz?.length) && ls.length > 0 && ls.every((l) => isMet(l.slug, state, stats, done));
+}
+export function checkpointDone(module, state) {
+  if (!module.quiz?.length) return false;
+  const right = new Set(state.log.filter((e) => e[2] === 1 && e[1].startsWith("q:" + module.slug + "#")).map((e) => e[1]));
+  return module.quiz.every((c) => right.has(c.id));
+}
+
+// "Check what I know": one question for each not-yet-met lesson of a module (quick-check first), at most CHECK_MAX.
+export function buildCheck(module, lessons, state, done = new Set()) {
+  const stats = lessonStats(state);
+  return lessons.filter((l) => l.module === module.slug && l.cards.length && !isMet(l.slug, state, stats, done))
+    .slice(0, CHECK_MAX)
+    .map((l) => ({ ...(l.cards.find((c) => c.type === "mc") || l.cards[0]), lesson: l }));
+}
+// A right answer in "Check what I know" counts as meeting the lesson: it joins the reviews instead of coming up new.
+export function checkAnswer(state, card, right, today) {
+  answer(state, card.id, right, today);
+  if (right && card.lesson && !state.intro[card.lesson.slug]) state.intro[card.lesson.slug] = today;
+  return state;
+}
+
+// "Try it": one optional practical task per module, offered once all its lessons are met.
+export function tryState(module, state) {
+  let last = null;
+  for (const e of state.log) if (e[1] === "t:" + module) last = e;
+  return last ? { done: last[2] === 1, day: last[0] } : null;
+}
+export function markTry(state, module, done, today) {
+  state.log.push([today, "t:" + module, done ? 1 : 0]);
+  if (state.log.length > LOG_LIMIT) state.log.splice(0, state.log.length - LOG_LIMIT);
+  return state;
+}
+export function nextTry(modules, lessons, tryIt, state, stats, today, done = new Set()) {
+  for (const m of modules) {
+    if (!tryIt[m.slug]) continue;
+    const ls = lessons.filter((l) => l.module === m.slug);
+    if (!ls.length || !ls.every((l) => isMet(l.slug, state, stats, done))) continue;
+    const t = tryState(m.slug, state);
+    if (t && (t.done || t.day > addDays(today, -TRY_AGAIN_DAYS))) continue;
+    return { module: m, ...tryIt[m.slug] };
+  }
+  return null;
+}
+
 // Lessons whose questions you're getting wrong: last answer wrong, or more wrong than right.
 export function weakSpots(state, stats, lessons, limit = 6) {
   const bySlug = Object.fromEntries(lessons.map((l) => [l.slug, l]));
@@ -90,14 +157,20 @@ export function weakScenarios(state, scenarios) {
 }
 
 // The next lesson to introduce: first lesson in course order not ticked, not introduced and not mastered.
-export function nextLesson(lessons, state, stats, done = new Set()) {
-  return lessons.find((l) => !done.has(l.slug) && !state.intro[l.slug] && lessonStatus(l.slug, state, stats, done) !== "mastered") || null;
+// With a focus chosen, the focus lessons come first (in the focus's order); the course order is unchanged after that.
+export function nextLesson(lessons, state, stats, done = new Set(), focusLessons = []) {
+  const open = (l) => l && !done.has(l.slug) && !state.intro[l.slug] && lessonStatus(l.slug, state, stats, done) !== "mastered";
+  const bySlug = Object.fromEntries(lessons.map((l) => [l.slug, l]));
+  for (const slug of focusLessons) if (open(bySlug[slug])) return bySlug[slug];
+  return lessons.find(open) || null;
 }
 
 // Build today's session. Returns { idea, reviews, scenario }.
-export function buildSession({ lessons, scenarios, state, today, done = new Set(), extra = false }) {
+// Never more than REVIEWS_PER_SESSION reviews, however many are due after a break: the rest wait quietly, and the
+// page never shows how many are waiting. Last answer wrong comes first, then the longest overdue.
+export function buildSession({ lessons, scenarios, state, today, done = new Set(), extra = false, modules = [], focusLessons = [], tryIt = {} }) {
   const stats = lessonStats(state);
-  const idea = extra ? null : nextLesson(lessons, state, stats, done);
+  const idea = extra ? null : nextLesson(lessons, state, stats, done, focusLessons);
   const ideaIndex = idea ? lessons.indexOf(idea) : lessons.length;
 
   // Lessons you have met: introduced before today, ticked as done, or earlier in the course than today's new idea
@@ -106,17 +179,29 @@ export function buildSession({ lessons, scenarios, state, today, done = new Set(
   const metSet = new Set(met.map((l) => l.slug));
   const order = Object.fromEntries(lessons.map((l, i) => [l.slug, i]));
 
+  // Module checkpoints that are open join the pool as one more "lesson" each, placed after the module's lessons.
+  const groups = met.map((l) => ({ l, cards: l.cards }));
+  for (const m of modules) {
+    if (!checkpointOpen(m, lessons, state, stats, done)) continue;
+    const key = "q:" + m.slug;
+    const lastIdx = Math.max(...lessons.map((l, i) => (l.module === m.slug ? i : -1)));
+    order[key] = lastIdx + 0.5;
+    groups.push({ l: { slug: key, title: m.title, url: m.url, module: m.slug, checkpoint: true }, cards: m.quiz });
+  }
+
   const seenDue = [];
   const unseen = [];
-  for (const l of met) {
-    for (const c of l.cards) {
+  for (const { l, cards } of groups) {
+    for (const c of cards) {
       const st = state.cards[c.id];
       if (st) { if (st.due <= today || extra) seenDue.push({ c, l, st }); }
       else unseen.push({ c, l });
     }
   }
-  // Overdue and weak first, then oldest due.
-  seenDue.sort((a, b) => a.st.due.localeCompare(b.st.due) || a.st.box - b.st.box || order[a.l.slug] - order[b.l.slug]);
+  const lastWrong = {};
+  for (const [, id, r] of state.log) lastWrong[id] = r === 0;
+  // Last answer wrong first, then oldest due, then lower box.
+  seenDue.sort((a, b) => (lastWrong[b.c.id] ? 1 : 0) - (lastWrong[a.c.id] ? 1 : 0) || a.st.due.localeCompare(b.st.due) || a.st.box - b.st.box || order[a.l.slug] - order[b.l.slug]);
   // Unseen: spread across lessons (first unseen card of each lesson, in course order), then the rest.
   const firsts = [];
   const rest = [];
@@ -126,12 +211,15 @@ export function buildSession({ lessons, scenarios, state, today, done = new Set(
 
   const reviews = [];
   const usedLessons = new Set();
+  let checkpoints = 0;
   for (const pass of [0, 1]) {
     for (const p of pool) {
       if (reviews.length >= REVIEWS_PER_SESSION) break;
       if (reviews.some((r) => r.c.id === p.c.id)) continue;
       if (pass === 0 && usedLessons.has(p.l.slug)) continue; // one card per lesson on the first pass
+      if (p.l.checkpoint && checkpoints >= 1) continue; // at most one checkpoint question a day
       reviews.push(p); usedLessons.add(p.l.slug);
+      if (p.l.checkpoint) checkpoints++;
     }
   }
 
@@ -146,7 +234,9 @@ export function buildSession({ lessons, scenarios, state, today, done = new Set(
   const pickDaily = (arr) => arr.length ? arr[(Number(today.replace(/-/g, "")) + (extra ? 1 : 0)) % arr.length] : null;
   const scenario = dueWrong[0] || pickDaily(unseenLinked) || pickDaily(unseenAny) || soonest[0] || null;
 
-  return { idea, ideaIndex, reviews: reviews.map(({ c, l }) => ({ ...c, lesson: l })), scenario };
+  const tryTask = extra ? null : nextTry(modules, lessons, tryIt, state, stats, today, done);
+  const fromFocus = Boolean(idea && focusLessons.includes(idea.slug));
+  return { idea, ideaIndex, fromFocus, reviews: reviews.map(({ c, l }) => ({ ...c, lesson: l })), scenario, tryTask };
 }
 
 export function finishSession(state, today) {

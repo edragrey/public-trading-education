@@ -13,6 +13,7 @@ import { CONCEPT_COPY } from "./src/concept-copy.js";
 import { LEARN } from "./src/learn-copy.js";
 import { renderVisuals } from "./lib/visuals.js";
 const SCENARIOS = JSON.parse(fs.readFileSync(new URL("./content/scenarios.json", import.meta.url), "utf8")).scenarios;
+const LEARN_EXTRAS = JSON.parse(fs.readFileSync(new URL("./content/learn-extras.json", import.meta.url), "utf8"));
 // Accounts are on only when every env var is set in Vercel (see docs/accounts.md). Changing them needs a redeploy.
 const OWNER_GATE = ownerGateOn(process.env); // whole site private to the owner (see docs/owner-gate.md)
 const ACCOUNTS = !OWNER_GATE && accountsEnabled(process.env);
@@ -501,9 +502,31 @@ ${learnBand()}
         lessons: x.lessons.map((slug) => { const l = lessonBySlug(slug); if (!l) throw new Error(`Scenario ${x.id}: unknown lesson ${slug}`); return { slug, title: l.meta.title, url: P + l.url }; }),
       };
     });
+    // Module checkpoint: the questions of the module quiz page ("## 1. Question?" + one quiz block each).
+    const quizOf = (m) => {
+      const qz = lessons.find((l) => l.module === m.slug && l.meta.kind === "quiz" && l.slug === "module-quiz");
+      if (!qz) return [];
+      return qz.body.split(/^##\s+/m).slice(1).map((part, n) => {
+        const html = marked.parse(part.slice(part.indexOf("\n") + 1));
+        const qm = html.match(/<div class="quiz" data-answer="([a-z])">([\s\S]*?)<\/div>/);
+        if (!qm) return null;
+        const opts = [...qm[2].matchAll(/<button[^>]*data-opt="([a-z])"[^>]*>([\s\S]*?)<\/button>/g)];
+        const ans = opts.findIndex((o) => o[1] === qm[1]);
+        const why = (qm[2].match(/<p class="quiz-why"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "";
+        const q = part.split("\n")[0].replace(/^\d+\.\s*/, "").trim();
+        if (opts.length < 2 || ans < 0 || !q) return null;
+        return { id: `q:${m.slug}#${n}`, type: "mc", q: marked.parseInline(q), opts: opts.map((o) => o[2].trim()), ans, why: why.trim(), constructed: NUMBERS.test(q + opts.map((o) => o[2]).join(" ")) };
+      }).filter(Boolean);
+    };
+    const pick = (x) => (x ? x[L.code] || x.en : "");
+    const known = new Set(learnLessons.map((l) => l.slug));
+    for (const f of LEARN_EXTRAS.focus) for (const slug of f.lessons) if (!known.has(slug)) throw new Error(`learn-extras focus ${f.id}: unknown lesson ${slug}`);
+    for (const k of [...Object.keys(LEARN_EXTRAS.canDo), ...Object.keys(LEARN_EXTRAS.tryIt)]) if (!modOf(k)) throw new Error(`learn-extras: unknown module ${k}`);
     const learnData = {
       lessons: learnLessons,
-      modules: mods.map((m) => ({ slug: m.slug, title: m.title, url: `${P}/course/#${m.slug}` })),
+      modules: mods.map((m) => ({ slug: m.slug, title: m.title, url: `${P}/course/#${m.slug}`, canDo: pick(LEARN_EXTRAS.canDo[m.slug]), checkTitle: LC.checkpointOf(m.title), quiz: quizOf(m) })),
+      focus: LEARN_EXTRAS.focus.map((f) => ({ id: f.id, title: pick(f).title, note: pick(f).note, lessons: f.lessons })),
+      tryIt: Object.fromEntries(Object.entries(LEARN_EXTRAS.tryIt).map(([k, v]) => [k, pick(v)])),
       stages: stages.map((st) => ({ title: st.title, modules: st.modules })),
       scenarios: scen,
     };
@@ -523,6 +546,8 @@ ${learnBand()}
     <section class="learn-box"><h2>${esc(LC.week)}</h2><div data-learn-week></div>
       <label class="learn-goal">${esc(LC.goal)} <select data-learn-goal>${goalOpts}</select></label><p class="fine">${esc(LC.goalNote)}</p></section>
     <section class="learn-box"><h2>${esc(LC.weak)}</h2><p class="fine">${esc(LC.weakNote)}</p><ul class="learn-weak" data-learn-weak></ul></section>
+    <section class="learn-box wide learn-focus"><h2>${esc(LC.focus)}</h2><p class="fine">${esc(LC.focusNote)}</p>
+      <label class="learn-goal">${esc(LC.focusLabel)} <select data-learn-focus><option value="">${esc(LC.focusNone)}</option>${LEARN_EXTRAS.focus.map((f) => `<option value="${esc(f.id)}">${esc((f[L.code] || f.en).title)}</option>`).join("")}</select></label><p class="fine" data-learn-focus-note></p></section>
     <section class="learn-box wide"><h2>${esc(LC.topics)}</h2><p class="fine">${esc(LC.topicsNote)}</p><ul class="learn-topics" data-learn-topics></ul></section>
     <section class="learn-box wide" id="map"><h2>${esc(LC.map)}</h2><p class="fine">${esc(LC.mapNote)}</p><ul class="map-legend" data-learn-legend></ul><div class="learn-map" data-learn-map></div></section>
     <section class="learn-save wide">${icon("info", "icon sm")}<div><p>${esc(OWNER_GATE ? LC.savedOwner : LC.saved)}</p>
