@@ -66,3 +66,14 @@
 }
 @media (min-width: 600px) { .vh-nav { margin-left: auto; } }
 @media (max-width: 420px) { .vh-nav a { padding: 7px 9px; font-size: .9rem; } }
+
+/* "Desk" item: a chevron and a menu listing the Desk pages (shown when the item is clicked). */
+.vh-nav a svg { display: inline-block; width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px; }
+.vh-drop { position: absolute; left: 0; right: 0; top: 100%; pointer-events: none; }
+.vh-drop[hidden] { display: none; }
+.vh-drop-in { max-width: 72rem; margin: 0 auto; padding: 0 16px; display: flex; justify-content: flex-end; }
+@media (min-width: 720px) { .vh-drop-in { padding-left: 28px; padding-right: 28px; } }
+.vh-menu { pointer-events: auto; margin-top: 4px; width: 224px; padding: 6px; background: var(--vh-surface); border: 1px solid var(--vh-line); border-radius: 16px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .35); }
+.vh-menu a { display: block; padding: 8px 12px; border-radius: 12px; color: var(--vh-ink); font-size: .95rem; font-weight: 500; line-height: 1.65; }
+.vh-menu a:hover { background: var(--vh-bg2); color: var(--vh-ink); }
+.vh-menu a[aria-current="page"] { background: var(--vh-accent-soft); color: var(--vh-accent); }
