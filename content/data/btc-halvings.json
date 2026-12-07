@@ -1,0 +1,29 @@
+{
+ "meta": {
+  "title": "Bitcoin block subsidy (new coins paid per block) and the halving dates",
+  "columns": ["date (UTC)", "new bitcoin per block", "block height"],
+  "sources": [
+   {
+    "name": "mempool.space",
+    "detail": "timestamps of blocks 210,000 (28 Nov 2012 15:24), 420,000 (9 Jul 2016 16:46), 630,000 (11 May 2020 19:23) and 840,000 (20 Apr 2024 00:09)",
+    "url": "https://mempool.space/api/v1/blocks/840000"
+   },
+   {
+    "name": "Coin Metrics",
+    "detail": "community data, btc.csv: daily new coins (IssTotNtv) divided by blocks (BlkCnt) drops from 50 to 25, 12.5, 6.25 and 3.125 on those days",
+    "url": "https://github.com/coinmetrics/data"
+   }
+  ],
+  "checked": "2026-12-07",
+  "check": "Dates and amounts agree in both sources. The first row is the subsidy from the start of the network (3 Jan 2009). The last row repeats the current level so the step reaches today.",
+  "until": "2026-12-07"
+ },
+ "rows": [
+  ["2009-01-03", 50, 0],
+  ["2012-11-28", 25, 210000],
+  ["2016-07-09", 12.5, 420000],
+  ["2020-05-11", 6.25, 630000],
+  ["2024-04-20", 3.125, 840000],
+  ["2026-12-07", 3.125, null]
+ ]
+}

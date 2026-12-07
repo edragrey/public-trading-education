@@ -1,0 +1,40 @@
+{
+ "meta": {
+  "title": "Bitcoin bear markets: daily-close peak, low and recovery (falls of 50% or more lasting over 90 days, from an all-time high)",
+  "columns": ["bear", "peak date", "peak close", "low date", "low close", "drawdown %", "days peak to low", "old high regained", "days peak to regained"],
+  "sources": [
+   {
+    "name": "Coin Metrics",
+    "detail": "community data, btc.csv, PriceUSD (daily close, UTC); drawdowns and day counts recomputed from it",
+    "url": "https://github.com/coinmetrics/data"
+   },
+   {
+    "name": "Galaxy Research",
+    "detail": "All Eyes on BTC's 50-Week Moving Average, Table 1 (same definition and dates)",
+    "url": "https://www.galaxy.com/insights/research/bitcoin-50-week-moving-average-bear-market-ceiling-200-week-floor-analysis"
+   },
+   {
+    "name": "OKX",
+    "detail": "BTC-USDT 1Dutc candles, used for the open 2025–26 episode (Coin Metrics' public file ends in May 2026)",
+    "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT&bar=1Dutc"
+   },
+   {
+    "name": "CoinGecko",
+    "detail": "bitcoin/usd daily price, cross-check for the open episode",
+    "url": "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart/range?vs_currency=usd"
+   }
+  ],
+  "checked": "2026-12-07",
+  "check": "Completed bears: every date, close and percentage matches in Coin Metrics and Galaxy (Galaxy rounds 2013 to $231; −71.2% either way). Open 2025–26 episode: peak close $124,824 (Coin Metrics; OKX $124,673); 5 Dec 2026 close $43,079 (OKX; CoinGecko $43,042). That low is provisional, measured to the 5 Dec 2026 close.",
+  "until": "2026-12-05"
+ },
+ "rows": [
+  ["2011", "2011-06-08", 29.03, "2011-11-18", 2.11, -92.7, 163, "2013-02-19", 622],
+  ["2013", "2013-04-09", 230.68, "2013-07-06", 66.34, -71.2, 88, "2013-11-05", 210],
+  ["2013–15", "2013-12-04", 1134.93, "2015-01-14", 175.64, -84.5, 406, "2017-02-23", 1177],
+  ["2017–18", "2017-12-16", 19640.51, "2018-12-15", 3185.07, -83.8, 364, "2020-11-30", 1080],
+  ["2021", "2021-04-13", 63445.64, "2021-07-20", 29766.66, -53.1, 98, "2021-10-19", 189],
+  ["2021–22", "2021-11-08", 67541.76, "2022-11-09", 15758.29, -76.7, 366, "2024-03-04", 847],
+  ["2025–26 (open)", "2025-10-06", 124824, "2026-12-05", 43079, -65.5, 425, null, null]
+ ]
+}
