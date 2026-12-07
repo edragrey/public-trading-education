@@ -34,6 +34,18 @@
       "summary": "What actually moves a price: supply and demand, liquidity, who is on the other side, leverage, money flows, cycles and the big economy."
     },
     {
+      "slug": "the-big-markets",
+      "title": "The big markets",
+      "summary": "Stocks, bonds, currencies, oil and gold, the gauges that watch them, and how one shock travels through all of them.",
+      "sections": [
+        "Stocks",
+        "Bonds and credit",
+        "Currencies and commodities",
+        "Gauges and plumbing",
+        "Putting it together"
+      ]
+    },
+    {
       "slug": "read-the-market",
       "title": "Read the market",
       "summary": "What moves prices, and how to describe what a chart is doing.",
@@ -91,6 +103,7 @@
       "summary": "Read a market, then turn what you know into written rules.",
       "modules": [
         "how-markets-really-work",
+        "the-big-markets",
         "read-the-market",
         "build-a-system"
       ]
@@ -178,6 +191,17 @@
       "how-markets-really-work": {
         "title": "Cómo funcionan de verdad los mercados",
         "summary": "Qué mueve realmente un precio: oferta y demanda, liquidez, quién está al otro lado, apalancamiento, flujos de dinero, ciclos y la economía en general."
+      },
+      "the-big-markets": {
+        "title": "Los grandes mercados",
+        "summary": "Acciones, bonos, divisas, petróleo y oro, los indicadores que los vigilan y cómo viaja una sacudida por todos ellos.",
+        "sectionNames": {
+          "Stocks": "Acciones",
+          "Bonds and credit": "Bonos y crédito",
+          "Currencies and commodities": "Divisas y materias primas",
+          "Gauges and plumbing": "Indicadores y tuberías",
+          "Putting it together": "Todo junto"
+        }
       }
     }
   }

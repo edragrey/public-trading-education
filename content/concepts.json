@@ -30,7 +30,8 @@
         "rentabilidad de los bonos del Tesoro"
       ],
       "lessons": [
-        "interest-rates-inflation-and-the-dollar"
+        "interest-rates-inflation-and-the-dollar",
+        "bond-prices-and-yields"
       ],
       "sources": [
         "bitcoin-bonds-and-margin-calls"
@@ -239,7 +240,8 @@
         "Índice"
       ],
       "lessons": [
-        "what-an-etf-is"
+        "what-an-etf-is",
+        "what-a-stock-index-is"
       ],
       "sources": [],
       "courseCoverage": "covered"
@@ -392,7 +394,8 @@
         "S&P 500"
       ],
       "lessons": [
-        "what-an-etf-is"
+        "what-an-etf-is",
+        "what-a-stock-index-is"
       ],
       "sources": [
         "wealth-transfer"
@@ -2179,6 +2182,200 @@
         "en": "Eight red candles do not by themselves establish that the next candle is more likely to be green. Comparable evidence is needed.",
         "es": "Ocho velas rojas no demuestran por sí solas que sea más probable una vela verde después. Hace falta evidencia comparable."
       },
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "bond",
+      "terms": {
+        "en": "Bond",
+        "es": "Bono"
+      },
+      "aliases": [
+        "bonds",
+        "bono",
+        "bonos"
+      ],
+      "lessons": [
+        "what-a-bond-is"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "coupon",
+      "terms": {
+        "en": "Coupon",
+        "es": "Cupón"
+      },
+      "aliases": [
+        "coupons",
+        "cupones"
+      ],
+      "lessons": [
+        "what-a-bond-is",
+        "bond-prices-and-yields"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "duration",
+      "terms": {
+        "en": "Duration",
+        "es": "Duración"
+      },
+      "aliases": [
+        "duración de un bono"
+      ],
+      "lessons": [
+        "bond-prices-and-yields"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "credit-spread",
+      "terms": {
+        "en": "Credit spread",
+        "es": "Diferencial de crédito"
+      },
+      "aliases": [
+        "credit spreads",
+        "spread de crédito",
+        "diferenciales de crédito",
+        "basis points",
+        "puntos básicos"
+      ],
+      "lessons": [
+        "credit-risk-and-spreads"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "yield-curve",
+      "terms": {
+        "en": "Yield curve",
+        "es": "Curva de tipos"
+      },
+      "aliases": [
+        "yield curves",
+        "inverted yield curve",
+        "curva de rendimientos",
+        "curva invertida"
+      ],
+      "lessons": [
+        "the-yield-curve"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "real-interest-rate",
+      "terms": {
+        "en": "Real interest rate",
+        "es": "Tipo de interés real"
+      },
+      "aliases": [
+        "real yield",
+        "real yields",
+        "rendimiento real",
+        "tipo real"
+      ],
+      "lessons": [
+        "real-interest-rates",
+        "gold-and-real-rates"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "vix",
+      "terms": {
+        "en": "VIX",
+        "es": "VIX"
+      },
+      "aliases": [
+        "volatility index",
+        "índice de volatilidad",
+        "fear gauge",
+        "indicador del miedo"
+      ],
+      "lessons": [
+        "the-vix"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "market-breadth",
+      "terms": {
+        "en": "Market breadth",
+        "es": "Amplitud del mercado"
+      },
+      "aliases": [
+        "breadth",
+        "advancers and decliners",
+        "amplitud"
+      ],
+      "lessons": [
+        "market-breadth"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "clearinghouse",
+      "terms": {
+        "en": "Clearinghouse",
+        "es": "Cámara de compensación"
+      },
+      "aliases": [
+        "clearing",
+        "compensación",
+        "clearing house"
+      ],
+      "lessons": [
+        "how-a-trade-settles"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "settlement",
+      "terms": {
+        "en": "Settlement",
+        "es": "Liquidación de una operación"
+      },
+      "aliases": [
+        "trade settlement",
+        "T+1",
+        "liquidación"
+      ],
+      "lessons": [
+        "how-a-trade-settles"
+      ],
+      "sources": [],
+      "courseCoverage": "covered"
+    },
+    {
+      "id": "exchange-rate",
+      "terms": {
+        "en": "Exchange rate",
+        "es": "Tipo de cambio"
+      },
+      "aliases": [
+        "forex",
+        "FX",
+        "currency pair",
+        "par de divisas",
+        "EUR/USD"
+      ],
+      "lessons": [
+        "how-exchange-rates-work",
+        "a-strong-dollar-who-gains-and-loses"
+      ],
+      "sources": [],
       "courseCoverage": "covered"
     }
   ]

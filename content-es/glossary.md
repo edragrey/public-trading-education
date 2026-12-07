@@ -834,3 +834,80 @@ La creencia errónea de que una racha obliga a que llegue el resultado contrario
 El error consiste en pensar que la secuencia pasada deja una deuda que el siguiente resultado debe compensar. En los mercados puede haber dependencia y condiciones cambiantes; las probabilidades requieren evidencia sobre ellas. Decir que la racha es muy larga no aporta esa evidencia.
 
 Ocho velas rojas no demuestran por sí solas que sea más probable una vela verde después. Hace falta evidencia comparable.
+
+## Bono
+Un préstamo que haces a un Estado o a una empresa y que se escribe de forma que pueda comprarse y venderse. El emisor paga intereses (el cupón) y devuelve el valor nominal en una fecha fijada.
+
+El precio del bono cambia antes de esa fecha. Si el emisor no paga, quien tiene el bono puede perder dinero, aunque los tenedores de bonos suelen cobrar antes que los accionistas.
+
+**Ejemplo hipotético.** Compras un bono de 1000 $ con un cupón del 5 % y cinco años por delante. Recibes 50 $ al año y 1000 $ al final, si el emisor paga.
+
+## Cupón
+Los intereses fijos que paga un bono cada año, fijados cuando se emite. Se expresa como porcentaje del valor nominal.
+
+El cupón no cambia cuando cambia el precio del bono, así que el rendimiento que obtienes sí cambia si compras a otro precio.
+
+**Ejemplo hipotético.** Un cupón de 50 $ al año sobre 1000 $ de valor nominal es un cupón del 5 %.
+
+## Duración
+Una medida de lo sensible que es el precio de un bono a los cambios de rendimiento. Cuanto mayor es la duración, más se mueve el precio para el mismo cambio de rendimiento.
+
+Los bonos a más largo plazo suelen tener más duración. Un bono que vence el mes que viene casi no reacciona. Uno a 30 años puede reaccionar con fuerza.
+
+**Ejemplo hipotético.** Si los rendimientos suben un punto, un bono con duración 2 baja cerca de un 2 % de precio, y uno con duración 15 baja cerca de un 15 %.
+
+## Diferencial de crédito
+El rendimiento extra que paga un bono sobre una referencia segura de vencimiento parecido, normalmente un bono del Estado. Es el precio de asumir más riesgo de crédito.
+
+Cuando los inversores se preocupan por los prestatarios, los diferenciales se amplían. Cuando el temor se calma, se estrechan. Un punto básico es 0,01 puntos porcentuales.
+
+**Ejemplo hipotético.** Un bono del Estado rinde un 4,0 % y un bono de empresa del mismo plazo rinde un 5,5 %. El diferencial de crédito es de 1,5 puntos, o 150 puntos básicos.
+
+## Curva de tipos
+Una línea que compara los rendimientos de bonos de un mismo prestatario según el plazo, por ejemplo 2 años y 10 años.
+
+Normalmente los bonos largos rinden más. Cuando los rendimientos cortos superan a los largos, la curva está invertida. Ha aparecido a menudo antes de desaceleraciones, pero el momento es impredecible, así que es una señal para investigar, no un reloj.
+
+**Ejemplo hipotético.** Un bono a 2 años rinde un 4,5 % y uno a 10 años un 4,0 %. La curva está invertida en medio punto.
+
+## Tipo de interés real
+Un tipo de interés una vez descontada la inflación. Aproximadamente, es el tipo nominal menos la inflación esperada.
+
+Muestra lo que gana de verdad el dinero seguro en poder de compra. Los Estados venden bonos protegidos contra la inflación cuyo rendimiento es una estimación de mercado del rendimiento real.
+
+**Ejemplo hipotético.** Un bono rinde un 4 % y se espera una inflación del 5 %. El rendimiento real es de cerca de −1 %, así que el poder de compra se reduce aunque el saldo crezca.
+
+## VIX
+Un índice de Cboe que estima cuánto se espera que oscile el S&P 500 durante los próximos 30 días, como porcentaje anual. Se calcula a partir de precios de opciones.
+
+Mide el tamaño de los movimientos esperados, no su dirección. No puedes comprar el índice en sí.
+
+**Ejemplo hipotético.** Un VIX de 20 significa que las opciones ponen precio a un movimiento típico de cerca del 5,7 % en 30 días, hacia arriba o hacia abajo.
+
+## Amplitud del mercado
+Cuántas acciones participan en un movimiento del mercado. Si la mayoría de las acciones de un índice suben, la amplitud es amplia. Si solo suben unas pocas y muchas bajan, es estrecha.
+
+La amplitud ayuda a ver si el movimiento de un índice se comparte o lo impulsan unas pocas empresas grandes.
+
+**Ejemplo hipotético.** El índice sube un 0,6 %, pero solo suben 180 de sus 500 acciones. La amplitud es estrecha.
+
+## Cámara de compensación
+Una organización que se sitúa entre comprador y vendedor después de cerrarse una operación. Comprueba la operación y recoge garantías para cubrir el riesgo de que una parte no pueda pagar.
+
+Gestiona el riesgo de impago, pero no lo elimina.
+
+**Ejemplo hipotético.** Compras un contrato de futuros. La cámara de compensación pasa a ser la otra parte de tu operación y de la del vendedor, así que no dependes de la promesa del propio vendedor.
+
+## Liquidación de una operación
+El paso en que el dinero y el activo cambian de manos de verdad después de una operación. Ocurre algún tiempo después de acordar la operación, según el mercado.
+
+En la mayoría de las acciones de EE. UU., la liquidación es un día hábil después de la operación (T+1) desde el 28 de mayo de 2024.
+
+**Ejemplo hipotético.** Compras acciones el lunes. Con T+1, el dinero y las acciones se intercambian oficialmente el martes.
+
+## Tipo de cambio
+El precio de una moneda en otra, escrito como un par. EUR/USD = 1,10 significa que 1 euro cuesta 1,10 $.
+
+Una moneda solo es fuerte o débil comparada con otra. Los tipos de interés, la inflación, el comercio, los flujos de capital y la percepción de seguridad mueven los tipos de cambio.
+
+**Ejemplo hipotético.** EUR/USD sube de 1,10 a 1,20. Una factura de 10 000 € cuesta ahora 12 000 $ en vez de 11 000 $.

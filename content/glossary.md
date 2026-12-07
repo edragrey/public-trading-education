@@ -834,3 +834,80 @@ The mistaken belief that a streak alone makes the opposite result due. Markets a
 The error is treating the past sequence as a debt the next outcome must repay. Real markets can have dependence and changing conditions, so probabilities need evidence about those conditions. Merely saying a run is unusually long supplies no such evidence.
 
 Eight red candles do not by themselves establish that the next candle is more likely to be green. Comparable evidence is needed.
+
+## Bond
+A loan you make to a government or company that is written down so it can be bought and sold. The issuer pays interest (the coupon) and repays the face value at a set date.
+
+Bond prices change before that date. If the issuer fails to pay, the bondholder can lose money, though bondholders are generally paid before shareholders.
+
+**Hypothetical example.** You buy a $1,000 bond with a 5% coupon and five years to run. You receive $50 a year and $1,000 at the end, if the issuer pays.
+
+## Coupon
+The fixed interest a bond pays each year, set when the bond is issued. It is stated as a percentage of the face value.
+
+The coupon does not change when the bond's price changes, so the yield you earn does change if you buy at another price.
+
+**Hypothetical example.** A $50-a-year coupon on $1,000 of face value is a 5% coupon.
+
+## Duration
+A measure of how sensitive a bond's price is to changes in yields. The higher the duration, the more the price moves for the same change in yield.
+
+Longer-dated bonds usually have higher duration. A bond that matures next month barely reacts. A 30-year bond can react strongly.
+
+**Hypothetical example.** If yields rise by one point, a bond with a duration of 2 falls about 2% in price, and one with a duration of 15 falls about 15%.
+
+## Credit spread
+The extra yield a bond pays over a safe benchmark of similar maturity, usually a government bond. It is the price of taking extra credit risk.
+
+When investors worry about borrowers, spreads widen. When worry fades, they narrow. A basis point is 0.01 percentage point.
+
+**Hypothetical example.** A government bond yields 4.0% and a company bond of the same length yields 5.5%. The credit spread is 1.5 points, or 150 basis points.
+
+## Yield curve
+A line that compares the yields of bonds from the same borrower at different maturities, such as 2 years and 10 years.
+
+Normally longer bonds yield more. When short yields rise above long ones, the curve is inverted. It has often come before slowdowns, but the timing is unpredictable, so it is a signal to investigate, not a timer.
+
+**Hypothetical example.** A 2-year bond yields 4.5% and a 10-year bond 4.0%. The curve is inverted by half a point.
+
+## Real interest rate
+An interest rate after taking inflation into account. Roughly, it is the nominal rate minus expected inflation.
+
+It shows what safe money truly earns in buying power. Governments sell inflation-protected bonds whose yield is a market estimate of the real yield.
+
+**Hypothetical example.** A bond yields 4% and inflation is expected at 5%. The real yield is about −1%, so buying power shrinks even though the balance grows.
+
+## VIX
+An index from Cboe that estimates how much the S&P 500 is expected to swing over the next 30 days, as an annual percentage. It is calculated from option prices.
+
+It measures the size of expected moves, not their direction. You cannot buy the index itself.
+
+**Hypothetical example.** A VIX of 20 means options are pricing roughly a 5.7% typical move over 30 days, up or down.
+
+## Market breadth
+How many stocks take part in a market move. If most stocks in an index rise, breadth is wide. If only a few rise and many fall, it is narrow.
+
+Breadth helps show whether a headline index move is shared or is driven by a few large companies.
+
+**Hypothetical example.** The index rises 0.6%, but only 180 of its 500 stocks rise. Breadth is narrow.
+
+## Clearinghouse
+An organisation that stands between buyer and seller after a trade is made. It checks the trade and collects collateral to cover the risk that one side cannot pay.
+
+It manages default risk, but it does not remove it.
+
+**Hypothetical example.** You buy a futures contract. The clearinghouse becomes the other side of your trade and the seller's, so you do not depend on the seller's own promise.
+
+## Settlement
+The step where cash and the asset actually change hands after a trade. Settlement happens some time after the trade is agreed, depending on the market.
+
+For most US stocks, settlement has been one business day after the trade (T+1) since 28 May 2024.
+
+**Hypothetical example.** You buy shares on Monday. Under T+1, the cash and the shares are officially exchanged on Tuesday.
+
+## Exchange rate
+The price of one currency in another, written as a pair. EUR/USD = 1.10 means 1 euro costs $1.10.
+
+A currency is only strong or weak compared with another. Interest rates, inflation, trade, capital flows and perceived safety all move exchange rates, and the foreign exchange market has no single exchange.
+
+**Hypothetical example.** EUR/USD rises from 1.10 to 1.20. A €10,000 bill now costs $12,000 instead of $11,000.
