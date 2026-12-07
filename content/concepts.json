@@ -174,7 +174,8 @@
         "Drawdown"
       ],
       "lessons": [
-        "losing-streaks-and-drawdowns"
+        "losing-streaks-and-drawdowns",
+        "bitcoin-bear-markets-in-numbers"
       ],
       "sources": [],
       "courseCoverage": "covered"
@@ -1367,7 +1368,8 @@
       },
       "aliases": [],
       "lessons": [
-        "market-cycles"
+        "market-cycles",
+        "bitcoin-bear-markets-in-numbers"
       ],
       "sources": [
         "wealth-transfer",
@@ -1551,7 +1553,8 @@
         "halving"
       ],
       "lessons": [
-        "market-cycles"
+        "market-cycles",
+        "the-halving-in-numbers"
       ],
       "sources": [
         "wealth-transfer"
