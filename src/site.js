@@ -513,3 +513,14 @@ if (acctPage) {
 
 // Start last, once everything above is defined. The build adds "accounts-on" when accounts are switched on.
 if (accountsOn) loadAccount(); else if (acctPage) applyAccount({ enabled: false });
+
+// Header "Desk" item (owner only): click opens the list of Desk pages instead of leaving the page.
+(() => {
+  const trigger = document.querySelector('.vh-nav [data-desk-menu]');
+  const panel = document.querySelector('.vh-drop[data-desk-menu]');
+  if (!trigger || !panel) return;
+  const set = (open) => { panel.hidden = !open; trigger.setAttribute("aria-expanded", String(open)); };
+  trigger.addEventListener("click", (e) => { e.preventDefault(); set(panel.hidden); });
+  document.addEventListener("click", (e) => { if (!e.target.closest("[data-desk-menu]")) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+})();

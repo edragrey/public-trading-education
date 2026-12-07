@@ -61,6 +61,7 @@ const ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  chevron: '<path d="M6 9l6 6 6-6"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -74,11 +75,13 @@ const icon = (name, cls = "icon") => `<svg class="${cls}" viewBox="0 0 24 24" fi
 const MODULE_ICONS = { "start-here": "info", "how-markets-work": "scale", "trading-math": "calc", "how-markets-really-work": "flow", "survive-first": "shield", "read-the-market": "chart", "build-a-system": "list", "the-traders-mind": "mind", "thinking-in-probabilities": "scale", "going-further": "book", "finish-line": "check" };
 const modIcon = (slug) => MODULE_ICONS[slug] || "book";
 
-const logo = `<img class="logo logo-l" src="/vendara-logo.png" alt="" aria-hidden="true"><img class="logo logo-d" src="/vendara-logo-dark.png" alt="" aria-hidden="true">`;
+const logo = `<img class="logo logo-l vh-logo vh-logo-l" src="/vendara-logo.png" alt="" aria-hidden="true"><img class="logo logo-d vh-logo vh-logo-d" src="/vendara-logo-dark.png" alt="" aria-hidden="true">`;
 
 // Runs before the page paints so a saved theme never flashes. "tb-theme" is light, dark, or unset (match device).
 const themeBoot = `(function(){try{var t=localStorage.getItem("tb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()`;
 
+// Pages of the private Desk (served at /desk/). Keep in step with DESK_PAGES in crypto-command-center/src/routes/__root.tsx.
+const DESK_PAGES = [["/desk/", "Today"], ["/desk/trades/", "Trades"], ["/desk/social/", "Discover"], ["/desk/watchlist/", "Watchlist"], ["/desk/learn/", "Learn"], ["/desk/settings/", "Settings"]];
 const nav = () => [["/", L.nav.home], ["/course/", L.nav.course], ["/learn/", LEARN[L.code].nav], ["/briefings/", L.nav.briefings], ["/explain/", EXPLAINER[L.code].nav], ["/articles/", L.nav.articles], ["/glossary/", L.nav.glossary], ["/about/", L.nav.about], ...(OWNER_GATE ? [["/desk/", "Desk"]] : [])];
 const tagline = () => (L.code === "es" && cfg.es?.tagline) || cfg.tagline;
 const siteDesc = () => (L.code === "es" && cfg.es?.description) || cfg.description;
@@ -88,8 +91,10 @@ function page(urlPath, title, content, { description = siteDesc(), wide = false 
   const fullTitle = title ? `${title} · ${cfg.name}` : `${cfg.name}: ${tagline()}`;
   const links = nav().map(([href, label]) => {
     const cur = href === "/" ? urlPath === "/" : urlPath.startsWith(href);
+    if (href === "/desk/") return `<a href="/desk/" aria-haspopup="menu" aria-expanded="false" data-desk-menu>${label}${icon("chevron")}</a>`;
     return `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${label}</a>`;
   }).join("");
+  const deskMenu = OWNER_GATE ? `<div class="vh-drop" data-desk-menu hidden><div class="vh-drop-in"><div class="vh-menu" role="menu">${DESK_PAGES.map(([href, label]) => `<a href="${href}" role="menuitem">${label}</a>`).join("")}</div></div></div>` : "";
   const footLinks = nav().map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
   const other = STR[OTHER[L.code]];
   let html = `<!doctype html>
@@ -109,6 +114,7 @@ function page(urlPath, title, content, { description = siteDesc(), wide = false 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/vendara-header.css">
 ${content.includes('class="viz ') ? '<link rel="stylesheet" href="/visuals.css">' : ""}
 ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/explainer.css">' : ''}
 <link rel="icon" href="/vendara-icon.png" type="image/png">
@@ -116,14 +122,17 @@ ${urlPath === '/explain/' || urlPath === '/' ? '<link rel="stylesheet" href="/ex
 </head>
 <body>
 <a class="skip" href="#main">${L.skip}</a>
-<header class="site-header">
-  <div class="wrap wide">
-    <a class="brand" href="/">${logo}<span>${esc(cfg.name)}</span></a>
-    <nav aria-label="Main">${links}</nav>
-    <a class="lang-btn" href="@@SWITCH@@" hreflang="${other.code}" lang="${other.code}" title="${esc(other.switchTitle)}" data-lang-switch>${L.switchLabel}</a>
-    ${ACCOUNTS ? `<a class="account-btn" href="/account/" data-account-link${urlPath === "/account/" ? ' aria-current="page"' : ""}>${icon("user")}<span data-account-label>${L.signIn}</span></a>` : ""}
-    <button class="theme-btn" type="button" data-theme-toggle aria-label="${esc(L.toDark)}">${icon("moon", "icon i-moon")}${icon("sun", "icon i-sun")}</button>
+<header class="vh">
+  <div class="vh-in">
+    <a class="vh-brand" href="/">${logo}<span>${esc(cfg.name)}</span></a>
+    <nav class="vh-nav" aria-label="Main">${links}</nav>
+    <div class="vh-tools">
+      <a class="vh-lang" href="@@SWITCH@@" hreflang="${other.code}" lang="${other.code}" title="${esc(other.switchTitle)}" data-lang-switch>${L.switchLabel}</a>
+      ${ACCOUNTS ? `<a class="account-btn" href="/account/" data-account-link${urlPath === "/account/" ? ' aria-current="page"' : ""}>${icon("user")}<span data-account-label>${L.signIn}</span></a>` : ""}
+      <button class="vh-theme" type="button" data-theme-toggle aria-label="${esc(L.toDark)}">${icon("moon", "i-moon")}${icon("sun", "i-sun")}</button>
+    </div>
   </div>
+  ${deskMenu}
 </header>
 <main id="main" class="wrap${wide ? " wide" : ""}">
 ${content}
@@ -154,7 +163,7 @@ ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" 
 </html>`;
   // Spanish pages live under /es/ with the same paths. Internal links in templates and lesson text are written
   // as plain /course/... paths and get the prefix here, except assets and the API.
-  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|desk\/|style\.css|visuals|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
+  if (L.prefix) html = html.replace(/href="\/(?!\/|es\/|api\/|desk\/|style\.css|vendara-header|visuals|explainer\.css|site\.js|theme\.js|vendara-logo|vendara-icon)/g, `href="${L.prefix}/`);
   const alt = ["en", "es"].map((c) => `<link rel="alternate" hreflang="${c}" href="${STR[c].prefix}${urlPath}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${urlPath}">`;
   html = html.replace("@@ALT@@", alt).replace("@@SWITCH@@", `${other.prefix}${urlPath}`);
   const dir = path.join(out, L.prefix, urlPath);
@@ -718,6 +727,7 @@ if (OWNER_GATE) {
 <meta name="robots" content="noindex, nofollow">
 <title>Entrar · ${esc(cfg.name)}</title>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/vendara-header.css">
 <link rel="icon" href="/vendara-icon.png" type="image/png">
 </head>
 <body>
@@ -740,7 +750,7 @@ if (OWNER_GATE) {
 </html>`);
 }
 fs.writeFileSync(path.join(out, "robots.txt"), OWNER_GATE ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n");
-for (const f of ["style.css", "site.js", "theme.js", "vendara-logo.png", "vendara-logo-dark.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["style.css", "vendara-header.css", "site.js", "theme.js", "vendara-logo.png", "vendara-logo-dark.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 // Lesson images (compressed webp/svg, credited in the lesson): src/visuals/ -> /visuals/
 fs.cpSync(path.join(root, "src", "visuals"), path.join(out, "visuals"), { recursive: true });
 console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}. Owner gate ${OWNER_GATE ? "ON (whole site private)" : "off"}.`);

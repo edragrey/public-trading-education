@@ -1,0 +1,79 @@
+/*
+ * VENDARA SHARED HEADER. One look for vendara.app (lessons) and vendara.app/desk (Desk).
+ * This file is copied byte for byte into both repos:
+ *   public-trading-education/src/vendara-header.css
+ *   crypto-command-center/src/vendara-header.css
+ * Change it in BOTH (the markup lives in build.mjs there and in src/routes/__root.tsx here).
+ * Colours are the Vendara tokens, restated here so the header looks the same whichever site hosts it.
+ * Dark applies when the page has data-theme="dark", the class "dark", or no saved theme on a dark device.
+ */
+.vh {
+  --vh-bg: #f6f3ec; --vh-bg2: #efeadf; --vh-surface: #ffffff; --vh-ink: #18211d; --vh-muted: #5a6560;
+  --vh-line: #e5dfd2; --vh-accent: #1f5f4a; --vh-accent-ink: #ffffff; --vh-accent-soft: #e2eee8;
+  position: sticky; top: 0; z-index: 30;
+  background: color-mix(in srgb, var(--vh-bg) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--vh-line);
+  font: 400 17px/1.65 "Outfit", ui-sans-serif, system-ui, sans-serif; color: var(--vh-ink);
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="dark"] .vh, :root.dark .vh {
+  --vh-bg: #0f1513; --vh-bg2: #141c19; --vh-surface: #18211e; --vh-ink: #e8ede9; --vh-muted: #9ca8a2;
+  --vh-line: #283430; --vh-accent: #5fbf98; --vh-accent-ink: #0d1a15; --vh-accent-soft: #1b2e27;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .vh {
+    --vh-bg: #0f1513; --vh-bg2: #141c19; --vh-surface: #18211e; --vh-ink: #e8ede9; --vh-muted: #9ca8a2;
+    --vh-line: #283430; --vh-accent: #5fbf98; --vh-accent-ink: #0d1a15; --vh-accent-soft: #1b2e27;
+  }
+}
+.vh, .vh *, .vh *::before, .vh *::after { box-sizing: border-box; }
+.vh a { text-decoration: none; }
+.vh-in { max-width: 72rem; margin: 0 auto; padding: 10px 16px 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
+@media (min-width: 720px) { .vh-in { padding-left: 28px; padding-right: 28px; } }
+
+.vh-brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.7rem; line-height: 1.65; color: var(--vh-ink); letter-spacing: -.01em; }
+.vh-brand:hover { color: var(--vh-ink); }
+.vh-logo { display: block; height: 48px; width: auto; flex: none; }
+.vh-logo-d { display: none; }
+:root[data-theme="dark"] .vh-logo-l, :root.dark .vh-logo-l { display: none; }
+:root[data-theme="dark"] .vh-logo-d, :root.dark .vh-logo-d { display: block; background: #18211e; border: 1px solid rgba(241, 236, 224, .6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .vh-logo-l { display: none; }
+  :root:not([data-theme]) .vh-logo-d { display: block; background: #18211e; border: 1px solid rgba(241, 236, 224, .6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
+}
+
+.vh-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 2px; max-width: calc(100% + 20px); }
+.vh-nav::-webkit-scrollbar { display: none; }
+.vh-nav a { padding: 7px 12px; border-radius: 999px; color: var(--vh-muted); font-size: .95rem; font-weight: 500; line-height: 1.65; white-space: nowrap; }
+.vh-nav a:hover { color: var(--vh-ink); background: var(--vh-bg2); }
+.vh-nav a[aria-current="page"] { color: var(--vh-accent-ink); background: var(--vh-accent); }
+
+.vh-tools { display: inline-flex; align-items: center; gap: 8px; }
+.vh-lang, .vh-theme { display: inline-flex; align-items: center; justify-content: center; height: 38px; border-radius: 999px; border: 1px solid var(--vh-line); color: var(--vh-ink); }
+.vh-lang { min-width: 38px; padding: 0 10px; font-weight: 600; font-size: .85rem; line-height: 1.65; }
+.vh-lang:hover { border-color: var(--vh-accent); color: var(--vh-accent); }
+.vh-theme { width: 38px; padding: 0; background: var(--vh-surface); cursor: pointer; font: inherit; }
+.vh-theme:hover { background: var(--vh-bg2); border-color: var(--vh-muted); }
+.vh-theme svg { width: 19px; height: 19px; }
+.vh-theme .i-sun { display: none; }
+:root[data-theme="dark"] .vh-theme .i-sun, :root.dark .vh-theme .i-sun { display: block; }
+:root[data-theme="dark"] .vh-theme .i-moon, :root.dark .vh-theme .i-moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .vh-theme .i-sun { display: block; } :root:not([data-theme]) .vh-theme .i-moon { display: none; } }
+
+@media (max-width: 599px) {
+  .vh-brand { order: 1; } .vh-tools { order: 2; margin-left: auto; } .vh-nav { order: 3; width: calc(100% + 20px); }
+}
+@media (min-width: 600px) { .vh-nav { margin-left: auto; } }
+@media (max-width: 420px) { .vh-nav a { padding: 7px 9px; font-size: .9rem; } }
+
+/* "Desk" item: a chevron and a menu listing the Desk pages (shown when the item is clicked). */
+.vh-nav a svg { display: inline-block; width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px; }
+.vh-drop { position: absolute; left: 0; right: 0; top: 100%; pointer-events: none; }
+.vh-drop[hidden] { display: none; }
+.vh-drop-in { max-width: 72rem; margin: 0 auto; padding: 0 16px; display: flex; justify-content: flex-end; }
+@media (min-width: 720px) { .vh-drop-in { padding-left: 28px; padding-right: 28px; } }
+.vh-menu { pointer-events: auto; margin-top: 4px; width: 224px; padding: 6px; background: var(--vh-surface); border: 1px solid var(--vh-line); border-radius: 16px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .35); }
+.vh-menu a { display: block; padding: 8px 12px; border-radius: 12px; color: var(--vh-ink); font-size: .95rem; font-weight: 500; line-height: 1.65; }
+.vh-menu a:hover { background: var(--vh-bg2); color: var(--vh-ink); }
+.vh-menu a[aria-current="page"] { background: var(--vh-accent-soft); color: var(--vh-accent); }
