@@ -19,6 +19,10 @@ Read `docs/transcript-learning.md` and `content/concepts.json` before explaining
 
 The automatic Explain tool uses account marks to omit understood definitions. Chat agents must apply the editorial rules above as well.
 
+## Dropdown and chevron spacing
+
+Keep trailing chevrons at least 12px from the inside edge, with at least 8px between the label and icon. Use the shared native select rule in `src/style.css`. Set select backgrounds with `background-color` and use logical padding properties so the shared chevron and its reserved space stay in place. Check both themes and long labels on mobile.
+
 ## Verification
 
 `npm ci`, `npm test`, `npm run build`. Preserve existing work from other agents. Public publishing needs user approval. Sign-up activation is separate work and may still be waiting for the owner to finish Brevo key creation.
