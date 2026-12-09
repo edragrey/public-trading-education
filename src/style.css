@@ -13,8 +13,8 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0f1513; --bg-2: #141c19; --surface: #18211e; --ink: #e8ede9; --muted: #9ca8a2; --line: #283430;
-  --accent: #5fbf98; --accent-2: #7dd1ae; --accent-ink: #0d1a15; --accent-soft: #1b2e27;
+  --bg: #0c0c0c; --bg-2: #141414; --surface: #1a1a1a; --ink: #ededed; --muted: #a5a5a5; --line: #303030;
+  --accent: #5fbf98; --accent-2: #7dd1ae; --accent-ink: #101010; --accent-soft: #1b2e27;
   --gold: #e0b062; --gold-soft: #2a2418; --loss: #e07b6c; --loss-soft: #2e1d1a; --gain: #6fcaa2;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -10px rgba(0, 0, 0, .5);
   --shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 16px 34px -10px rgba(0, 0, 0, .6);
@@ -23,8 +23,8 @@
 /* No saved choice (or no JavaScript): follow the device. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1513; --bg-2: #141c19; --surface: #18211e; --ink: #e8ede9; --muted: #9ca8a2; --line: #283430;
-    --accent: #5fbf98; --accent-2: #7dd1ae; --accent-ink: #0d1a15; --accent-soft: #1b2e27;
+    --bg: #0c0c0c; --bg-2: #141414; --surface: #1a1a1a; --ink: #ededed; --muted: #a5a5a5; --line: #303030;
+    --accent: #5fbf98; --accent-2: #7dd1ae; --accent-ink: #101010; --accent-soft: #1b2e27;
     --gold: #e0b062; --gold-soft: #2a2418; --loss: #e07b6c; --loss-soft: #2e1d1a; --gain: #6fcaa2;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -10px rgba(0, 0, 0, .5);
     --shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 16px 34px -10px rgba(0, 0, 0, .6);
@@ -551,8 +551,8 @@ main.wrap { padding-top: 28px; padding-bottom: 72px; }
 
 /* Vendara mark is dark teal: give it a light tile on the dark theme */
 :root[data-theme="dark"] .logo-l { display: none; }
-:root[data-theme="dark"] .logo-d { display: block; background: #18211e; border: 1px solid rgba(241,236,224,.6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .logo-l { display: none; } :root:not([data-theme]) .logo-d { display: block; background: #18211e; border: 1px solid rgba(241,236,224,.6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; } }
+:root[data-theme="dark"] .logo-d { display: block; background: var(--surface); border: 1px solid rgba(241,236,224,.6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .logo-l { display: none; } :root:not([data-theme]) .logo-d { display: block; background: var(--surface); border: 1px solid rgba(241,236,224,.6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; } }
 
 /* Daily session + progress map (/learn/). Calm: no streaks or points. Green = learned, red = a missed answer, neutral otherwise. */
 button.btn { font-family: var(--sans); cursor: pointer; }

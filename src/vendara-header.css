@@ -18,13 +18,13 @@
   -webkit-font-smoothing: antialiased;
 }
 :root[data-theme="dark"] .vh, :root.dark .vh {
-  --vh-bg: #0f1513; --vh-bg2: #141c19; --vh-surface: #18211e; --vh-ink: #e8ede9; --vh-muted: #9ca8a2;
-  --vh-line: #283430; --vh-accent: #5fbf98; --vh-accent-ink: #0d1a15; --vh-accent-soft: #1b2e27;
+  --vh-bg: #0c0c0c; --vh-bg2: #141414; --vh-surface: #1a1a1a; --vh-ink: #ededed; --vh-muted: #a5a5a5;
+  --vh-line: #303030; --vh-accent: #5fbf98; --vh-accent-ink: #101010; --vh-accent-soft: #1b2e27;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .vh {
-    --vh-bg: #0f1513; --vh-bg2: #141c19; --vh-surface: #18211e; --vh-ink: #e8ede9; --vh-muted: #9ca8a2;
-    --vh-line: #283430; --vh-accent: #5fbf98; --vh-accent-ink: #0d1a15; --vh-accent-soft: #1b2e27;
+    --vh-bg: #0c0c0c; --vh-bg2: #141414; --vh-surface: #1a1a1a; --vh-ink: #ededed; --vh-muted: #a5a5a5;
+    --vh-line: #303030; --vh-accent: #5fbf98; --vh-accent-ink: #101010; --vh-accent-soft: #1b2e27;
   }
 }
 .vh, .vh *, .vh *::before, .vh *::after { box-sizing: border-box; }
@@ -37,10 +37,10 @@
 .vh-logo { display: block; height: 48px; width: auto; flex: none; }
 .vh-logo-d { display: none; }
 :root[data-theme="dark"] .vh-logo-l, :root.dark .vh-logo-l { display: none; }
-:root[data-theme="dark"] .vh-logo-d, :root.dark .vh-logo-d { display: block; background: #18211e; border: 1px solid rgba(241, 236, 224, .6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
+:root[data-theme="dark"] .vh-logo-d, :root.dark .vh-logo-d { display: block; background: var(--vh-surface); border: 1px solid rgba(241, 236, 224, .6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .vh-logo-l { display: none; }
-  :root:not([data-theme]) .vh-logo-d { display: block; background: #18211e; border: 1px solid rgba(241, 236, 224, .6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
+  :root:not([data-theme]) .vh-logo-d { display: block; background: var(--vh-surface); border: 1px solid rgba(241, 236, 224, .6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
 }
 
 .vh-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 2px; max-width: calc(100% + 20px); }
