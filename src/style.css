@@ -551,8 +551,8 @@ main.wrap { padding-top: 28px; padding-bottom: 72px; }
 
 /* Vendara mark is dark teal: give it a light tile on the dark theme */
 :root[data-theme="dark"] .logo-l { display: none; }
-:root[data-theme="dark"] .logo-d { display: block; background: var(--surface); border: 1px solid rgba(241,236,224,.6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .logo-l { display: none; } :root:not([data-theme]) .logo-d { display: block; background: var(--surface); border: 1px solid rgba(241,236,224,.6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; } }
+:root[data-theme="dark"] .logo-d { display: block; background: var(--surface); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .logo-l { display: none; } :root:not([data-theme]) .logo-d { display: block; background: var(--surface); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; } }
 
 /* Daily session + progress map (/learn/). Calm: no streaks or points. Green = learned, red = a missed answer, neutral otherwise. */
 button.btn { font-family: var(--sans); cursor: pointer; }

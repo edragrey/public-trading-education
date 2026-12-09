@@ -37,10 +37,10 @@
 .vh-logo { display: block; height: 48px; width: auto; flex: none; }
 .vh-logo-d { display: none; }
 :root[data-theme="dark"] .vh-logo-l, :root.dark .vh-logo-l { display: none; }
-:root[data-theme="dark"] .vh-logo-d, :root.dark .vh-logo-d { display: block; background: var(--vh-surface); border: 1px solid rgba(241, 236, 224, .6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
+:root[data-theme="dark"] .vh-logo-d, :root.dark .vh-logo-d { display: block; background: var(--vh-surface); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .vh-logo-l { display: none; }
-  :root:not([data-theme]) .vh-logo-d { display: block; background: var(--vh-surface); border: 1px solid rgba(241, 236, 224, .6); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
+  :root:not([data-theme]) .vh-logo-d { display: block; background: var(--vh-surface); border-radius: 10px; padding: 3px 6px; box-sizing: content-box; }
 }
 
 .vh-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 2px; max-width: calc(100% + 20px); }
