@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { filterBriefings, sortBriefings, todayByScout, LIST_LIMIT } from "../src/briefing-model.js";
+import { filterBriefings, sortBriefings, todayByScout, globalBrief, LIST_LIMIT } from "../src/briefing-model.js";
 import { excerpt, publicDetail, publicListItem, readingMinutes, renderMarkdown, safeUrl } from "../lib/briefings.js";
 import { createBriefingsHandler, readSupabaseConfig } from "../api/briefings.js";
 
@@ -147,4 +147,14 @@ test("todayByScout takes the newest day, one note per scout, grouped by topic", 
   assert.equal(day, "2026-12-09");
   const ids = Object.fromEntries(groups.map((g) => [g.group, g.items.map((i) => i.id)]));
   assert.deepEqual(ids, { markets: ["a"], memecoins: ["c"], narratives: ["e"] });
+});
+
+test("the Global Brief row is shown on its own, not as a scout card", () => {
+  const items = [
+    { id: "g", briefDate: "2026-12-09", updatedAt: "3", agentName: "Global Brief", category: "global", period: "daily" },
+    { id: "a", briefDate: "2026-12-09", updatedAt: "2", agentName: "TA Desk", category: "ta", period: "daily" },
+  ];
+  assert.equal(globalBrief(items).id, "g");
+  assert.deepEqual(todayByScout(items).groups.flatMap((g) => g.items.map((i) => i.id)), ["a"]);
+  assert.equal(globalBrief([items[1]]), null);
 });

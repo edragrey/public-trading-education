@@ -44,8 +44,15 @@ export function groupOfCategory(category) {
   return "narratives";
 }
 
+export const GLOBAL_AGENT = "Global Brief";
+
+// The newest daily row the Grok bot posted as the cross-scout summary, or null.
+export function globalBrief(items) {
+  return sortBriefings(items.filter((item) => item.agentName === GLOBAL_AGENT && item.period === "daily"))[0] || null;
+}
+
 export function todayByScout(items, windowDays = 7) {
-  const list = sortBriefings(items.filter((item) => item.agentName));
+  const list = sortBriefings(items.filter((item) => item.agentName && item.agentName !== GLOBAL_AGENT));
   const daily = list.filter((item) => item.period === "daily");
   const day = daily[0]?.briefDate || "";
   const cutoff = day ? new Date(`${day}T12:00:00Z`).getTime() - windowDays * 86_400_000 : 0;
