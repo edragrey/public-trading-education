@@ -109,7 +109,7 @@ function page(urlPath, title, content, { description = siteDesc(), wide = false 
 <meta property="og:description" content="${esc(description)}">
 @@ALT@@
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" data-tc="light">
-<meta name="theme-color" content="#0f1513" media="(prefers-color-scheme: dark)" data-tc="dark">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" data-tc="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
