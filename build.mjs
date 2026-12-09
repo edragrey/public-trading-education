@@ -572,6 +572,7 @@ ${learnBand()}
     <section class="brief-today" data-brief-today data-group-markets="${esc(L.briefGroupMarkets)}" data-group-memecoins="${esc(L.briefGroupMemecoins)}" data-group-narratives="${esc(L.briefGroupNarratives)}" data-group-geopolitics="${esc(L.briefGroupGeopolitics)}" hidden>
       <div class="block-head"><h2>${esc(L.briefToday)}</h2><span class="muted" data-today-date></span></div>
       <div class="brief-today-global" data-today-global hidden></div>
+      <div class="brief-today-global" data-today-digest data-title="${esc(L.briefChatterTitle)}" data-note="${esc(L.briefChatterNote)}" data-bottom="${esc(L.briefBottom)}" data-footer="${esc(L.briefChatterFooter)}" hidden></div>
       <div data-today-groups></div>
     </section>
     <h2 class="brief-archive-title">${esc(L.briefArchive)}</h2>

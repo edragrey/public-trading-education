@@ -266,10 +266,56 @@ function initPage(root) {
     }
   }
 
+  function renderDigest(box, digest) {
+    const slot = box.querySelector("[data-today-digest]");
+    if (!slot) return;
+    slot.replaceChildren();
+    if (!digest) return;
+    const add = (tag, text, cls) => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      if (cls) el.className = cls;
+      slot.append(el);
+      return el;
+    };
+    add("h3", `${slot.dataset.title || ""}`).append(Object.assign(document.createElement("span"), { className: "muted", textContent: ` · ${slot.dataset.note || ""}` }));
+    for (const text of digest.paragraphs || []) add("p", text);
+    const bottom = add("p", "");
+    bottom.append(Object.assign(document.createElement("strong"), { textContent: `${slot.dataset.bottom || ""} ` }), document.createTextNode(digest.bottomLine || ""));
+    add("p", slot.dataset.footer || "", "muted");
+    const links = document.createElement("ul");
+    links.className = "brief-digest-links";
+    for (const source of digest.sources || []) {
+      let href = "";
+      try { const u = new URL(source.url); if (u.protocol === "https:") href = u.href; } catch { href = ""; }
+      if (!href) continue;
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = href; a.rel = "noopener noreferrer"; a.target = "_blank"; a.textContent = source.label || href;
+      li.append(a);
+      links.append(li);
+    }
+    if (links.childElementCount) slot.append(links);
+    const c = digest.coverage || {};
+    if (c.xPosts || c.videos) add("p", `${c.xPosts || 0} X posts (${c.xAccounts || 0} accounts), ${c.videos || 0} videos (${c.channels || 0} channels), last ${c.hours || 48} h.`, "muted");
+    slot.hidden = false;
+    box.hidden = false;
+  }
+
+  async function loadDigest(box) {
+    try {
+      const data = await fetchJson("/api/briefings-digest");
+      renderDigest(box, data?.digest || null);
+    } catch {
+      // Not configured or not available: the scout notes still show.
+    }
+  }
+
   function renderToday() {
     const box = root.querySelector("[data-brief-today]");
     if (!box) return;
     void renderGlobal(box);
+    void loadDigest(box);
     const { day, groups } = todayByScout(items);
     const body = box.querySelector("[data-today-groups]");
     body.replaceChildren();

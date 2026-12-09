@@ -10,7 +10,7 @@ const req = (path, { cookie, method = 'GET' } = {}) => new Request(`https://www.
 const isPass = (res) => res.headers.get('x-middleware-next') === '1';
 
 // Every kind of page and API, lessons and Desk. A signed-out visitor must be refused on all of them.
-const PRIVATE = ['/', '/course/', '/course/start-here/what-is-trading/', '/learn/', '/briefings/', '/es/', '/api/briefings',
+const PRIVATE = ['/', '/course/', '/course/start-here/what-is-trading/', '/learn/', '/briefings/', '/es/', '/api/briefings', '/api/briefings-digest',
   '/api/me', '/desk/', '/desk', '/desk/trades', '/desk/learn/my-trades', '/desk/api/trading-history', '/desk/learn/history',
   '/explainer.js', '/learn.js', '/dist/anything', '/404.html'];
 
