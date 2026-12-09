@@ -68,7 +68,8 @@
 @media (max-width: 420px) { .vh-nav a { padding: 7px 9px; font-size: .9rem; } }
 
 /* "Desk" item: a chevron and a menu listing the Desk pages (shown when the item is clicked). */
-.vh-nav a svg { display: inline-block; width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px; }
+.vh-nav a[data-desk-menu] { display: inline-flex; align-items: center; gap: 8px; padding-inline-end: 12px; }
+.vh-nav a[data-desk-menu] svg { width: 16px; height: 16px; flex: none; }
 .vh-drop { position: absolute; left: 0; right: 0; top: 100%; pointer-events: none; }
 .vh-drop[hidden] { display: none; }
 .vh-drop-in { max-width: 72rem; margin: 0 auto; padding: 0 16px; display: flex; justify-content: flex-end; }

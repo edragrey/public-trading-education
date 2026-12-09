@@ -59,6 +59,28 @@ h3 { font-size: 1.15rem; }
 .muted { color: var(--muted); }
 .eyebrow { margin: 0 0 10px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 
+/* Native dropdowns share a 12px trailing inset and an 8px label gap. */
+select:not([multiple]):is(:not([size]), [size="1"]) {
+  appearance: none;
+  max-inline-size: 100%;
+  padding-inline-end: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2374807a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  text-overflow: ellipsis;
+}
+select:not([multiple]):is(:not([size]), [size="1"]):dir(rtl) {
+  background-position: left 12px center;
+}
+@media (forced-colors: active) {
+  select:not([multiple]):is(:not([size]), [size="1"]) {
+    appearance: auto;
+    padding-inline-end: 12px;
+    background-image: none;
+  }
+}
+
 /* Header */
 .theme-pick { display: inline-flex; gap: 2px; padding: 3px; margin: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .theme-pick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -281,7 +303,7 @@ main.wrap { padding-top: 28px; padding-bottom: 72px; }
 .g-card a, .g-card summary { overflow-wrap: anywhere; }
 .g-card[data-understanding="understood"] .g-l { background: var(--accent); color: var(--accent-ink); }
 .g-understanding { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink); }
-.g-understanding select, .g-filter select { min-height: 44px; max-width: 100%; padding: 8px 30px 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--surface); font: inherit; }
+.g-understanding select, .g-filter select { min-height: 44px; max-width: 100%; padding-block: 8px; padding-inline-start: 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background-color: var(--surface); font: inherit; }
 .g-understanding select:focus-visible, .g-filter select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .g-understanding select:disabled { opacity: .65; cursor: not-allowed; }
 .g-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: .9rem; }
@@ -491,7 +513,7 @@ main.wrap { padding-top: 28px; padding-bottom: 72px; }
 .brief-periods button:hover { color: var(--ink); }
 .brief-periods button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .brief-field { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; font-weight: 600; }
-.brief-field select { min-height: 44px; min-width: 9rem; max-width: 100%; padding: 8px 30px 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--surface); font: inherit; }
+.brief-field select { min-height: 44px; min-width: 9rem; max-width: 100%; padding-block: 8px; padding-inline-start: 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background-color: var(--surface); font: inherit; }
 .brief-field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 599px) { .brief-field { width: 100%; } .brief-field select { flex: 1; min-width: 0; } }
 .brief-status { margin: 0 0 12px; color: var(--muted); }
@@ -561,8 +583,8 @@ button.btn { font-family: var(--sans); cursor: pointer; }
 .week-dots .is-today .dot { border-color: var(--accent); }
 .week-dots .is-today .wd { color: var(--ink); font-weight: 600; }
 .week-dots .is-future .dot { border-style: dashed; }
-.learn-goal { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; font-size: .92rem; }
-.learn-goal select, .g-filter select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.learn-goal { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; font-weight: 600; font-size: .92rem; }
+.learn-goal select, .g-filter select { font: inherit; padding-block: 6px; padding-inline-start: 10px; border-radius: 10px; border: 1px solid var(--line); background-color: var(--bg); color: var(--ink); }
 .learn-box .learn-goal + .fine { margin: 8px 0 0; }
 .learn-weak, .learn-topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .learn-weak li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--bg-2); font-size: .95rem; }
