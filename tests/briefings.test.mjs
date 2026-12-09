@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { filterBriefings, sortBriefings, LIST_LIMIT } from "../src/briefing-model.js";
+import { filterBriefings, sortBriefings, todayByScout, LIST_LIMIT } from "../src/briefing-model.js";
 import { excerpt, publicDetail, publicListItem, readingMinutes, renderMarkdown, safeUrl } from "../lib/briefings.js";
 import { createBriefingsHandler, readSupabaseConfig } from "../api/briefings.js";
 
@@ -132,4 +132,19 @@ test("the route stays select-only and the pages link to it", () => {
   assert.match(i18n, /briefingsTitle: "Informes de mercado"/);
   const vercel = fs.readFileSync(new URL("../vercel.json", import.meta.url), "utf8");
   assert.match(vercel, /\/briefings\/:id/);
+});
+
+test("todayByScout takes the newest day, one note per scout, grouped by topic", () => {
+  const items = [
+    { id: "a", briefDate: "2026-12-09", updatedAt: "2", agentName: "TA Desk", category: "ta", period: "daily" },
+    { id: "b", briefDate: "2026-12-09", updatedAt: "1", agentName: "TA Desk", category: "ta", period: "daily" },
+    { id: "c", briefDate: "2026-12-09", updatedAt: "1", agentName: "Memecoin Report", category: "memecoins", period: "daily" },
+    { id: "d", briefDate: "2026-12-08", updatedAt: "1", agentName: "Crypto Scout", category: "crypto", period: "daily" },
+    { id: "e", briefDate: "2026-12-07", updatedAt: "1", agentName: "Solana Watch", category: "ecosystem", period: "weekly" },
+    { id: "f", briefDate: "2026-11-20", updatedAt: "1", agentName: "Base Watch", category: "ecosystem", period: "weekly" },
+  ];
+  const { day, groups } = todayByScout(items);
+  assert.equal(day, "2026-12-09");
+  const ids = Object.fromEntries(groups.map((g) => [g.group, g.items.map((i) => i.id)]));
+  assert.deepEqual(ids, { markets: ["a"], memecoins: ["c"], narratives: ["e"] });
 });

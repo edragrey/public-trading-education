@@ -31,3 +31,34 @@ export function filterBriefings(items, { period = "", agent = "", category = "" 
     return true;
   });
 }
+
+// "Today" block: the newest daily note per scout from the latest brief day, plus the latest weekly
+// note per scout from the last 7 days, grouped by topic. Works on the public card shape.
+export const TODAY_GROUPS = ["markets", "memecoins", "narratives", "geopolitics"];
+
+export function groupOfCategory(category) {
+  const c = String(category || "").toLowerCase();
+  if (c === "memecoins") return "memecoins";
+  if (c === "geopolitics") return "geopolitics";
+  if (c === "ta" || c === "crypto") return "markets";
+  return "narratives";
+}
+
+export function todayByScout(items, windowDays = 7) {
+  const list = sortBriefings(items.filter((item) => item.agentName));
+  const daily = list.filter((item) => item.period === "daily");
+  const day = daily[0]?.briefDate || "";
+  const cutoff = day ? new Date(`${day}T12:00:00Z`).getTime() - windowDays * 86_400_000 : 0;
+  const picked = new Map();
+  for (const item of daily) {
+    if (item.briefDate === day && !picked.has(item.agentName)) picked.set(item.agentName, item);
+  }
+  for (const item of list) {
+    if (item.period !== "weekly" || picked.has(item.agentName)) continue;
+    if (!item.briefDate || new Date(`${item.briefDate}T12:00:00Z`).getTime() < cutoff) continue;
+    picked.set(item.agentName, item);
+  }
+  const groups = new Map(TODAY_GROUPS.map((g) => [g, []]));
+  for (const item of picked.values()) groups.get(groupOfCategory(item.category)).push(item);
+  return { day, groups: TODAY_GROUPS.map((g) => ({ group: g, items: groups.get(g) })).filter((g) => g.items.length) };
+}

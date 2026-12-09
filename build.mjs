@@ -569,6 +569,11 @@ ${learnBand()}
   <div data-brief-index>
     ${pageHead(L.briefings, L.briefingsTitle, L.briefingsLead)}
     ${L.code === "es" ? `<p class="notice">${icon("info", "icon sm")}<span>${esc(L.briefEnglish)}</span></p>` : ""}
+    <section class="brief-today" data-brief-today data-group-markets="${esc(L.briefGroupMarkets)}" data-group-memecoins="${esc(L.briefGroupMemecoins)}" data-group-narratives="${esc(L.briefGroupNarratives)}" data-group-geopolitics="${esc(L.briefGroupGeopolitics)}" hidden>
+      <div class="block-head"><h2>${esc(L.briefToday)}</h2><span class="muted" data-today-date></span></div>
+      <div data-today-groups></div>
+    </section>
+    <h2 class="brief-archive-title">${esc(L.briefArchive)}</h2>
     <div class="brief-filters" data-brief-filters>
       <div class="brief-periods" data-brief-periods role="group" aria-label="${esc(L.briefPeriod)}">
         <button type="button" data-period="" aria-pressed="true">${esc(L.briefAll)}</button>
