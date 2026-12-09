@@ -1,5 +1,5 @@
 // Public briefings index, filters, and reader. The API is SELECT-only.
-import { briefingId, filterBriefings, sortBriefings } from "./briefing-model.js";
+import { briefingId, filterBriefings, sortBriefings, todayByScout, globalBrief } from "./briefing-model.js";
 
 const PREFIX = document.documentElement.lang === "es" ? "/es" : "";
 const LOCALE = document.documentElement.lang === "es" ? "es-ES" : "en-GB";
@@ -242,6 +242,59 @@ function initPage(root) {
     renderCards(list, shown, labels, root);
   }
 
+  async function renderGlobal(box) {
+    const slot = box.querySelector("[data-today-global]");
+    if (!slot) return;
+    slot.replaceChildren();
+    slot.hidden = true;
+    const row = globalBrief(items);
+    if (!row) return;
+    try {
+      const data = await fetchJson(`/api/briefings?id=${encodeURIComponent(row.id)}`);
+      const html = data?.briefing?.html;
+      if (!html) return;
+      const heading = document.createElement("h3");
+      heading.textContent = row.title || row.agentName;
+      const body = document.createElement("div");
+      body.className = "prose brief-body";
+      body.innerHTML = html; // sanitised on the server (lib/briefings.js)
+      slot.append(heading, body);
+      slot.hidden = false;
+      box.hidden = false;
+    } catch {
+      // The per-scout cards still show.
+    }
+  }
+
+  function renderToday() {
+    const box = root.querySelector("[data-brief-today]");
+    if (!box) return;
+    void renderGlobal(box);
+    const { day, groups } = todayByScout(items);
+    const body = box.querySelector("[data-today-groups]");
+    body.replaceChildren();
+    if (!groups.length) {
+      box.hidden = true;
+      return;
+    }
+    const date = formatDate(day);
+    const dateSlot = box.querySelector("[data-today-date]");
+    if (dateSlot) dateSlot.textContent = date;
+    const template = root.querySelector("template[data-card]");
+    for (const { group, items: groupItems } of groups) {
+      const section = document.createElement("section");
+      section.className = "brief-today-group";
+      const heading = document.createElement("h3");
+      heading.textContent = box.dataset[`group${group[0].toUpperCase()}${group.slice(1)}`] || group;
+      const ul = document.createElement("ul");
+      ul.className = "cards";
+      for (const item of groupItems) ul.append(fillCard(template, item, labels, root));
+      section.append(heading, ul);
+      body.append(section);
+    }
+    box.hidden = false;
+  }
+
   function renderMissing() {
     index.hidden = true;
     reader.hidden = false;
@@ -393,6 +446,7 @@ function initPage(root) {
       fillSelect(categorySelect, [...new Set(items.map((item) => item.category).filter(Boolean))], state.category);
       state.agent = agentSelect.value;
       state.category = categorySelect.value;
+      renderToday();
       apply();
     } catch {
       root.setAttribute("aria-busy", "false");

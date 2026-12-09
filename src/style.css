@@ -516,6 +516,12 @@ main.wrap { padding-top: 28px; padding-bottom: 72px; }
 .brief-field select { min-height: 44px; min-width: 9rem; max-width: 100%; padding-block: 8px; padding-inline-start: 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background-color: var(--surface); font: inherit; }
 .brief-field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 599px) { .brief-field { width: 100%; } .brief-field select { flex: 1; min-width: 0; } }
+.brief-today { margin: 8px 0 28px; }
+.brief-today-global { margin: 0 0 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.brief-today-global h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.brief-today-group { margin: 0 0 18px; }
+.brief-today-group h3 { margin: 0 0 8px; font: 700 .8rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.brief-archive-title { margin: 0 0 4px; font-size: 1.1rem; }
 .brief-status { margin: 0 0 12px; color: var(--muted); }
 .brief-status[data-tone="bad"] { color: var(--loss); }
 .brief-status .text-button { margin-left: 6px; }
