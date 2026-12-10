@@ -522,6 +522,13 @@ main.wrap { padding-top: 28px; padding-bottom: 72px; }
 .brief-today-group { margin: 0 0 18px; }
 .brief-today-group h3 { margin: 0 0 8px; font: 700 .8rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .brief-section { margin: 8px 0 28px; }
+.brief-fold { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 0 0 12px; }
+.brief-fold > summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 16px; cursor: pointer; list-style: none; position: relative; }
+.brief-fold > summary::-webkit-details-marker { display: none; }
+.brief-fold > summary h2 { margin: 0; font-size: 1.15rem; }
+.brief-fold > summary::after { content: "+"; margin-left: auto; padding-left: 12px; }
+.brief-fold[open] > summary::after { content: "\2212"; }
+.brief-fold > [data-daily-groups], .brief-fold > [data-weekly-groups] { padding: 0 16px 8px; }
 .brief-archive-title { margin: 36px 0 4px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 1.3rem; }
 .brief-archive-lead { margin: 0 0 8px; }
 .brief-archive { display: grid; gap: 10px; }
