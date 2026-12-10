@@ -34,12 +34,13 @@ export function filterBriefings(items, { period = "", agent = "", category = "" 
 
 // "Today" block: the newest daily note per scout from the latest brief day, plus the latest weekly
 // note per scout from the last 7 days, grouped by topic. Works on the public card shape.
-export const TODAY_GROUPS = ["markets", "memecoins", "narratives", "geopolitics"];
+export const TODAY_GROUPS = ["markets", "memecoins", "geopolitics", "narratives", "ecosystem"];
 
 export function groupOfCategory(category) {
   const c = String(category || "").toLowerCase();
   if (c === "memecoins") return "memecoins";
   if (c === "geopolitics") return "geopolitics";
+  if (c === "ecosystem") return "ecosystem";
   if (c === "ta" || c === "crypto") return "markets";
   return "narratives";
 }
@@ -68,4 +69,16 @@ export function todayByScout(items, windowDays = 7) {
   const groups = new Map(TODAY_GROUPS.map((g) => [g, []]));
   for (const item of picked.values()) groups.get(groupOfCategory(item.category)).push(item);
   return { day, groups: TODAY_GROUPS.map((g) => ({ group: g, items: groups.get(g) })).filter((g) => g.items.length) };
+}
+
+// Archive: one block per desk (agent), newest note first, daily desks before weekly ones.
+export function archiveByDesk(items) {
+  const desks = new Map();
+  for (const item of sortBriefings(items)) {
+    if (!item.agentName) continue;
+    if (!desks.has(item.agentName)) desks.set(item.agentName, { agent: item.agentName, period: item.period, group: groupOfCategory(item.category), items: [] });
+    desks.get(item.agentName).items.push(item);
+  }
+  const rank = (d) => (d.agent === GLOBAL_AGENT ? -1 : d.period === "daily" ? 0 : 1);
+  return [...desks.values()].sort((a, b) => rank(a) - rank(b) || TODAY_GROUPS.indexOf(a.group) - TODAY_GROUPS.indexOf(b.group) || a.agent.localeCompare(b.agent));
 }
