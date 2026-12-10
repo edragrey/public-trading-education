@@ -34,12 +34,13 @@ export function filterBriefings(items, { period = "", agent = "", category = "" 
 
 // "Today" block: the newest daily note per scout from the latest brief day, plus the latest weekly
 // note per scout from the last 7 days, grouped by topic. Works on the public card shape.
-export const TODAY_GROUPS = ["markets", "memecoins", "geopolitics", "narratives", "ecosystem"];
+export const TODAY_GROUPS = ["markets", "memecoins", "geopolitics", "social", "narratives", "ecosystem"];
 
 export function groupOfCategory(category) {
   const c = String(category || "").toLowerCase();
   if (c === "memecoins") return "memecoins";
   if (c === "geopolitics") return "geopolitics";
+  if (c === "social") return "social";
   if (c === "ecosystem") return "ecosystem";
   if (c === "ta" || c === "crypto") return "markets";
   return "narratives";

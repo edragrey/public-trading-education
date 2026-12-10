@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { filterBriefings, sortBriefings, todayByScout, globalBrief, archiveByDesk, LIST_LIMIT } from "../src/briefing-model.js";
+import { filterBriefings, sortBriefings, todayByScout, globalBrief, archiveByDesk, groupOfCategory, TODAY_GROUPS, LIST_LIMIT } from "../src/briefing-model.js";
 import { excerpt, publicDetail, publicListItem, readingMinutes, renderMarkdown, safeUrl } from "../lib/briefings.js";
 import { createBriefingsHandler, readSupabaseConfig } from "../api/briefings.js";
 
@@ -157,6 +157,55 @@ test("the Global Brief row is shown on its own, not as a scout card", () => {
   assert.equal(globalBrief(items).id, "g");
   assert.deepEqual(todayByScout(items).groups.flatMap((g) => g.items.map((i) => i.id)), ["a"]);
   assert.equal(globalBrief([items[1]]), null);
+});
+
+test("social notes get their own group, after geopolitics, and weekly groups stay intact", () => {
+  assert.equal(groupOfCategory("social"), "social");
+  assert.equal(groupOfCategory("Social"), "social");
+  assert.equal(groupOfCategory(""), "narratives");
+  assert.deepEqual(TODAY_GROUPS, ["markets", "memecoins", "geopolitics", "social", "narratives", "ecosystem"]);
+  const items = [
+    { id: "x", briefDate: "2026-12-09", updatedAt: "2", agentName: "X Scout", category: "social", period: "daily" },
+    { id: "yt", briefDate: "2026-12-09", updatedAt: "1", agentName: "YouTube Scout", category: "social", period: "daily" },
+    { id: "geo", briefDate: "2026-12-09", updatedAt: "1", agentName: "Geopolitics Scout", category: "geopolitics", period: "daily" },
+    { id: "nar", briefDate: "2026-12-09", updatedAt: "1", agentName: "Narrative Scout", category: "narratives", period: "daily" },
+    { id: "ws", briefDate: "2026-12-08", updatedAt: "1", agentName: "Social Weekly", category: "social", period: "weekly" },
+    { id: "sol", briefDate: "2026-12-07", updatedAt: "1", agentName: "Solana Watch", category: "ecosystem", period: "weekly" },
+  ];
+  const { groups } = todayByScout(items);
+  assert.deepEqual(groups.map((g) => g.group), ["geopolitics", "social", "narratives", "ecosystem"]);
+  const byPeriod = (period) => groups
+    .map(({ group, items: groupItems }) => ({ group, ids: groupItems.filter((item) => item.period === period).map((i) => i.id) }))
+    .filter((g) => g.ids.length);
+  assert.deepEqual(byPeriod("daily"), [
+    { group: "geopolitics", ids: ["geo"] },
+    { group: "social", ids: ["x", "yt"] },
+    { group: "narratives", ids: ["nar"] },
+  ]);
+  assert.deepEqual(byPeriod("weekly"), [
+    { group: "social", ids: ["ws"] },
+    { group: "ecosystem", ids: ["sol"] },
+  ]);
+  assert.deepEqual(archiveByDesk(items).map((d) => [d.agent, d.group]), [
+    ["Geopolitics Scout", "geopolitics"],
+    ["X Scout", "social"],
+    ["YouTube Scout", "social"],
+    ["Narrative Scout", "narratives"],
+    ["Social Weekly", "social"],
+    ["Solana Watch", "ecosystem"],
+  ]);
+});
+
+test("X and YouTube headings and desk blurbs are wired in both languages", () => {
+  const i18n = fs.readFileSync(new URL("../src/i18n.mjs", import.meta.url), "utf8");
+  assert.match(i18n, /briefGroupSocial: "X & YouTube"/);
+  assert.match(i18n, /briefGroupSocial: "X y YouTube"/);
+  assert.match(i18n, /"X Scout": "Daily synthesis of tracked X accounts and chatter"/);
+  assert.match(i18n, /"YouTube Scout": "Daily digest of tracked YouTube creators and chatter"/);
+  assert.match(i18n, /"X Scout": "Síntesis diaria de las cuentas de X seguidas y su conversación"/);
+  assert.match(i18n, /"YouTube Scout": "Resumen diario de los creadores de YouTube seguidos y su conversación"/);
+  const build = fs.readFileSync(new URL("../build.mjs", import.meta.url), "utf8");
+  assert.equal(build.match(/data-group-social=/g).length, 2);
 });
 
 test("archiveByDesk makes one block per desk: Global Brief first, daily before weekly, newest note first", () => {
