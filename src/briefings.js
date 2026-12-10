@@ -1,5 +1,5 @@
 // Public briefings index, filters, and reader. The API is SELECT-only.
-import { briefingId, filterBriefings, sortBriefings, todayByScout, globalBrief } from "./briefing-model.js";
+import { briefingId, filterBriefings, sortBriefings, todayByScout, globalBrief, archiveByDesk } from "./briefing-model.js";
 
 const PREFIX = document.documentElement.lang === "es" ? "/es" : "";
 const LOCALE = document.documentElement.lang === "es" ? "es-ES" : "en-GB";
@@ -229,6 +229,33 @@ function initPage(root) {
     history.replaceState(null, "", `${url.pathname}${url.search}`);
   }
 
+  function renderArchive(shown) {
+    const template = root.querySelector("template[data-card]");
+    const filtered = Boolean(state.period || state.agent || state.category);
+    const desks = labels["@desks"] || {};
+    list.replaceChildren();
+    for (const desk of archiveByDesk(shown)) {
+      const block = document.createElement("details");
+      block.className = "brief-desk";
+      if (filtered) block.open = true;
+      const summary = document.createElement("summary");
+      const name = document.createElement("span");
+      name.className = "brief-desk-name";
+      name.textContent = desk.agent;
+      const info = document.createElement("span");
+      info.className = "brief-desk-info";
+      const count = desk.items.length;
+      info.textContent = [desks[desk.agent], label(labels, desk.period), `${count} ${labels[count === 1 ? "@note" : "@notes"] || ""}`.trim(), `${labels["@latest"] || ""} ${formatDate(desk.items[0].briefDate)}`.trim()].filter(Boolean).join(" · ");
+      summary.append(name, info);
+      const ul = document.createElement("ul");
+      ul.className = "cards";
+      for (const item of desk.items) ul.append(fillCard(template, item, labels, root));
+      block.append(summary, ul);
+      list.append(block);
+    }
+    list.hidden = false;
+  }
+
   function apply() {
     const shown = filterBriefings(sortBriefings(items), state);
     writeFilters();
@@ -239,14 +266,15 @@ function initPage(root) {
       return;
     }
     none.hidden = true;
-    renderCards(list, shown, labels, root);
+    renderArchive(shown);
   }
 
-  async function renderGlobal(box) {
-    const slot = box.querySelector("[data-today-global]");
+  async function renderGlobal() {
+    const box = root.querySelector("[data-brief-global]");
+    const slot = box?.querySelector("[data-today-global]");
     if (!slot) return;
     slot.replaceChildren();
-    slot.hidden = true;
+    box.hidden = true;
     const row = globalBrief(items);
     if (!row) return;
     try {
@@ -259,40 +287,46 @@ function initPage(root) {
       body.className = "prose brief-body";
       body.innerHTML = html; // sanitised on the server (lib/briefings.js)
       slot.append(heading, body);
-      slot.hidden = false;
+      const dateSlot = box.querySelector("[data-global-date]");
+      if (dateSlot) dateSlot.textContent = formatDate(row.briefDate);
       box.hidden = false;
     } catch {
-      // The per-scout cards still show.
+      // The desk blocks below still show.
     }
   }
 
-  function renderToday() {
-    const box = root.querySelector("[data-brief-today]");
-    if (!box) return;
-    void renderGlobal(box);
-    const { day, groups } = todayByScout(items);
-    const body = box.querySelector("[data-today-groups]");
+  function renderSection(box, body, groups) {
     body.replaceChildren();
+    if (!box) return;
     if (!groups.length) {
       box.hidden = true;
       return;
     }
-    const date = formatDate(day);
-    const dateSlot = box.querySelector("[data-today-date]");
-    if (dateSlot) dateSlot.textContent = date;
     const template = root.querySelector("template[data-card]");
-    for (const { group, items: groupItems } of groups) {
+    for (const { group, entries } of groups) {
       const section = document.createElement("section");
       section.className = "brief-today-group";
       const heading = document.createElement("h3");
       heading.textContent = box.dataset[`group${group[0].toUpperCase()}${group.slice(1)}`] || group;
       const ul = document.createElement("ul");
       ul.className = "cards";
-      for (const item of groupItems) ul.append(fillCard(template, item, labels, root));
+      for (const item of entries) ul.append(fillCard(template, item, labels, root));
       section.append(heading, ul);
       body.append(section);
     }
     box.hidden = false;
+  }
+
+  function renderToday() {
+    void renderGlobal();
+    const { day, groups } = todayByScout(items);
+    const split = (period) => groups.map(({ group, items: groupItems }) => ({ group, entries: groupItems.filter((item) => item.period === period) })).filter((g) => g.entries.length);
+    const daily = root.querySelector("[data-brief-daily]");
+    const weekly = root.querySelector("[data-brief-weekly]");
+    renderSection(daily, daily?.querySelector("[data-daily-groups]"), split("daily"));
+    renderSection(weekly, weekly?.querySelector("[data-weekly-groups]"), split("weekly"));
+    const dateSlot = daily?.querySelector("[data-today-date]");
+    if (dateSlot) dateSlot.textContent = formatDate(day);
   }
 
   function renderMissing() {

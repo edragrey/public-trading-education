@@ -191,7 +191,7 @@ const oneFile = (rel) => {
   return fs.existsSync(es) ? { file: es, fallback: false } : { file: en, fallback: true };
 };
 const notice = (x) => (x.fallback ? `<p class="notice">${icon("info", "icon sm")}<span>${L.fallback}</span></p>` : "");
-const briefLabelsJson = () => JSON.stringify({ daily: L.briefDaily, weekly: L.briefWeekly, ...L.briefTopics }).replace(/</g, "\\u003c");
+const briefLabelsJson = () => JSON.stringify({ daily: L.briefDaily, weekly: L.briefWeekly, ...L.briefTopics, "@latest": L.briefLatest, "@note": L.briefNotes(1).slice(2), "@notes": L.briefNotes(2).slice(2), "@desks": L.briefDeskInfo }).replace(/</g, "\\u003c");
 const briefDataAttrs = () => {
   const attrs = [["loading", L.briefingsLoading], ["error", L.briefingsError], ["retry", L.briefingsRetry], ["missing-title", L.briefingsMissingTitle], ["missing", L.briefingsMissing], ["back", L.briefingsBack], ["minutes", L.briefMinutes], ["note", L.briefNote], ["section", L.briefings], ["home-empty", L.briefHomeEmpty], ["home-error", L.briefHomeError]];
   if (L.code === "es") attrs.push(["english", L.briefEnglish]);
@@ -569,12 +569,20 @@ ${learnBand()}
   <div data-brief-index>
     ${pageHead(L.briefings, L.briefingsTitle, L.briefingsLead)}
     ${L.code === "es" ? `<p class="notice">${icon("info", "icon sm")}<span>${esc(L.briefEnglish)}</span></p>` : ""}
-    <section class="brief-today" data-brief-today data-group-markets="${esc(L.briefGroupMarkets)}" data-group-memecoins="${esc(L.briefGroupMemecoins)}" data-group-narratives="${esc(L.briefGroupNarratives)}" data-group-geopolitics="${esc(L.briefGroupGeopolitics)}" hidden>
-      <div class="block-head"><h2>${esc(L.briefToday)}</h2><span class="muted" data-today-date></span></div>
-      <div class="brief-today-global" data-today-global hidden></div>
-      <div data-today-groups></div>
+    <section class="brief-section brief-global" data-brief-global hidden>
+      <div class="block-head"><h2>${esc(L.briefGlobalTitle)}</h2><span class="muted" data-global-date></span></div>
+      <div class="brief-today-global" data-today-global></div>
     </section>
+    <details class="brief-section brief-fold" data-brief-daily data-group-markets="${esc(L.briefGroupMarkets)}" data-group-memecoins="${esc(L.briefGroupMemecoins)}" data-group-narratives="${esc(L.briefGroupNarratives)}" data-group-geopolitics="${esc(L.briefGroupGeopolitics)}" data-group-ecosystem="${esc(L.briefGroupEcosystem)}" hidden>
+      <summary><h2>${esc(L.briefDailyTitle)}</h2><span class="muted" data-today-date></span></summary>
+      <div data-daily-groups></div>
+    </details>
+    <details class="brief-section brief-fold" data-brief-weekly data-group-markets="${esc(L.briefGroupMarkets)}" data-group-memecoins="${esc(L.briefGroupMemecoins)}" data-group-narratives="${esc(L.briefGroupNarratives)}" data-group-geopolitics="${esc(L.briefGroupGeopolitics)}" data-group-ecosystem="${esc(L.briefGroupEcosystem)}" hidden>
+      <summary><h2>${esc(L.briefWeeklyTitle)}</h2></summary>
+      <div data-weekly-groups></div>
+    </details>
     <h2 class="brief-archive-title">${esc(L.briefArchive)}</h2>
+    <p class="muted brief-archive-lead">${esc(L.briefArchiveLead)}</p>
     <div class="brief-filters" data-brief-filters>
       <div class="brief-periods" data-brief-periods role="group" aria-label="${esc(L.briefPeriod)}">
         <button type="button" data-period="" aria-pressed="true">${esc(L.briefAll)}</button>
@@ -591,7 +599,7 @@ ${learnBand()}
     </div>
     <p class="brief-status" data-brief-status role="status">${esc(L.briefingsLoading)}</p>
     <p class="muted brief-cap" data-brief-cap hidden>${esc(L.briefCap)}</p>
-    <ul class="cards" data-brief-list hidden></ul>
+    <div class="brief-archive" data-brief-list hidden></div>
     <p class="brief-none" data-brief-none hidden>${esc(L.briefingsNone)}</p>
     <div class="empty" data-brief-empty hidden><span class="band-icon">${icon("calendar")}</span><h2>${esc(L.briefingsEmptyTitle)}</h2><p>${esc(L.briefingsEmpty)}</p></div>
     ${briefCardTemplate()}

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { filterBriefings, sortBriefings, todayByScout, globalBrief, LIST_LIMIT } from "../src/briefing-model.js";
+import { filterBriefings, sortBriefings, todayByScout, globalBrief, archiveByDesk, LIST_LIMIT } from "../src/briefing-model.js";
 import { excerpt, publicDetail, publicListItem, readingMinutes, renderMarkdown, safeUrl } from "../lib/briefings.js";
 import { createBriefingsHandler, readSupabaseConfig } from "../api/briefings.js";
 
@@ -146,7 +146,7 @@ test("todayByScout takes the newest day, one note per scout, grouped by topic", 
   const { day, groups } = todayByScout(items);
   assert.equal(day, "2026-12-09");
   const ids = Object.fromEntries(groups.map((g) => [g.group, g.items.map((i) => i.id)]));
-  assert.deepEqual(ids, { markets: ["a"], memecoins: ["c"], narratives: ["e"] });
+  assert.deepEqual(ids, { markets: ["a"], memecoins: ["c"], ecosystem: ["e"] });
 });
 
 test("the Global Brief row is shown on its own, not as a scout card", () => {
@@ -157,4 +157,17 @@ test("the Global Brief row is shown on its own, not as a scout card", () => {
   assert.equal(globalBrief(items).id, "g");
   assert.deepEqual(todayByScout(items).groups.flatMap((g) => g.items.map((i) => i.id)), ["a"]);
   assert.equal(globalBrief([items[1]]), null);
+});
+
+test("archiveByDesk makes one block per desk: Global Brief first, daily before weekly, newest note first", () => {
+  const items = [
+    { id: "1", briefDate: "2026-12-07", agentName: "Solana Watch", category: "ecosystem", period: "weekly" },
+    { id: "2", briefDate: "2026-12-08", agentName: "TA Desk", category: "ta", period: "daily" },
+    { id: "3", briefDate: "2026-12-09", agentName: "TA Desk", category: "ta", period: "daily" },
+    { id: "4", briefDate: "2026-12-09", agentName: "Memecoin Report", category: "memecoins", period: "daily" },
+    { id: "5", briefDate: "2026-12-10", agentName: "Global Brief", category: "global", period: "daily" },
+  ];
+  const desks = archiveByDesk(items);
+  assert.deepEqual(desks.map((d) => d.agent), ["Global Brief", "TA Desk", "Memecoin Report", "Solana Watch"]);
+  assert.deepEqual(desks[1].items.map((i) => i.id), ["3", "2"]);
 });
