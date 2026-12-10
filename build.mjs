@@ -573,11 +573,11 @@ ${learnBand()}
       <div class="block-head"><h2>${esc(L.briefGlobalTitle)}</h2><span class="muted" data-global-date></span></div>
       <div class="brief-today-global" data-today-global></div>
     </section>
-    <details class="brief-section brief-fold" data-brief-daily data-group-markets="${esc(L.briefGroupMarkets)}" data-group-memecoins="${esc(L.briefGroupMemecoins)}" data-group-narratives="${esc(L.briefGroupNarratives)}" data-group-geopolitics="${esc(L.briefGroupGeopolitics)}" data-group-ecosystem="${esc(L.briefGroupEcosystem)}" hidden>
+    <details class="brief-section brief-fold" data-brief-daily data-group-markets="${esc(L.briefGroupMarkets)}" data-group-memecoins="${esc(L.briefGroupMemecoins)}" data-group-narratives="${esc(L.briefGroupNarratives)}" data-group-geopolitics="${esc(L.briefGroupGeopolitics)}" data-group-social="${esc(L.briefGroupSocial)}" data-group-ecosystem="${esc(L.briefGroupEcosystem)}" hidden>
       <summary><h2>${esc(L.briefDailyTitle)}</h2><span class="muted" data-today-date></span></summary>
       <div data-daily-groups></div>
     </details>
-    <details class="brief-section brief-fold" data-brief-weekly data-group-markets="${esc(L.briefGroupMarkets)}" data-group-memecoins="${esc(L.briefGroupMemecoins)}" data-group-narratives="${esc(L.briefGroupNarratives)}" data-group-geopolitics="${esc(L.briefGroupGeopolitics)}" data-group-ecosystem="${esc(L.briefGroupEcosystem)}" hidden>
+    <details class="brief-section brief-fold" data-brief-weekly data-group-markets="${esc(L.briefGroupMarkets)}" data-group-memecoins="${esc(L.briefGroupMemecoins)}" data-group-narratives="${esc(L.briefGroupNarratives)}" data-group-geopolitics="${esc(L.briefGroupGeopolitics)}" data-group-social="${esc(L.briefGroupSocial)}" data-group-ecosystem="${esc(L.briefGroupEcosystem)}" hidden>
       <summary><h2>${esc(L.briefWeeklyTitle)}</h2></summary>
       <div data-weekly-groups></div>
     </details>
