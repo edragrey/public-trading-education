@@ -119,4 +119,42 @@ El proceso no excusa un sistema que nunca funciona. Si tus conjuntos de operacio
 
 Mira tus últimas cinco operaciones (reales o de práctica). Da a cada una una nota de proceso de 0 a 5 usando la lista y luego anota el resultado. ¿En qué casilla de las cuatro cayó cada una?
 
+```practice
+{
+ "id": "mind-process-score",
+ "title": "Califica una operación por su proceso",
+ "intro": "Elige una operación reciente, real o de práctica. Puntúa la decisión, no el resultado.",
+ "fields": [
+  {
+   "key": "trade",
+   "type": "text",
+   "label": "Qué operación"
+  },
+  {
+   "key": "score",
+   "type": "number",
+   "label": "Nota de proceso, de 0 a 5",
+   "hint": "Un punto por cada punto de la lista que seguí.",
+   "min": 0,
+   "max": 5,
+   "step": 1
+  },
+  {
+   "key": "result",
+   "type": "text",
+   "label": "Resultado, con palabras (ganó, perdió, cuánto)"
+  },
+  {
+   "key": "lesson",
+   "type": "long",
+   "label": "Qué repetiría y qué cambiaría"
+  }
+ ],
+ "revisit": {
+  "days": 14,
+  "prompt": "Puntúa tu siguiente operación igual. ¿Un mal proceso a veces gana? ¿Qué te dice eso?"
+ }
+}
+```
+
 **Idea clave:** Califica la decisión, no el resultado. El buen proceso gana con el tiempo; la suerte se compensa.

@@ -100,4 +100,47 @@ Alcanzar tu límite diario significa que el sistema hizo su trabajo: evitó que 
 
 Elige tus límites diario y semanal, escríbelos en la línea 9 de tu plan de operaciones y comprueba si tu plataforma tiene una función de límite de pérdida o de enfriamiento.
 
+```practice
+{
+ "id": "mind-daily-limit",
+ "title": "Fija tus límites diario y semanal",
+ "intro": "Decídelo ahora, antes de que empiece el día. Van en la línea 9 de tu plan de operaciones.",
+ "fields": [
+  {
+   "key": "account",
+   "type": "number",
+   "label": "Mi cuenta",
+   "unit": "$"
+  },
+  {
+   "key": "pct",
+   "type": "number",
+   "label": "Límite de pérdida diaria",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "weekly",
+   "type": "number",
+   "label": "Límite de pérdida semanal",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "action",
+   "type": "long",
+   "label": "Cuando llego a un límite…",
+   "placeholder": "cierro la plataforma, salgo a caminar, anoto la fecha aquí"
+  }
+ ],
+ "calc": "risk-amount",
+ "revisit": {
+  "days": 14,
+  "prompt": "¿Llegaste a algún límite? Si fue así, ¿paraste? Si nunca te acercaste, ¿es el límite demasiado holgado para servir?"
+ }
+}
+```
+
 **Idea clave:** Decide cuánto puedes perder en un día antes de que empiece el día. Cuando lo alcances, para. Es el sistema funcionando.

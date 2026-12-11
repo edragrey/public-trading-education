@@ -149,4 +149,43 @@ Seeing a gain you didn't get can feel like a **loss**, even though you didn't lo
 
 For the next week, every time you feel the urge to jump into something because it's moving, write down: what, the price, and "FOMO". A week later, check those prices. Notice how many you're glad you didn't chase.
 
+```practice
+{
+ "id": "mind-fomo-log",
+ "title": "Name one urge to chase",
+ "intro": "The next time you feel the urge to jump into something because it is moving, fill this in before you do anything. One week later, come back and fill in the last box.",
+ "fields": [
+  {
+   "key": "what",
+   "type": "text",
+   "label": "What is moving?"
+  },
+  {
+   "key": "price",
+   "type": "number",
+   "label": "Its price when I felt the urge",
+   "unit": "$",
+   "step": "any"
+  },
+  {
+   "key": "feel",
+   "type": "text",
+   "label": "What I feel, in a few words"
+  },
+  {
+   "key": "later",
+   "type": "number",
+   "label": "Its price a week later",
+   "unit": "$",
+   "hint": "Fill this in when you come back.",
+   "step": "any"
+  }
+ ],
+ "revisit": {
+  "days": 7,
+  "prompt": "Look up the price now and fill in the last box. Are you glad you did not chase it?"
+ }
+}
+```
+
 **Key idea:** FOMO is a feeling, not a signal. Name it, run your checklist, and remember that missing a move costs nothing.

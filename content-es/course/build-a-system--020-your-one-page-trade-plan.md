@@ -110,4 +110,76 @@ Fíjate en que cada línea enlaza con una lección anterior: marcos temporales, 
 
 Rellena la plantilla con tus propias respuestas, usando la Operación 1 de Cómo funcionan los mercados como ejemplo. Donde aún no lo sepas, escribe tu mejor suposición y márcala con un signo de interrogación. Luego léela como si fuera de un desconocido: ¿podría seguirla?
 
+```practice
+{
+ "id": "system-trade-plan",
+ "title": "Escribe tu plan de operaciones de una página",
+ "intro": "Rellena las diez líneas de la plantilla. Donde aún no lo sepas, escribe tu mejor suposición con un signo de interrogación. Podrás cambiarlo después.",
+ "fields": [
+  {
+   "key": "markets",
+   "type": "text",
+   "label": "1. Mercados en los que opero"
+  },
+  {
+   "key": "timeframe",
+   "type": "text",
+   "label": "2. Marco temporal y qué más reviso"
+  },
+  {
+   "key": "setup",
+   "type": "long",
+   "label": "3. Mi setup, en una frase"
+  },
+  {
+   "key": "entry",
+   "type": "text",
+   "label": "4. Entro cuando"
+  },
+  {
+   "key": "stop",
+   "type": "text",
+   "label": "5. Mi stop va"
+  },
+  {
+   "key": "target",
+   "type": "text",
+   "label": "6. Mi objetivo va"
+  },
+  {
+   "key": "risk",
+   "type": "number",
+   "label": "7. Riesgo por operación",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "trades",
+   "type": "number",
+   "label": "8. Máximo de operaciones al día",
+   "min": 1,
+   "step": 1
+  },
+  {
+   "key": "daystop",
+   "type": "number",
+   "label": "9. Paro el día después de perder",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "never",
+   "type": "long",
+   "label": "10. No opero cuando"
+  }
+ ],
+ "revisit": {
+  "days": 7,
+  "prompt": "Vuelve a leer el plan tras tus próximas operaciones. ¿Qué línea rompiste primero? Arregla esa línea o arregla el hábito."
+ }
+}
+```
+
 **Idea clave:** Pon todo tu sistema en una página. Si una regla no se puede escribir con claridad, no se puede seguir bajo presión.

@@ -372,4 +372,40 @@ Siendo honestos sobre los límites:
 
 Anota el tamaño de tu cuenta de trading, aunque sea imaginaria. Calcula el 1 % de ella. Después escribe una frase: «En cualquier operación, no perderé más de ___ $.» Ponla donde la veas.
 
+```practice
+{
+ "id": "survive-risk-per-trade",
+ "title": "Fija tu riesgo por operación",
+ "intro": "Usa tu cuenta real o una imaginaria. Elige el porcentaje que arriesgarás en cada operación y mira cuánto son en dólares.",
+ "fields": [
+  {
+   "key": "account",
+   "type": "number",
+   "label": "Mi cuenta",
+   "unit": "$"
+  },
+  {
+   "key": "pct",
+   "type": "number",
+   "label": "Arriesgaré esto en una operación",
+   "unit": "%",
+   "hint": "Muchos traders prudentes usan en torno al 1 %.",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "sentence",
+   "type": "text",
+   "label": "Mi frase: «En cualquier operación no perderé más de…»",
+   "placeholder": "…y qué hago si una operación pierde más"
+  }
+ ],
+ "calc": "risk-amount",
+ "revisit": {
+  "days": 7,
+  "prompt": "Mira todas las operaciones de la última semana, reales o de práctica. ¿Alguna perdió más que tu límite? Si fue así, ¿qué pasó?"
+ }
+}
+```
+
 **Idea clave:** Decide lo que puedes perder antes de pensar en lo que podrías ganar. Mantenlo pequeño y mantenlo igual.

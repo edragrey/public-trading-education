@@ -105,4 +105,42 @@ Una semana es una muestra diminuta. Una mala semana **siguiendo tu plan** no es 
 
 Pon en tu calendario una revisión semanal de 20 minutos a la misma hora cada semana. Usa las cinco preguntas, aunque solo tengas operaciones de práctica.
 
+```practice
+{
+ "id": "system-weekly-review",
+ "title": "Haz tu primera revisión semanal",
+ "intro": "Veinte minutos con tu diario. Cuenta con honestidad y elige un cambio como máximo. Cada revisión nueva sustituye a esta respuesta.",
+ "fields": [
+  {
+   "key": "when",
+   "type": "text",
+   "label": "Mi día y hora de revisión"
+  },
+  {
+   "key": "followed",
+   "type": "number",
+   "label": "Operaciones en las que seguí el plan",
+   "min": 0,
+   "step": 1
+  },
+  {
+   "key": "broke",
+   "type": "number",
+   "label": "Operaciones en las que rompí el plan",
+   "min": 0,
+   "step": 1
+  },
+  {
+   "key": "change",
+   "type": "long",
+   "label": "Lo único que cambio esta semana (o «nada»)"
+  }
+ ],
+ "revisit": {
+  "days": 7,
+  "prompt": "Una semana después: ¿ayudó el cambio? Mantenlo, quítalo o prueba otra cosa."
+ }
+}
+```
+
 **Idea clave:** Una vez a la semana, lee tu diario, separa plan seguido de plan roto y cambia una cosa como máximo.

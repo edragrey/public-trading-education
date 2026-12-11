@@ -105,4 +105,42 @@ One week is a tiny sample. A bad week **following your plan** is not a reason to
 
 Put a 20-minute weekly review in your calendar for the same time each week. Use the five questions, even if you only have paper trades.
 
+```practice
+{
+ "id": "system-weekly-review",
+ "title": "Do your first weekly review",
+ "intro": "Twenty minutes with your journal. Count honestly, then pick one change at most. Each new review replaces this answer.",
+ "fields": [
+  {
+   "key": "when",
+   "type": "text",
+   "label": "My review day and time"
+  },
+  {
+   "key": "followed",
+   "type": "number",
+   "label": "Trades where I followed the plan",
+   "min": 0,
+   "step": 1
+  },
+  {
+   "key": "broke",
+   "type": "number",
+   "label": "Trades where I broke the plan",
+   "min": 0,
+   "step": 1
+  },
+  {
+   "key": "change",
+   "type": "long",
+   "label": "The one thing I change this week (or “nothing”)"
+  }
+ ],
+ "revisit": {
+  "days": 7,
+  "prompt": "A week later: did the change help? Keep it, drop it, or try something else."
+ }
+}
+```
+
 **Key idea:** Once a week, read your journal, split followed-the-plan from broke-the-plan, and change one thing at most.
