@@ -120,4 +120,50 @@ Elige cualquier gráfico de precios. Escoge una entrada imaginaria y un stop. Ca
 
 Si hiciste una operación en simulado en Cómo funcionan los mercados, calcula el tamaño de **esa** operación (Operación 1) a partir de su stop.
 
+```practice
+{
+ "id": "survive-size-from-stop",
+ "title": "Calcula tu próxima operación a partir de su stop",
+ "intro": "Usa un gráfico real y una idea real, solo con dinero de práctica. Escribe primero el stop y deja que la cuenta te dé el tamaño.",
+ "fields": [
+  {
+   "key": "account",
+   "type": "number",
+   "label": "Mi cuenta",
+   "unit": "$"
+  },
+  {
+   "key": "risk",
+   "type": "number",
+   "label": "Arriesgo",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "entry",
+   "type": "number",
+   "label": "Compro a",
+   "unit": "$"
+  },
+  {
+   "key": "stop",
+   "type": "number",
+   "label": "Mi stop está en",
+   "unit": "$"
+  },
+  {
+   "key": "why",
+   "type": "long",
+   "label": "¿Por qué el stop va ahí? ¿Qué demostraría que la idea era errónea?"
+  }
+ ],
+ "calc": "position-size",
+ "revisit": {
+  "days": 7,
+  "prompt": "Cuando se cerró la operación, ¿la pérdida en el stop fue la que habías planeado? Si no, ¿qué fue distinto: comisiones, un salto de precio, un stop que moviste?"
+ }
+}
+```
+
 **Idea clave:** Elige tu riesgo, encuentra tu stop y deja que el tamaño de la posición salga de la cuenta. Nunca al revés.

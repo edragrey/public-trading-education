@@ -120,4 +120,50 @@ Pick any price chart. Choose an imaginary entry and a stop. Work out the stop di
 
 If you made a paper trade in How markets work, size **that** trade (Trade 1) from its stop.
 
+```practice
+{
+ "id": "survive-size-from-stop",
+ "title": "Size your next trade from its stop",
+ "intro": "Use a real chart and a real idea, with practice money only. Write the stop first, then let the sum give the size.",
+ "fields": [
+  {
+   "key": "account",
+   "type": "number",
+   "label": "My account",
+   "unit": "$"
+  },
+  {
+   "key": "risk",
+   "type": "number",
+   "label": "I risk",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "entry",
+   "type": "number",
+   "label": "I buy at",
+   "unit": "$"
+  },
+  {
+   "key": "stop",
+   "type": "number",
+   "label": "My stop is at",
+   "unit": "$"
+  },
+  {
+   "key": "why",
+   "type": "long",
+   "label": "Why does the stop go there? What would prove the idea wrong?"
+  }
+ ],
+ "calc": "position-size",
+ "revisit": {
+  "days": 7,
+  "prompt": "When the trade closed, was the loss at the stop what you planned? If not, what was different: fees, a gap, a stop you moved?"
+ }
+}
+```
+
 **Key idea:** Choose your risk, find your stop, and let the position size fall out of the sum. Never the other way round.

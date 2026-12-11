@@ -372,4 +372,40 @@ Being honest about the limits:
 
 Write down your trading account size, even if it's imaginary. Work out 1% of it. Then write one sentence: "On any one trade, I will lose no more than $___." Put it somewhere you'll see it.
 
+```practice
+{
+ "id": "survive-risk-per-trade",
+ "title": "Set your risk per trade",
+ "intro": "Use your real account or an imaginary one. Pick the percentage you will risk on every trade, and see what that is in dollars.",
+ "fields": [
+  {
+   "key": "account",
+   "type": "number",
+   "label": "My account",
+   "unit": "$"
+  },
+  {
+   "key": "pct",
+   "type": "number",
+   "label": "I will risk this much on one trade",
+   "unit": "%",
+   "hint": "Many careful traders use about 1%.",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "sentence",
+   "type": "text",
+   "label": "My sentence: “On any one trade I will lose no more than…”",
+   "placeholder": "…and what I do if a trade loses more"
+  }
+ ],
+ "calc": "risk-amount",
+ "revisit": {
+  "days": 7,
+  "prompt": "Look at every trade from the past week, real or practice. Did any lose more than your limit? If one did, what happened?"
+ }
+}
+```
+
 **Key idea:** Decide what you can lose before you think about what you might win. Keep it small and keep it the same.

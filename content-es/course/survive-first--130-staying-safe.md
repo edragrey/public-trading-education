@@ -125,4 +125,33 @@ No toda moneda ruidosa es una estafa. Pero el humo hace que los precios se mueva
 
 Dedica diez minutos a tus cuentas: activa la 2FA con aplicación en todas las que puedas, guarda como marcador las direcciones reales de cualquier exchange que uses y comprueba dónde guardas tu frase semilla.
 
+```practice
+{
+ "id": "survive-account-safety",
+ "title": "Protege tus cuentas",
+ "intro": "Anota lo que has hecho y lo que falta. No escribas aquí nunca una frase de recuperación, una contraseña ni un código: solo dónde está guardada.",
+ "fields": [
+  {
+   "key": "twofa",
+   "type": "long",
+   "label": "Cuentas con 2FA con aplicación activada"
+  },
+  {
+   "key": "todo",
+   "type": "long",
+   "label": "Cuentas donde todavía no está activada"
+  },
+  {
+   "key": "where",
+   "type": "text",
+   "label": "Dónde guardo mi frase de recuperación (solo el lugar, nunca las palabras)"
+  }
+ ],
+ "revisit": {
+  "days": 30,
+  "prompt": "Compruébalo de nuevo: ¿sigue activada la 2FA en todas partes, sigue la frase donde anotaste y has abierto alguna cuenta nueva sin 2FA?"
+ }
+}
+```
+
 **Idea clave:** El dinero más fácil de perder es el dinero con el que nunca llegaste a operar. Protege tus cuentas antes que tus operaciones.

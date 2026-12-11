@@ -100,4 +100,47 @@ Hitting your daily limit means the system did its job: it stopped a bad day from
 
 Choose your daily and weekly limits, write them on line 9 of your trade plan, and check whether your platform has a loss-limit or cool-off feature.
 
+```practice
+{
+ "id": "mind-daily-limit",
+ "title": "Set your daily and weekly limits",
+ "intro": "Decide now, before the day starts. These go on line 9 of your trade plan.",
+ "fields": [
+  {
+   "key": "account",
+   "type": "number",
+   "label": "My account",
+   "unit": "$"
+  },
+  {
+   "key": "pct",
+   "type": "number",
+   "label": "Daily loss limit",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "weekly",
+   "type": "number",
+   "label": "Weekly loss limit",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "action",
+   "type": "long",
+   "label": "When I reach a limit, I…",
+   "placeholder": "close the platform, go for a walk, write the date here"
+  }
+ ],
+ "calc": "risk-amount",
+ "revisit": {
+  "days": 14,
+  "prompt": "Did you reach a limit? If so, did you stop? If you never came close, is the limit too loose to matter?"
+ }
+}
+```
+
 **Key idea:** Decide how much you can lose in a day before the day starts. When you reach it, stop. That's the system working.

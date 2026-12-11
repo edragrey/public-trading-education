@@ -125,4 +125,33 @@ Not every loud coin is a scam. But hype makes prices move fast in both direction
 
 Spend ten minutes on your accounts: turn on app-based 2FA everywhere you can, bookmark the real addresses of any exchange you use, and check where your seed phrase is kept.
 
+```practice
+{
+ "id": "survive-account-safety",
+ "title": "Lock down your accounts",
+ "intro": "Write down what you did and what is left. Never type a recovery phrase, a password or a code here: only say where it is kept.",
+ "fields": [
+  {
+   "key": "twofa",
+   "type": "long",
+   "label": "Accounts where app-based 2FA is on"
+  },
+  {
+   "key": "todo",
+   "type": "long",
+   "label": "Accounts where it is still off"
+  },
+  {
+   "key": "where",
+   "type": "text",
+   "label": "Where my recovery phrase is kept (the place only, never the words)"
+  }
+ ],
+ "revisit": {
+  "days": 30,
+  "prompt": "Check again: is 2FA still on everywhere, is the phrase still where you wrote, and did you add any new account without 2FA?"
+ }
+}
+```
+
 **Key idea:** The easiest money to lose is money you never got to trade with. Protect your accounts before you protect your trades.

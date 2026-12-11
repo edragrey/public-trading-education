@@ -149,4 +149,43 @@ Ver una ganancia que no conseguiste puede sentirse como una **pérdida**, aunque
 
 Durante la próxima semana, cada vez que sientas el impulso de lanzarte a algo porque se mueve, anota: qué, el precio y «FOMO». Una semana después, mira esos precios. Fíjate en cuántas te alegras de no haber perseguido.
 
+```practice
+{
+ "id": "mind-fomo-log",
+ "title": "Ponle nombre a un impulso de perseguir",
+ "intro": "La próxima vez que sientas el impulso de lanzarte a algo porque se mueve, rellena esto antes de hacer nada. Una semana después, vuelve y rellena la última casilla.",
+ "fields": [
+  {
+   "key": "what",
+   "type": "text",
+   "label": "¿Qué se está moviendo?"
+  },
+  {
+   "key": "price",
+   "type": "number",
+   "label": "Su precio cuando sentí el impulso",
+   "unit": "$",
+   "step": "any"
+  },
+  {
+   "key": "feel",
+   "type": "text",
+   "label": "Qué siento, en pocas palabras"
+  },
+  {
+   "key": "later",
+   "type": "number",
+   "label": "Su precio una semana después",
+   "unit": "$",
+   "hint": "Rellénalo cuando vuelvas.",
+   "step": "any"
+  }
+ ],
+ "revisit": {
+  "days": 7,
+  "prompt": "Mira el precio ahora y rellena la última casilla. ¿Te alegras de no haberlo perseguido?"
+ }
+}
+```
+
 **Idea clave:** El FOMO es una sensación, no una señal. Ponle nombre, pasa tu lista y recuerda que perder un movimiento no cuesta nada.

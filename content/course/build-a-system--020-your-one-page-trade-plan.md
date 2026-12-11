@@ -110,4 +110,76 @@ Notice every line links back to an earlier lesson: timeframes, support, stops, r
 
 Fill in the template with your own answers, using Trade 1 from How markets work as the example. Where you don't know yet, write your best guess and mark it with a question mark. Then read it as if it belonged to a stranger: could they follow it?
 
+```practice
+{
+ "id": "system-trade-plan",
+ "title": "Write your one-page trade plan",
+ "intro": "Fill in the ten lines of the template. Where you do not know yet, write your best guess with a question mark. You can change it later.",
+ "fields": [
+  {
+   "key": "markets",
+   "type": "text",
+   "label": "1. Markets I trade"
+  },
+  {
+   "key": "timeframe",
+   "type": "text",
+   "label": "2. Timeframe, and what else I check"
+  },
+  {
+   "key": "setup",
+   "type": "long",
+   "label": "3. My setup, in one sentence"
+  },
+  {
+   "key": "entry",
+   "type": "text",
+   "label": "4. I get in when"
+  },
+  {
+   "key": "stop",
+   "type": "text",
+   "label": "5. My stop goes"
+  },
+  {
+   "key": "target",
+   "type": "text",
+   "label": "6. My target goes"
+  },
+  {
+   "key": "risk",
+   "type": "number",
+   "label": "7. Risk per trade",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "trades",
+   "type": "number",
+   "label": "8. Most trades in a day",
+   "min": 1,
+   "step": 1
+  },
+  {
+   "key": "daystop",
+   "type": "number",
+   "label": "9. I stop for the day after losing",
+   "unit": "%",
+   "min": 0.1,
+   "max": 100
+  },
+  {
+   "key": "never",
+   "type": "long",
+   "label": "10. I do not trade when"
+  }
+ ],
+ "revisit": {
+  "days": 7,
+  "prompt": "Read the plan again after your next few trades. Which line did you break first? Fix that line, or fix the habit."
+ }
+}
+```
+
 **Key idea:** Put your whole system on one page. If a rule can't be written plainly, it can't be followed under pressure.

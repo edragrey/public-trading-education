@@ -2,8 +2,9 @@
 // so practice done on two devices is never lost. Pure functions, shared by owner-sync.js and the tests.
 import { cleanState, LOG_LIMIT } from "./learn-model.js";
 import { migrateKey } from "./lesson-renames.js";
+import { mergePractice } from "./practice-model.js";
 
-export const SYNC_KEYS = ["tb-learn-v1", "tb-course-completed-v1", "tb-quiz-v1", "tb-concept-progress-v1"];
+export const SYNC_KEYS = ["tb-learn-v1", "tb-course-completed-v1", "tb-quiz-v1", "tb-concept-progress-v1", "tb-practice-v1"];
 
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 
@@ -36,6 +37,7 @@ export function mergeKey(key, a, b) {
   if (b === undefined || b === null) return a;
   if (key === "tb-learn-v1") return mergeLearn(a, b);
   if (key === "tb-course-completed-v1") return [...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])].filter((s) => typeof s === "string"))];
+  if (key === "tb-practice-v1") return mergePractice(a, b); // practice answers: the later save of each task wins
   return { ...(isObj(a) ? a : {}), ...(isObj(b) ? b : {}) }; // quiz answers, glossary marks: this browser wins per item
 }
 

@@ -134,4 +134,53 @@ Si falta alguno, practica más. Las operaciones de práctica no cuestan nada.
 
 Escribe las seis puertas en una tarjeta o en una nota del móvil. En las próximas cinco operaciones simuladas que te plantees, pasa cada una por las seis y escribe las respuestas.
 
+```practice
+{
+ "id": "system-six-gates",
+ "title": "Escribe tus seis puertas",
+ "intro": "Pon cada puerta con tus palabras, como una pregunta de sí o no que puedas responder en diez segundos.",
+ "fields": [
+  {
+   "key": "g1",
+   "type": "text",
+   "label": "Puerta 1: Setup"
+  },
+  {
+   "key": "g2",
+   "type": "text",
+   "label": "Puerta 2: Stop"
+  },
+  {
+   "key": "g3",
+   "type": "text",
+   "label": "Puerta 3: Tamaño"
+  },
+  {
+   "key": "g4",
+   "type": "text",
+   "label": "Puerta 4: Recompensa"
+  },
+  {
+   "key": "g5",
+   "type": "text",
+   "label": "Puerta 5: Condiciones"
+  },
+  {
+   "key": "g6",
+   "type": "text",
+   "label": "Puerta 6: Yo"
+  },
+  {
+   "key": "skip",
+   "type": "text",
+   "label": "La puerta que más probablemente me saltaré"
+  }
+ ],
+ "revisit": {
+  "days": 7,
+  "prompt": "Piensa en las últimas cinco operaciones que te planteaste. En cada una, ¿las seis puertas dijeron sí antes de entrar? ¿Cuál te saltaste más?"
+ }
+}
+```
+
 **Idea clave:** Seis puertas, todas sí, o no hay operación. Una lista caza el error que cometerías en un mal día.
