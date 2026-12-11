@@ -115,7 +115,7 @@ function page(urlPath, title, content, { description = siteDesc(), wide = false 
 <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" data-tc="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/vendara-header.css">
 ${content.includes('class="viz ') ? '<link rel="stylesheet" href="/visuals.css">' : ""}
