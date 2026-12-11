@@ -97,6 +97,8 @@ For most beginners, NFTs are collectibles with a speculative price, not somethin
 
 ## Go deeper
 
+Work through wallets, swaps, pools and lending with the [DeFi in Practice course](/course/defi-in-practice/).
+
 <details><summary>Why "audited" doesn't mean safe</summary><p>An audit is a review of code at one moment, by one team. It can miss problems, and code can change. It lowers risk without removing it.</p></details>
 
 ## Check yourself

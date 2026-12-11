@@ -157,7 +157,7 @@ ${content}
 ${OWNER_GATE ? '<script type="module" src="/owner-sync.js"></script>' : ""}
 ${content.includes("data-anim") ? '<script src="/visuals.js" defer></script>' : ""}
 ${urlPath === "/glossary/" ? '<script type="module" src="/concept-progress.js"></script>' : ""}
-${urlPath === "/learn/" || urlPath === "/" || urlPath === "/course/" ? '<script type="module" src="/learn.js"></script>' : ""}
+${urlPath === "/learn/" || urlPath === "/" ? '<script type="module" src="/learn.js"></script>' : ""}
 ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" src="/briefings.js"></script>' : ""}
 </body>
 </html>`;
@@ -209,7 +209,8 @@ function buildSite(lang) {
   const themesBySlug = new Map(themes.map((course) => [course.slug, course]));
   const moduleOrder = new Map([...mods, ...themes].map((course, i) => [course.slug, i]));
   const themeUrl = (slug) => `/course/${slug}/`;
-  const moduleUrl = (slug) => themesBySlug.has(slug) ? themeUrl(slug) : `/course/#${slug}`;
+  const foundationsUrl = "/course/foundations/";
+  const moduleUrl = (slug) => themesBySlug.has(slug) ? themeUrl(slug) : `${foundationsUrl}#${slug}`;
   const stages = (cfg.stages || []).map((s, i) => ({ ...s, ...(ES.stages?.[i] || {}) }));
   const secLabel = (m, name) => ES.modules?.[m.slug]?.sectionNames?.[name] || name;
   const modOf = (slug) => mods.find((m) => m.slug === slug);
@@ -360,7 +361,7 @@ ${eyebrow ? `  <p class="eyebrow">${eyebrow}</p>` : ""}
     const hf = oneFile("pages/home.md").fallback;
     const first = lessons[0];
     const latest = coreAll.slice(0, 3);
-    const modsHtml = mods.map((m, i) => `<li><a class="step" href="/course/#${m.slug}">
+    const modsHtml = mods.map((m, i) => `<li><a class="step" href="${moduleUrl(m.slug)}">
     <span class="step-top"><span class="step-icon">${icon(modIcon(m.slug))}</span><span class="step-num">${L.step} ${i + 1}</span></span>
     <strong>${esc(m.title)}</strong><span class="step-sum">${esc(m.summary)}</span>
     <span class="step-count${lessonCount(m.slug) ? "" : " soon"}">${countLabel(lessonCount(m.slug))}</span>
@@ -410,42 +411,82 @@ ${market}`, { wide: true, description: h.meta.description });
         ? groupLessons(m, ls).map((g) => `${g.name ? `<h3 class="lesson-group">${esc(secLabel(m, g.name))}</h3>` : ""}<ol class="lesson-list">${g.ls.map(item).join("")}</ol>`).join("")
         : `<p class="soon-note">${L.lessonsSoon}</p>`;
     };
+    const firstModule = coreAll[0]?.module;
     const moduleHtml = (m) => {
       const i = mods.indexOf(m);
       const ls = lessons.filter((l) => l.module === m.slug);
       const coreCount = ls.filter(isCore).length;
-      return `<section class="module" id="${m.slug}">
-  <div class="module-head"><span class="step-icon">${icon(modIcon(m.slug))}</span><div><p class="eyebrow">${L.moduleWord(i + 1)} · ${countLabel(coreCount)}</p><h2>${esc(m.title)}</h2><p class="module-sum">${esc(m.summary)}</p><div class="module-progress" data-module-progress data-module="${esc(m.slug)}" data-total="${coreCount}"><span data-module-progress-label>${L.complete(0, coreCount)}</span><span class="progress-track"><span data-module-progress-bar></span></span></div></div></div>
-  ${lessonList(m, ls)}
-</section>`;
+      return `<details class="module syllabus-module" id="${m.slug}" data-foundations-module${m.slug === firstModule ? " open" : ""}>
+  <summary class="syllabus-summary">
+    <span class="step-icon">${icon(modIcon(m.slug))}</span>
+    <span class="syllabus-info">
+      <span class="eyebrow">${L.moduleWord(i + 1)}</span>
+      <strong>${esc(m.title)}</strong>
+      <span class="module-progress" data-module-progress data-module="${esc(m.slug)}" data-total="${coreCount}"><span data-module-progress-label>${L.complete(0, coreCount)}</span><span class="progress-track" aria-hidden="true"><span data-module-progress-bar></span></span></span>
+    </span>
+    ${icon("chevron", "icon sm syllabus-chevron")}
+  </summary>
+  <div class="syllabus-lessons">
+    <p class="module-sum">${esc(m.summary)}</p>
+    ${lessonList(m, ls)}
+  </div>
+</details>`;
     };
     const sections = stages.length
-      ? stages.map((st) => `<div class="stage"><header class="stage-head"><h2 class="stage-title">${esc(st.title)}</h2><p>${esc(st.summary)}</p></header>${st.modules.map((s) => mods.find((m) => m.slug === s)).filter(Boolean).map(moduleHtml).join("")}</div>`).join("")
+      ? stages.map((st) => `<details class="syllabus-stage" data-foundations-stage${st.modules.includes(firstModule) ? " open" : ""}>
+  <summary class="syllabus-summary">
+    <span class="syllabus-info"><strong>${esc(st.title)}</strong><span class="syllabus-description">${esc(st.summary)}</span></span>
+    ${icon("chevron", "icon sm syllabus-chevron")}
+  </summary>
+  <div class="syllabus-stage-modules">${st.modules.map(modOf).filter(Boolean).map(moduleHtml).join("")}</div>
+</details>`).join("")
       : mods.map(moduleHtml).join("");
 
-    const progress = (lessonTotal, reset = false) => `<div class="course-progress" data-course-progress data-total="${lessonTotal}">
-  <div><strong data-course-progress-label>${L.lessonsComplete(0, lessonTotal)}</strong><span data-progress-where>${L.savedDevice}</span></div>
-  <span class="progress-track"><span data-course-progress-bar></span></span>
+    const progress = (lessonTotal, { reset = false, catalogue = false } = {}) => `<div class="course-progress" data-course-progress data-total="${lessonTotal}">
+  <div><strong data-course-progress-label>${L.lessonsComplete(0, lessonTotal)}</strong>${catalogue ? "" : `<span data-progress-where>${L.savedDevice}</span>`}</div>
+  <span class="progress-track" aria-hidden="true"><span data-course-progress-bar></span></span>
   ${reset ? `<button type="button" class="text-button" data-reset-progress>${L.resetProgress}</button>` : ""}
 </div>`;
-    const themesHtml = themes.map((course) => card({
-      url: themeUrl(course.slug),
-      meta: { title: course.title, summary: course.summary },
-    }, { meta: countLabel(lessonCount(course.slug)) })).join("");
-    page("/course/", L.nav.course, `${pageHead("", L.nav.course, L.courseCatalogueLead,
-      `<p class="cta"><a class="btn ghost" href="#foundations">${L.courseTitle} ${icon("arrow", "icon xs")}</a></p>`)}
-${themes.length ? `<section class="block" aria-labelledby="course-themes">
-  <div class="block-head"><h2 id="course-themes">${L.courseThemes}</h2></div>
-  <ul class="cards${themes.length === 1 ? " solo" : ""}">${themesHtml}</ul>
+    const firstLesson = coreAll[0]?.url || foundationsUrl;
+    const foundationsLessons = JSON.stringify(coreAll.map((l) => ({
+      slug: l.slug, module: l.module, title: l.meta.title, url: L.prefix + l.url,
+    }))).replace(/</g, "\\u003c");
+    const action = `<a class="btn" href="${firstLesson}" data-foundations-action><span data-foundations-action-label>${L.startCourse}</span>${icon("arrow", "icon xs")}</a>`;
+    const lessonData = `<script type="application/json" data-foundations-lessons>${foundationsLessons}</script>`;
+    const themesHtml = themes.map((course) => `<li class="course-option">
+  <h3>${esc(course.title)}</h3>
+  <p>${esc(course.summary)}</p>
+  <p class="course-option-meta">${esc([countLabel(lessonCount(course.slug)), course.exercise].filter(Boolean).join(" · "))}</p>
+  <a class="btn ghost" href="${themeUrl(course.slug)}" aria-label="${esc(L.viewCourseNamed(course.title))}">${L.viewCourse} ${icon("arrow", "icon xs")}</a>
+</li>`).join("");
+    page("/course/", L.nav.course, `${pageHead("", L.nav.course, L.courseCatalogueLead)}
+<section class="course-option course-option-foundations" aria-labelledby="foundations-heading" data-foundations-catalogue>
+  <p class="eyebrow">${L.courseStartHere}</p>
+  <h2 id="foundations-heading">${L.courseTitle}</h2>
+  <p>${L.foundationsSummary}</p>
+  <p class="course-option-meta">${esc([L.stageCount(stages.length), L.modules(mods.length), countLabel(total)].join(" · "))}</p>
+  ${progress(total, { catalogue: true })}
+  <div class="course-option-actions">
+    ${action}
+    <a class="text-button" href="${foundationsUrl}" data-foundations-url data-foundations-modules="${esc(mods.map((m) => m.slug).join(" "))}">${L.viewSyllabus}</a>
+  </div>
+  ${lessonData}
+</section>
+${themes.length ? `<section class="course-themes" aria-labelledby="course-themes">
+  <h2 id="course-themes">${L.courseThemes}</h2>
+  <ul class="course-options">${themesHtml}</ul>
 </section>` : ""}
-<section class="block" id="foundations" aria-labelledby="foundations-heading">
-  <div class="block-head"><h2 id="foundations-heading">${L.courseTitle}</h2></div>
-  <p>${L.courseLead(mods.length)}</p>
-  <ul class="facts"><li>${icon("book", "icon sm")}${L.modules(mods.length)}</li><li>${icon("pen", "icon sm")}${L.lessonsSoFar(total)}</li><li>${icon("check", "icon sm")}${ACCOUNTS ? L.freeAccount : L.freeNoSignup}</li></ul>
-  ${learnBand()}
-  ${progress(total, true)}
-  <div class="modules">${sections}</div>
-</section>`, { wide: true });
+<p class="course-daily"><a href="/learn/">${L.dailyPractice} ${icon("arrow", "icon xs")}</a></p>`, { wide: true });
+
+    page(foundationsUrl, L.courseTitle, `
+<p class="crumb"><a href="/course/">${L.nav.course}</a></p>
+${pageHead("", L.courseTitle, L.courseLead(mods.length))}
+<div class="foundations-syllabus" data-foundations-syllabus>
+  ${lessonData}
+  ${progress(total, { reset: true })}
+  <div class="course-option-actions">${action}</div>
+  <div class="modules" id="syllabus">${sections}</div>
+</div>`, { wide: true });
 
     for (const course of themes) {
       const ls = lessons.filter((l) => l.module === course.slug);
@@ -484,7 +525,7 @@ ${progress(lessonCount(course.slug))}
       ? `<a class="pager-card" href="${next.url}"><span class="eyebrow">${L.nextLesson}</span><span class="pager-title">${esc(next.meta.title)}</span>${icon("arrow")}</a>`
       : (nf
         ? `<a class="pager-card" href="${nf.url}"><span class="eyebrow">${esc(L.nextModule(nm.title))}</span><span class="pager-title">${esc(nf.meta.title)}</span>${icon("arrow")}</a>`
-        : `<a class="pager-card" href="${theme ? themeUrl(theme.slug) : "/course/"}"><span class="eyebrow">${L.endCourse}</span><span class="pager-title">${L.backCourse}</span>${icon("arrow")}</a>`)}</nav>
+        : `<a class="pager-card" href="${theme ? themeUrl(theme.slug) : foundationsUrl}"><span class="eyebrow">${L.endCourse}</span><span class="pager-title">${L.backCourse}</span>${icon("arrow")}</a>`)}</nav>
 </article>`, { description: l.meta.summary });
     }
   }
@@ -540,7 +581,7 @@ ${progress(lessonCount(course.slug))}
     });
     const learnData = {
       lessons: learnLessons,
-      modules: mods.map((m) => ({ slug: m.slug, title: m.title, url: `${P}/course/#${m.slug}` })),
+      modules: mods.map((m) => ({ slug: m.slug, title: m.title, url: `${P}${moduleUrl(m.slug)}` })),
       stages: stages.map((st) => ({ title: st.title, modules: st.modules })),
       scenarios: scen,
     };
