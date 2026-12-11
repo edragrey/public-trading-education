@@ -119,4 +119,42 @@ Process doesn't excuse a system that never works. If your sets of trades, follow
 
 Look at your last five trades (real or paper). Give each a process score from 0 to 5 using the checklist, and then note the result. Which box of the four did each fall in?
 
+```practice
+{
+ "id": "mind-process-score",
+ "title": "Grade one trade by its process",
+ "intro": "Pick one recent trade, real or practice. Score the decision, not the result.",
+ "fields": [
+  {
+   "key": "trade",
+   "type": "text",
+   "label": "Which trade"
+  },
+  {
+   "key": "score",
+   "type": "number",
+   "label": "Process score, 0 to 5",
+   "hint": "One point for each checklist item I followed.",
+   "min": 0,
+   "max": 5,
+   "step": 1
+  },
+  {
+   "key": "result",
+   "type": "text",
+   "label": "Result, in words (won, lost, how much)"
+  },
+  {
+   "key": "lesson",
+   "type": "long",
+   "label": "What I would repeat, and what I would change"
+  }
+ ],
+ "revisit": {
+  "days": 14,
+  "prompt": "Score your next trade the same way. Does a bad process still sometimes win? What does that tell you?"
+ }
+}
+```
+
 **Key idea:** Grade the decision, not the outcome. Good process wins over time; luck evens out.

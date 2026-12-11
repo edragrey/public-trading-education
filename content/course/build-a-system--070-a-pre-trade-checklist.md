@@ -134,4 +134,53 @@ If one is missing, practise more. The paper trades cost nothing.
 
 Write the six gates on a card or a phone note. For the next five pretend trades you consider, run every one through all six and write the answers down.
 
+```practice
+{
+ "id": "system-six-gates",
+ "title": "Write your six gates",
+ "intro": "Put each gate in your own words, as a yes-or-no question you can answer in ten seconds.",
+ "fields": [
+  {
+   "key": "g1",
+   "type": "text",
+   "label": "Gate 1: Setup"
+  },
+  {
+   "key": "g2",
+   "type": "text",
+   "label": "Gate 2: Stop"
+  },
+  {
+   "key": "g3",
+   "type": "text",
+   "label": "Gate 3: Size"
+  },
+  {
+   "key": "g4",
+   "type": "text",
+   "label": "Gate 4: Reward"
+  },
+  {
+   "key": "g5",
+   "type": "text",
+   "label": "Gate 5: Conditions"
+  },
+  {
+   "key": "g6",
+   "type": "text",
+   "label": "Gate 6: Me"
+  },
+  {
+   "key": "skip",
+   "type": "text",
+   "label": "The gate I am most likely to skip"
+  }
+ ],
+ "revisit": {
+  "days": 7,
+  "prompt": "Think of the last five trades you considered. For each one, did all six gates say yes before you entered? Which gate did you skip most?"
+ }
+}
+```
+
 **Key idea:** Six gates, all yes, or no trade. A checklist catches the mistake you'd make on a bad day.

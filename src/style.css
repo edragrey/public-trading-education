@@ -706,3 +706,28 @@ details[open] > .syllabus-summary .syllabus-chevron { transform: rotate(180deg);
 .syllabus-module .module-progress { margin-top: 3px; }
 .syllabus-lessons { padding: 0 12px 12px; }
 .syllabus-lessons .lesson-list, .syllabus-lessons .soon-note { margin-left: 0; }
+
+/* Practice tasks (lib/practice.js, src/practice.js): a small saved form inside a lesson. */
+.practice { margin: 28px 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 16px; box-shadow: var(--shadow); }
+.practice-eyebrow { margin: 0 0 4px; font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.practice-title { margin: 0 0 8px; font-size: 1.25rem; }
+.practice-intro { margin: 0 0 14px; color: var(--muted); }
+.practice-fields { display: grid; gap: 14px; }
+.practice-field { display: grid; gap: 4px; font-weight: 600; }
+.practice-hint { font-weight: 400; font-size: .92rem; color: var(--muted); }
+.practice-num { display: inline-flex; align-items: center; gap: 6px; }
+.practice-field input, .practice-field textarea { font: 500 1.05rem var(--sans); color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; width: 100%; box-sizing: border-box; }
+.practice-num input { width: 9em; max-width: 100%; }
+.practice-field textarea { resize: vertical; min-height: 5.5em; }
+.practice-field input:focus, .practice-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.practice-out { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-weight: 600; }
+.practice-out[data-tone="bad"] { background: var(--loss-soft); color: var(--loss); }
+.practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.practice-actions .btn { cursor: pointer; font-family: inherit; }
+.practice-status { color: var(--muted); font-size: .95rem; }
+.practice-review { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); }
+.practice-review[data-state="due"] { border-color: var(--accent); background: var(--accent-soft); }
+.practice-review-q { margin: 0 0 6px; font-weight: 600; }
+.practice-review-when { margin: 0 0 8px; color: var(--muted); }
+.practice-review .btn { cursor: pointer; font-family: inherit; padding: 8px 16px; font-size: .95rem; }
+.practice .neg { color: var(--loss); font-weight: 600; }
