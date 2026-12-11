@@ -207,6 +207,7 @@ function buildSite(lang) {
   const mods = cfg.modules.map((m) => ({ ...m, ...(ES.modules?.[m.slug] || {}) }));
   const themes = (cfg.themes || []).map((course) => ({ ...course, ...ES.themes?.[course.slug] }));
   const themesBySlug = new Map(themes.map((course) => [course.slug, course]));
+  const studyThemes = (cfg.studyThemes || []).map((course) => ({ ...course, ...ES.studyThemes?.[course.slug] }));
   const moduleOrder = new Map([...mods, ...themes].map((course, i) => [course.slug, i]));
   const themeUrl = (slug) => `/course/${slug}/`;
   const foundationsUrl = "/course/foundations/";
@@ -442,7 +443,7 @@ ${market}`, { wide: true, description: h.meta.description });
 </details>`).join("")
       : mods.map(moduleHtml).join("");
 
-    const progress = (lessonTotal, { reset = false, catalogue = false } = {}) => `<div class="course-progress" data-course-progress data-total="${lessonTotal}">
+    const progress = (lessonTotal, { reset = false, catalogue = false, slugs = null } = {}) => `<div class="course-progress" data-course-progress data-total="${lessonTotal}"${slugs ? ` data-progress-slugs="${esc(slugs.join(" "))}"` : ""}>
   <div><strong data-course-progress-label>${L.lessonsComplete(0, lessonTotal)}</strong>${catalogue ? "" : `<span data-progress-where>${L.savedDevice}</span>`}</div>
   <span class="progress-track" aria-hidden="true"><span data-course-progress-bar></span></span>
   ${reset ? `<button type="button" class="text-button" data-reset-progress>${L.resetProgress}</button>` : ""}
@@ -453,16 +454,29 @@ ${market}`, { wide: true, description: h.meta.description });
     }))).replace(/</g, "\\u003c");
     const action = `<a class="btn" href="${firstLesson}" data-foundations-action><span data-foundations-action-label>${L.startCourse}</span>${icon("arrow", "icon xs")}</a>`;
     const lessonData = `<script type="application/json" data-foundations-lessons>${foundationsLessons}</script>`;
-    const themesHtml = themes.map((course) => `<li class="course-option">
+    const studyLessons = (course) => coreAll.filter((lesson) => course.selectors.some((selector) =>
+      lesson.module === selector.module
+      && (selector.min === undefined || lesson.order >= selector.min)
+      && (selector.max === undefined || lesson.order <= selector.max)
+      && (!selector.include || selector.include.includes(lesson.slug))
+      && (!selector.exclude || !selector.exclude.includes(lesson.slug))
+    ));
+    const cards = [
+      ...studyThemes.map((course) => ({ ...course, url: `/course/topics-${course.slug}/`, lessons: studyLessons(course) })),
+      ...themes.map((course) => ({ ...course, url: themeUrl(course.slug), lessons: lessons.filter((lesson) => lesson.module === course.slug && isCore(lesson)) })),
+    ];
+    const themesHtml = cards.map((course) => `<li class="course-option">
+  <img class="course-cover" src="/course-covers/${esc(course.image)}.webp" alt="" width="768" height="432" loading="lazy">
   <h3>${esc(course.title)}</h3>
   <p>${esc(course.summary)}</p>
-  <p class="course-option-meta">${esc([countLabel(lessonCount(course.slug)), course.exercise].filter(Boolean).join(" · "))}</p>
-  <a class="btn ghost" href="${themeUrl(course.slug)}" aria-label="${esc(L.viewCourseNamed(course.title))}">${L.viewCourse} ${icon("arrow", "icon xs")}</a>
+  <p class="course-option-meta">${esc([countLabel(course.lessons.length), course.exercise].filter(Boolean).join(" · "))}</p>
+  ${progress(course.lessons.length, { catalogue: true, slugs: course.lessons.map((lesson) => lesson.slug) })}
+  <a class="btn ghost" href="${course.url}" aria-label="${esc(L.viewCourseNamed(course.title))}">${L.viewCourse} ${icon("arrow", "icon xs")}</a>
 </li>`).join("");
     page("/course/", L.nav.course, `${pageHead("", L.nav.course, L.courseCatalogueLead)}
 <section class="course-option course-option-foundations" aria-labelledby="foundations-heading" data-foundations-catalogue>
   <p class="eyebrow">${L.courseStartHere}</p>
-  <h2 id="foundations-heading">${L.courseTitle}</h2>
+  <h2 id="foundations-heading">${L.learningPath}</h2>
   <p>${L.foundationsSummary}</p>
   <p class="course-option-meta">${esc([L.stageCount(stages.length), L.modules(mods.length), countLabel(total)].join(" · "))}</p>
   ${progress(total, { catalogue: true })}
@@ -487,6 +501,20 @@ ${pageHead("", L.courseTitle, L.courseLead(mods.length))}
   <div class="course-option-actions">${action}</div>
   <div class="modules" id="syllabus">${sections}</div>
 </div>`, { wide: true });
+
+    for (const course of studyThemes) {
+      const selected = studyLessons(course);
+      const sections = mods.map((module) => {
+        const moduleLessons = selected.filter((lesson) => lesson.module === module.slug);
+        if (!moduleLessons.length) return "";
+        return `<section class="module"><h2>${esc(module.title)}</h2>${lessonList(module, moduleLessons)}</section>`;
+      }).join("");
+      page(`/course/topics-${course.slug}/`, course.title, `
+<p class="crumb"><a href="/course/">${L.nav.course}</a></p>
+${pageHead("", esc(course.title), esc(course.summary))}
+${progress(selected.length, { slugs: selected.map((lesson) => lesson.slug) })}
+<div class="modules">${sections}</div>`, { wide: true, description: course.summary });
+    }
 
     for (const course of themes) {
       const ls = lessons.filter((l) => l.module === course.slug);
@@ -845,4 +873,5 @@ fs.writeFileSync(path.join(out, "robots.txt"), OWNER_GATE ? "User-agent: *\nDisa
 for (const f of ["style.css", "vendara-header.css", "site.js", "theme.js", "vendara-logo.png", "vendara-logo-dark.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 // Lesson images (compressed webp/svg, credited in the lesson): src/visuals/ -> /visuals/
 fs.cpSync(path.join(root, "src", "visuals"), path.join(out, "visuals"), { recursive: true });
+fs.cpSync(path.join(root, "src", "course-covers"), path.join(out, "course-covers"), { recursive: true });
 console.log(`Built EN ${stats.en.lessons} lesson(s) and ES ${stats.es.lessons} lesson(s) (${stats.es.fallbacks} not translated yet, shown in English) into dist/. Accounts ${ACCOUNTS ? "ON" : "off (env vars not set)"}. Owner gate ${OWNER_GATE ? "ON (whole site private)" : "off"}.`);

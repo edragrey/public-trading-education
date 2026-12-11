@@ -395,7 +395,9 @@ const updateCompletionUi = () => {
   document.querySelectorAll("[data-course-progress]").forEach((box) => {
     const rows = [...document.querySelectorAll("[data-course-lesson]")];
     const total = Number(box.dataset.total) || rows.length;
-    const slugs = foundations?.contains(box) ? foundationsLessons.map((lesson) => lesson.slug) : rows.map((row) => row.dataset.lessonSlug);
+    const slugs = box.dataset.progressSlugs
+      ? box.dataset.progressSlugs.split(" ")
+      : foundations?.contains(box) ? foundationsLessons.map((lesson) => lesson.slug) : rows.map((row) => row.dataset.lessonSlug);
     const count = slugs.filter((slug) => done.has(slug)).length;
     const label = box.querySelector("[data-course-progress-label]");
     const bar = box.querySelector("[data-course-progress-bar]");

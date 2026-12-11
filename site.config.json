@@ -84,13 +84,15 @@
       "slug": "memes-and-narratives",
       "title": "Trading Memes & Narratives",
       "summary": "Follow a crypto story from first attention to a simulated trade decision. Read liquidity, estimate costs and replay the outcome.",
-      "exercise": "Simulated trade replay"
+      "exercise": "Simulated trade replay",
+      "image": "memes"
     },
     {
       "slug": "defi-in-practice",
       "title": "DeFi in Practice",
       "summary": "Work through wallets, swaps, liquidity pools and lending. Calculate what you would earn, how you could lose money and what it would take to get out.",
-      "exercise": "DeFi stress test"
+      "exercise": "DeFi stress test",
+      "image": "defi"
     }
   ],
   "marketToday": {
@@ -229,6 +231,146 @@
           "Putting it together": "Todo junto"
         }
       }
+    },
+    "studyThemes": {
+      "trading-basics": {
+        "title": "Fundamentos del trading",
+        "summary": "Empieza por el lenguaje de los mercados, las órdenes, las matemáticas y las fuerzas que mueven los precios."
+      },
+      "risk-and-position-sizing": {
+        "title": "Riesgo y tamaño de posición",
+        "summary": "Calcula el tamaño de una posición y aprende sobre stops, apalancamiento y costes."
+      },
+      "market-analysis": {
+        "title": "Análisis de mercados",
+        "summary": "Aprende a leer gráficos, estructura del precio, volumen, indicadores y la historia detrás de un activo."
+      },
+      "macro-and-global-markets": {
+        "title": "Macro y mercados globales",
+        "summary": "Explora acciones, bonos, divisas, materias primas, liquidez y las fuerzas que conectan los mercados."
+      },
+      "building-a-trading-plan": {
+        "title": "Crear un plan de trading",
+        "summary": "Convierte entradas, salidas, gestión y revisiones en un plan que puedas poner a prueba."
+      },
+      "trading-psychology": {
+        "title": "Psicología del trading",
+        "summary": "Comprende el miedo, el FOMO, las rachas de pérdidas y los hábitos que ayudan a seguir un plan."
+      },
+      "real-market-case-studies": {
+        "title": "Casos reales de mercado",
+        "summary": "Estudia acontecimientos históricos y practica cómo explicar situaciones de tensión en el mercado."
+      }
     }
-  }
+  },
+  "studyThemes": [
+    {
+      "slug": "trading-basics",
+      "title": "Trading Foundations",
+      "summary": "Start with the language of markets, orders, trading maths and the forces behind prices.",
+      "image": "foundations",
+      "selectors": [
+        {
+          "module": "start-here"
+        },
+        {
+          "module": "how-markets-work"
+        },
+        {
+          "module": "trading-math"
+        },
+        {
+          "module": "how-markets-really-work",
+          "max": 50
+        },
+        {
+          "module": "going-further",
+          "min": 50
+        }
+      ]
+    },
+    {
+      "slug": "risk-and-position-sizing",
+      "title": "Risk & Position Sizing",
+      "summary": "Work out position size and understand stops, leverage and the costs of a trade.",
+      "image": "risk",
+      "selectors": [
+        {
+          "module": "survive-first"
+        }
+      ]
+    },
+    {
+      "slug": "market-analysis",
+      "title": "Market Analysis",
+      "summary": "Read charts, price structure, volume, indicators and the story behind an asset.",
+      "image": "analysis",
+      "selectors": [
+        {
+          "module": "read-the-market",
+          "exclude": [
+            "interest-rates-inflation-and-the-dollar"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "macro-and-global-markets",
+      "title": "Macro & Global Markets",
+      "summary": "Explore stocks, bonds, currencies, commodities, liquidity and the forces that connect markets.",
+      "image": "macro",
+      "selectors": [
+        {
+          "module": "how-markets-really-work",
+          "min": 60
+        },
+        {
+          "module": "the-big-markets"
+        },
+        {
+          "module": "read-the-market",
+          "include": [
+            "interest-rates-inflation-and-the-dollar"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "building-a-trading-plan",
+      "title": "Building a Trading Plan",
+      "summary": "Turn entries, exits, position management and reviews into a plan you can test.",
+      "image": "plan",
+      "selectors": [
+        {
+          "module": "build-a-system"
+        },
+        {
+          "module": "finish-line"
+        }
+      ]
+    },
+    {
+      "slug": "trading-psychology",
+      "title": "Trading Psychology",
+      "summary": "Understand fear, FOMO, losing streaks and habits that help you follow a plan.",
+      "image": "psychology",
+      "selectors": [
+        {
+          "module": "the-traders-mind"
+        }
+      ]
+    },
+    {
+      "slug": "real-market-case-studies",
+      "title": "Real Market Case Studies",
+      "summary": "Study historical events and practise explaining how market stress unfolded.",
+      "image": "cases",
+      "selectors": [
+        {
+          "module": "going-further",
+          "max": 40
+        }
+      ]
+    }
+  ]
 }

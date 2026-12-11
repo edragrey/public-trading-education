@@ -688,6 +688,8 @@ a.tile:hover { border-color: var(--accent); color: var(--ink); }
 .course-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
 .course-options .course-option { display: flex; flex-direction: column; align-items: flex-start; }
 .course-options .course-option .btn { margin-top: auto; }
+.course-options .course-progress { align-self: stretch; width: 100%; margin: 4px 0 14px; }
+.course-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(var(--radius) - 5px); margin-bottom: 16px; }
 .course-daily { margin: 22px 0 0; }
 .course-daily a { display: inline-flex; align-items: center; gap: 8px; }
 .syllabus-stage { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
