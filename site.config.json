@@ -85,14 +85,22 @@
       "title": "Trading Memes & Narratives",
       "summary": "Follow a crypto story from first attention to a simulated trade decision. Read liquidity, estimate costs and replay the outcome.",
       "exercise": "Simulated trade replay",
-      "image": "memes"
+      "image": "memes",
+      "relatedLessons": [
+        "narratives-and-hype-cycles",
+        "volume-and-liquidity"
+      ]
     },
     {
       "slug": "defi-in-practice",
       "title": "DeFi in Practice",
       "summary": "Work through wallets, swaps, liquidity pools and lending. Calculate what you would earn, how you could lose money and what it would take to get out.",
       "exercise": "DeFi stress test",
-      "image": "defi"
+      "image": "defi",
+      "relatedLessons": [
+        "defi-stablecoins-and-nfts",
+        "case-study-terra-ust-collapse"
+      ]
     }
   ],
   "marketToday": {
@@ -235,7 +243,7 @@
     "studyThemes": {
       "trading-basics": {
         "title": "Fundamentos del trading",
-        "summary": "Empieza por el lenguaje de los mercados, las órdenes, las matemáticas y las fuerzas que mueven los precios."
+        "summary": "Aprende sobre mercados, órdenes, gráficos y los cálculos para tu primera operación simulada."
       },
       "risk-and-position-sizing": {
         "title": "Riesgo y tamaño de posición",
@@ -260,6 +268,10 @@
       "real-market-case-studies": {
         "title": "Casos reales de mercado",
         "summary": "Estudia acontecimientos históricos y practica cómo explicar situaciones de tensión en el mercado."
+      },
+      "leverage-and-derivatives": {
+        "title": "Apalancamiento y derivados",
+        "summary": "Entiende los futuros, el margen, las liquidaciones, la financiación y cómo el apalancamiento puede mover los mercados."
       }
     }
   },
@@ -267,25 +279,34 @@
     {
       "slug": "trading-basics",
       "title": "Trading Foundations",
-      "summary": "Start with the language of markets, orders, trading maths and the forces behind prices.",
+      "summary": "Learn markets, orders, charts and the maths behind a first practice trade.",
       "image": "foundations",
       "selectors": [
         {
           "module": "start-here"
         },
         {
-          "module": "how-markets-work"
+          "module": "how-markets-work",
+          "exclude": [
+            "futures-and-options"
+          ]
         },
         {
           "module": "trading-math"
         },
         {
           "module": "how-markets-really-work",
-          "max": 50
+          "max": 50,
+          "exclude": [
+            "leverage-as-a-price-force"
+          ]
         },
         {
           "module": "going-further",
-          "min": 50
+          "min": 50,
+          "include": [
+            "defi-stablecoins-and-nfts"
+          ]
         }
       ]
     },
@@ -296,7 +317,51 @@
       "image": "risk",
       "selectors": [
         {
-          "module": "survive-first"
+          "module": "survive-first",
+          "exclude": [
+            "what-happens-when-you-get-liquidated",
+            "perpetual-futures-and-funding",
+            "compare-leveraged-positions"
+          ]
+        },
+        {
+          "module": "going-further",
+          "include": [
+            "rules-regulators-and-scams"
+          ]
+        }
+      ],
+      "relatedLessons": [
+        "can-you-get-in-and-out",
+        "write-a-trade-or-pass-plan"
+      ]
+    },
+    {
+      "slug": "leverage-and-derivatives",
+      "title": "Leverage & Derivatives",
+      "summary": "Understand futures, margin, liquidation, funding and how leveraged positions can move markets.",
+      "image": "leverage",
+      "selectors": [
+        {
+          "module": "how-markets-work",
+          "include": [
+            "futures-and-options"
+          ]
+        },
+        {
+          "module": "survive-first",
+          "include": [
+            "leverage-in-plain-words",
+            "what-happens-when-you-get-liquidated",
+            "perpetual-futures-and-funding",
+            "compare-leveraged-positions"
+          ]
+        },
+        {
+          "module": "how-markets-really-work",
+          "include": [
+            "leverage-as-a-price-force"
+          ]
         }
       ]
     },
@@ -333,6 +398,17 @@
             "interest-rates-inflation-and-the-dollar"
           ]
         }
+      ],
+      "firstLessons": [
+        "interest-rates-inflation-and-the-dollar",
+        "macro-central-banks-rates-and-money",
+        "macro-inflation-the-dollar-and-risk-on-risk-off",
+        "global-events-and-geopolitics"
+      ],
+      "lastLessons": [
+        "market-cycles",
+        "bitcoin-bear-markets-in-numbers",
+        "the-halving-in-numbers"
       ]
     },
     {
@@ -345,8 +421,23 @@
           "module": "build-a-system"
         },
         {
-          "module": "finish-line"
+          "module": "finish-line",
+          "exclude": [
+            "you-finished-what-now"
+          ]
+        },
+        {
+          "module": "going-further",
+          "include": [
+            "taxes-in-plain-words",
+            "building-a-simple-portfolio"
+          ]
         }
+      ],
+      "relatedLessons": [
+        "why-selling-is-harder-than-buying",
+        "fomo",
+        "routines"
       ]
     },
     {
@@ -370,6 +461,13 @@
           "module": "going-further",
           "max": 40
         }
+      ],
+      "relatedLessons": [
+        "defi-stablecoins-and-nfts",
+        "where-you-trade",
+        "going-long-and-short",
+        "leverage-in-plain-words",
+        "volume-and-liquidity"
       ]
     }
   ]

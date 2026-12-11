@@ -1,10 +1,10 @@
 ---
 title: Size your trade from your stop, not your gut
 module: survive-first
-order: 30
-summary: How to work out how big a trade should be, using only three numbers, so a wrong trade costs exactly what you planned.
+order: 40
+summary: How to work out how big a trade should be, using only three numbers, to estimate a planned loss, with execution costs and gaps in mind.
 date: 2026-11-21
-needs: how-much-to-risk-on-one-trade
+needs: how-much-to-risk-on-one-trade, stop-losses
 ---
 
 Most beginners pick a trade size by feel: "I'll put $500 in, that seems about right." This lesson replaces that feeling with a small sum you can do in your head.

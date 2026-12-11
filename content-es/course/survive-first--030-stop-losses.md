@@ -1,13 +1,13 @@
 ---
 title: "Stop loss: qué son y dónde se colocan"
 module: survive-first
-order: 40
+order: 30
 summary: Qué hace un stop loss, los dos tipos principales, dónde colocarlo para que signifique algo y las formas honestas en que los stops pueden fallarte.
 date: 2026-11-21
-needs: size-your-trade-from-your-stop, order-types
+needs: how-much-to-risk-on-one-trade, order-types
 ---
 
-Las dos últimas lecciones decían una y otra vez «tu stop». Esta explica qué es realmente un stop y lo más difícil: decidir dónde va.
+Un stop es una salida prevista si el precio se mueve en tu contra. Esta lección explica cómo funciona y cómo pensar dónde colocarlo.
 
 ## Primero, dos palabras
 

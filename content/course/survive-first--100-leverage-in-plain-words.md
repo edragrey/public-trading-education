@@ -13,7 +13,7 @@ You'll see leverage everywhere in crypto: "10x", "50x", "100x" on every exchange
 ## Two words
 
 - **Margin** is the money you put down to open a trade. Think of it as a deposit.
-- **Leverage** lets you open a trade bigger than that deposit. The exchange lends you the rest.
+- **Leverage** lets you open a trade bigger than that deposit. In margin borrowing, you borrow funds. With futures, margin is collateral for a contract that gives you exposure to a larger position.
 
 At **5x**, $100 of margin opens a **$500 position**. At **10x**, the same $100 opens **$1,000**.
 

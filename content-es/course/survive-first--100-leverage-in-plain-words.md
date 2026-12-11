@@ -13,7 +13,7 @@ Verás el apalancamiento por todas partes en cripto: «10x», «50x», «100x» 
 ## Dos palabras
 
 - El **margen** es el dinero que pones para abrir una operación. Piénsalo como un depósito.
-- El **apalancamiento** te permite abrir una operación mayor que ese depósito. El exchange te presta el resto.
+- El **apalancamiento** te permite abrir una operación mayor que ese depósito. En una operación con préstamo de margen, pides fondos prestados. En los futuros, el margen es la garantía de un contrato que te da exposición a una posición mayor.
 
 Con **5x**, 100 $ de margen abren una **posición de 500 $**. Con **10x**, los mismos 100 $ abren **1.000 $**.
 

@@ -1,13 +1,13 @@
 ---
 title: "Stop losses: what they are and where they go"
 module: survive-first
-order: 40
+order: 30
 summary: What a stop loss does, the two main kinds, where to place one so it means something, and the honest ways stops can let you down.
 date: 2026-11-21
-needs: size-your-trade-from-your-stop, order-types
+needs: how-much-to-risk-on-one-trade, order-types
 ---
 
-The last two lessons kept saying "your stop". This one explains what a stop actually is, and the hardest part: deciding where it goes.
+A stop is a planned exit if a trade moves against you. This lesson explains how stops work and how to think about where to place one.
 
 ## Two words first
 

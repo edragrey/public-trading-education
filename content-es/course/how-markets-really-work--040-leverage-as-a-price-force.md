@@ -11,7 +11,7 @@ Muchos movimientos bruscos de la cripto no tienen que ver con noticias. Tienen q
 
 ## Primero, dos palabras
 
-El **interés abierto** (open interest) es la cantidad total de contratos apalancados (derivados) abiertos que aún no se han cerrado.
+El **interés abierto** (open interest) es el número de contratos de derivados que siguen abiertos y no se han liquidado. Cada contrato tiene un comprador y un vendedor, y se cuenta una sola vez.
 
 La **tasa de financiación** (funding rate) es un pequeño pago que pasa entre traders en largo y en corto en los contratos perpetuos, para mantener el precio del contrato cerca del precio real.
 
@@ -83,7 +83,7 @@ Ninguno es una predicción. Muestran **cuán saturado y frágil** está el merca
 
 <details><summary>1. ¿Qué es una cascada de liquidaciones?</summary><p>Ventas forzadas bajan el precio, liquidando más posiciones, que venden y lo bajan otra vez.</p></details>
 
-<details><summary>2. ¿Qué sugiere un interés abierto al alza?</summary><p>Que se hacen más apuestas apalancadas, así que hay más combustible para un gran movimiento.</p></details>
+<details><summary>2. ¿Qué sugiere un interés abierto al alza?</summary><p>Que hay más contratos abiertos. Por sí solo no indica hacia dónde se moverá el precio ni cuánto apalancamiento usan los participantes.</p></details>
 
 <details><summary>3. ¿Qué sugiere un funding muy positivo?</summary><p>Que muchos traders están en largo y pagan por seguir así. La operación puede estar saturada.</p></details>
 

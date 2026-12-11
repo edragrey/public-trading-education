@@ -24,7 +24,7 @@ Un **futuro** es un acuerdo para comprar o vender algo a un precio fijo en una f
 - **Cobertura:** un agricultor puede fijar el precio de la cosecha; una aerolínea, el del combustible.
 - **Especulación:** los traders apuestan a que el precio sube o baja, a menudo con apalancamiento.
 
-En cripto, la versión habitual es el **futuro perpetuo**, que no tiene fecha de fin. Lo viste en el módulo Sobrevive primero, con sus pagos de financiación y su riesgo de liquidación.
+En cripto, la versión habitual es el **futuro perpetuo**, que no tiene fecha de fin. Tiene pagos de financiación y riesgos de liquidación, que se explican en las lecciones sobre apalancamiento.
 
 ## Opciones
 

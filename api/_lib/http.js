@@ -63,6 +63,6 @@ export function cleanProgress(p) {
 export const normEmail = (e) => String(e || "").trim().toLowerCase();
 export const validEmail = (e) => e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
-export const safeNext = (n) => (typeof n === "string" && /^\/[a-z0-9\-/]*$/i.test(n) && !n.startsWith("//") ? n : "/course/");
+export const safeNext = (n) => (typeof n === "string" && /^\/[a-z0-9\-/]*(?:\?topic=[a-z0-9-]+)?$/i.test(n) && !n.startsWith("//") ? n : "/course/");
 
 export const hash = (s) => crypto.createHmac("sha256", process.env.AUTH_SECRET).update(String(s)).digest("hex");
