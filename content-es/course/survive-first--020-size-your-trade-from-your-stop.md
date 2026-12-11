@@ -1,10 +1,10 @@
 ---
 title: Calcula el tamaño de tu operación a partir de tu stop, no de tu intuición
 module: survive-first
-order: 30
-summary: Cómo calcular lo grande que debe ser una operación, con solo tres números, para que una operación equivocada cueste exactamente lo que planeaste.
+order: 40
+summary: Cómo calcular lo grande que debe ser una operación, con solo tres números, para estimar la pérdida prevista teniendo en cuenta costes y saltos de precio.
 date: 2026-11-21
-needs: how-much-to-risk-on-one-trade
+needs: how-much-to-risk-on-one-trade, stop-losses
 ---
 
 La mayoría de los principiantes elige el tamaño de la operación por intuición: «Meteré 500 $, me parece más o menos bien.» Esta lección sustituye esa sensación por una pequeña cuenta que puedes hacer de cabeza.

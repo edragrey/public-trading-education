@@ -11,7 +11,7 @@ Many sudden crypto moves are not about news. They are about **leveraged position
 
 ## Two words first
 
-**Open interest** is the total amount of open leveraged contracts (derivatives) that have not yet been closed.
+**Open interest** is the number of outstanding derivatives contracts that have not yet been closed or settled. Each contract has a buyer and a seller, and is counted once.
 
 **Funding rate** is a small payment that passes between long and short traders on perpetual contracts, to keep the contract price close to the real price.
 
@@ -83,7 +83,7 @@ None of these is a prediction. They show **how crowded and fragile** the market 
 
 <details><summary>1. What is a liquidation cascade?</summary><p>Forced sells push the price down, liquidating more positions, which sell and push it down again.</p></details>
 
-<details><summary>2. What does rising open interest suggest?</summary><p>More leveraged bets are being placed, so more fuel for a big move.</p></details>
+<details><summary>2. What does rising open interest suggest?</summary><p>There are more outstanding contracts. It does not tell you by itself which direction prices will move or how much leverage participants use.</p></details>
 
 <details><summary>3. A strongly positive funding rate suggests what?</summary><p>That many traders are long and paying to stay that way. The trade may be crowded.</p></details>
 

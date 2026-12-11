@@ -48,6 +48,7 @@ export default async function middleware(request) {
   const session = await verifySession(readCookie(request.headers.get("cookie"), SESSION_COOKIE), env.AUTH_SECRET);
   if (session) return next({ headers: { "cache-control": "private, no-store" } });
   const to = new URL(url.pathname.startsWith("/es/") ? "/es/account/" : "/account/", url);
-  to.searchParams.set("next", url.pathname);
+  const topic = url.searchParams.get("topic");
+  to.searchParams.set("next", url.pathname + (topic && /^[a-z0-9-]+$/.test(topic) ? `?topic=${topic}` : ""));
   return Response.redirect(to, 302);
 }

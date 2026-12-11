@@ -1,7 +1,6 @@
 ---
 title: Aprende a operar sin humo
 ---
+Comprende cómo funcionan los mercados, gestiona el riesgo y construye un plan de trading con lecciones claras y ejercicios prácticos.
 
-Operar parece sencillo visto desde fuera: comprar barato, vender caro. En la práctica, la mayoría de los principiantes pierde dinero, y normalmente no es porque sus ideas sean malas. Es por el riesgo, el momento y las emociones.
-
-Este sitio enseña esos fundamentos en palabras sencillas, con lecciones cortas. Empieza por el curso, o consulta el glosario cuando una palabra se te atragante.
+Empieza por los fundamentos o explora un tema, desde el análisis de mercados y la psicología hasta DeFi y las narrativas cripto.

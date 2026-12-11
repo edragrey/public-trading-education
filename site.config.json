@@ -84,13 +84,23 @@
       "slug": "memes-and-narratives",
       "title": "Trading Memes & Narratives",
       "summary": "Follow a crypto story from first attention to a simulated trade decision. Read liquidity, estimate costs and replay the outcome.",
-      "exercise": "Simulated trade replay"
+      "exercise": "Simulated trade replay",
+      "image": "memes",
+      "relatedLessons": [
+        "narratives-and-hype-cycles",
+        "volume-and-liquidity"
+      ]
     },
     {
       "slug": "defi-in-practice",
       "title": "DeFi in Practice",
       "summary": "Work through wallets, swaps, liquidity pools and lending. Calculate what you would earn, how you could lose money and what it would take to get out.",
-      "exercise": "DeFi stress test"
+      "exercise": "DeFi stress test",
+      "image": "defi",
+      "relatedLessons": [
+        "defi-stablecoins-and-nfts",
+        "case-study-terra-ust-collapse"
+      ]
     }
   ],
   "marketToday": {
@@ -229,6 +239,236 @@
           "Putting it together": "Todo junto"
         }
       }
+    },
+    "studyThemes": {
+      "trading-basics": {
+        "title": "Fundamentos del trading",
+        "summary": "Aprende sobre mercados, órdenes, gráficos y los cálculos para tu primera operación simulada."
+      },
+      "risk-and-position-sizing": {
+        "title": "Riesgo y tamaño de posición",
+        "summary": "Calcula el tamaño de una posición y aprende sobre stops, apalancamiento y costes."
+      },
+      "market-analysis": {
+        "title": "Análisis de mercados",
+        "summary": "Aprende a leer gráficos, estructura del precio, volumen, indicadores y la historia detrás de un activo."
+      },
+      "macro-and-global-markets": {
+        "title": "Macro y mercados globales",
+        "summary": "Explora acciones, bonos, divisas, materias primas, liquidez y las fuerzas que conectan los mercados."
+      },
+      "building-a-trading-plan": {
+        "title": "Crear un plan de trading",
+        "summary": "Convierte entradas, salidas, gestión y revisiones en un plan que puedas poner a prueba."
+      },
+      "trading-psychology": {
+        "title": "Psicología del trading",
+        "summary": "Comprende el miedo, el FOMO, las rachas de pérdidas y los hábitos que ayudan a seguir un plan."
+      },
+      "real-market-case-studies": {
+        "title": "Casos reales de mercado",
+        "summary": "Estudia acontecimientos históricos y practica cómo explicar situaciones de tensión en el mercado."
+      },
+      "leverage-and-derivatives": {
+        "title": "Apalancamiento y derivados",
+        "summary": "Entiende los futuros, el margen, las liquidaciones, la financiación y cómo el apalancamiento puede mover los mercados."
+      }
     }
-  }
+  },
+  "studyThemes": [
+    {
+      "slug": "trading-basics",
+      "title": "Trading Foundations",
+      "summary": "Learn markets, orders, charts and the maths behind a first practice trade.",
+      "image": "foundations",
+      "selectors": [
+        {
+          "module": "start-here"
+        },
+        {
+          "module": "how-markets-work",
+          "exclude": [
+            "futures-and-options"
+          ]
+        },
+        {
+          "module": "trading-math"
+        },
+        {
+          "module": "how-markets-really-work",
+          "max": 50,
+          "exclude": [
+            "leverage-as-a-price-force"
+          ]
+        },
+        {
+          "module": "going-further",
+          "min": 50,
+          "include": [
+            "defi-stablecoins-and-nfts"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "risk-and-position-sizing",
+      "title": "Risk & Position Sizing",
+      "summary": "Work out position size and understand stops, leverage and the costs of a trade.",
+      "image": "risk",
+      "selectors": [
+        {
+          "module": "survive-first",
+          "exclude": [
+            "what-happens-when-you-get-liquidated",
+            "perpetual-futures-and-funding",
+            "compare-leveraged-positions"
+          ]
+        },
+        {
+          "module": "going-further",
+          "include": [
+            "rules-regulators-and-scams"
+          ]
+        }
+      ],
+      "relatedLessons": [
+        "can-you-get-in-and-out",
+        "write-a-trade-or-pass-plan"
+      ]
+    },
+    {
+      "slug": "leverage-and-derivatives",
+      "title": "Leverage & Derivatives",
+      "summary": "Understand futures, margin, liquidation, funding and how leveraged positions can move markets.",
+      "image": "leverage",
+      "selectors": [
+        {
+          "module": "how-markets-work",
+          "include": [
+            "futures-and-options"
+          ]
+        },
+        {
+          "module": "survive-first",
+          "include": [
+            "leverage-in-plain-words",
+            "what-happens-when-you-get-liquidated",
+            "perpetual-futures-and-funding",
+            "compare-leveraged-positions"
+          ]
+        },
+        {
+          "module": "how-markets-really-work",
+          "include": [
+            "leverage-as-a-price-force"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "market-analysis",
+      "title": "Market Analysis",
+      "summary": "Read charts, price structure, volume, indicators and the story behind an asset.",
+      "image": "analysis",
+      "selectors": [
+        {
+          "module": "read-the-market",
+          "exclude": [
+            "interest-rates-inflation-and-the-dollar"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "macro-and-global-markets",
+      "title": "Macro & Global Markets",
+      "summary": "Explore stocks, bonds, currencies, commodities, liquidity and the forces that connect markets.",
+      "image": "macro",
+      "selectors": [
+        {
+          "module": "how-markets-really-work",
+          "min": 60
+        },
+        {
+          "module": "the-big-markets"
+        },
+        {
+          "module": "read-the-market",
+          "include": [
+            "interest-rates-inflation-and-the-dollar"
+          ]
+        }
+      ],
+      "firstLessons": [
+        "interest-rates-inflation-and-the-dollar",
+        "macro-central-banks-rates-and-money",
+        "macro-inflation-the-dollar-and-risk-on-risk-off",
+        "global-events-and-geopolitics"
+      ],
+      "lastLessons": [
+        "market-cycles",
+        "bitcoin-bear-markets-in-numbers",
+        "the-halving-in-numbers"
+      ]
+    },
+    {
+      "slug": "building-a-trading-plan",
+      "title": "Building a Trading Plan",
+      "summary": "Turn entries, exits, position management and reviews into a plan you can test.",
+      "image": "plan",
+      "selectors": [
+        {
+          "module": "build-a-system"
+        },
+        {
+          "module": "finish-line",
+          "exclude": [
+            "you-finished-what-now"
+          ]
+        },
+        {
+          "module": "going-further",
+          "include": [
+            "taxes-in-plain-words",
+            "building-a-simple-portfolio"
+          ]
+        }
+      ],
+      "relatedLessons": [
+        "why-selling-is-harder-than-buying",
+        "fomo",
+        "routines"
+      ]
+    },
+    {
+      "slug": "trading-psychology",
+      "title": "Trading Psychology",
+      "summary": "Understand fear, FOMO, losing streaks and habits that help you follow a plan.",
+      "image": "psychology",
+      "selectors": [
+        {
+          "module": "the-traders-mind"
+        }
+      ]
+    },
+    {
+      "slug": "real-market-case-studies",
+      "title": "Real Market Case Studies",
+      "summary": "Study historical events and practise explaining how market stress unfolded.",
+      "image": "cases",
+      "selectors": [
+        {
+          "module": "going-further",
+          "max": 40
+        }
+      ],
+      "relatedLessons": [
+        "defi-stablecoins-and-nfts",
+        "where-you-trade",
+        "going-long-and-short",
+        "leverage-in-plain-words",
+        "volume-and-liquidity"
+      ]
+    }
+  ]
 }

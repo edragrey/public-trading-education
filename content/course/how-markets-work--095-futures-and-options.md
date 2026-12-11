@@ -24,7 +24,7 @@ Why use them?
 - **Hedging:** a farmer can lock in a price for the crop; an airline can lock in a fuel price.
 - **Speculation:** traders bet on price going up or down, often with leverage.
 
-In crypto, the common version is the **perpetual future**, which has no end date. You met it in the Survive first module, with its funding payments and liquidation risk.
+In crypto, the common version is the **perpetual future**, which has no end date. It has funding payments and liquidation risks, which are explained in the leverage lessons.
 
 ## Options
 

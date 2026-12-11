@@ -268,7 +268,7 @@ document.querySelectorAll("[data-walk]").forEach((w) => {
     next.hidden = last;
     iOut.textContent = i + 1;
     bar.style.width = ((i + 1) / n) * 100 + "%";
-    try { history.replaceState(null, "", i ? `#step-${i + 1}` : location.pathname); } catch (e) {}
+    try { history.replaceState(null, "", `${location.pathname}${location.search}${i ? `#step-${i + 1}` : ""}`); } catch (e) {}
     if (scroll) w.scrollIntoView({ block: "start", behavior: "smooth" });
   };
   back.addEventListener("click", () => i > 0 && show(i - 1, true));
@@ -277,6 +277,50 @@ document.querySelectorAll("[data-walk]").forEach((w) => {
 });
 
 // Glossary search, review filters and personal understanding live in concept-progress.js.
+
+// Keep a selected theme while moving through its lessons and guided screens.
+const courseContext = document.querySelector("[data-course-lesson-context]");
+const courseTopic = new URLSearchParams(location.search).get("topic");
+if (courseContext && courseTopic) {
+  const prefix = document.documentElement.lang === "es" ? "/es" : "";
+  // Until the course path loads, avoid sending readers into a different course.
+  const fallbackPager = courseContext.querySelector("[data-course-context-pager] a");
+  if (fallbackPager) {
+    fallbackPager.href = /^[a-z0-9-]+$/.test(courseTopic) ? `${prefix}/course/topics-${courseTopic}/` : `${prefix}/course/`;
+    fallbackPager.querySelector(".eyebrow").textContent = t("Course navigation", "Navegación del curso");
+    fallbackPager.querySelector(".pager-title").textContent = t("Back to the course", "Volver al curso");
+  }
+  fetch(`${prefix}/course-paths.json`, { credentials: "same-origin" }).then((response) => {
+    if (!response.ok) throw new Error("Course paths unavailable");
+    return response.json();
+  }).then((paths) => {
+    const course = Object.hasOwn(paths, courseTopic) ? paths[courseTopic] : null;
+    const index = course?.lessons.findIndex((lesson) => lesson.slug === courseContext.dataset.courseLessonContext) ?? -1;
+    if (index < 0) return;
+    const withTopic = (href) => {
+      const url = new URL(href, location.origin);
+      url.searchParams.set("topic", courseTopic);
+      return url.pathname + url.search + url.hash;
+    };
+    const back = courseContext.querySelector("[data-course-context-back]");
+    if (back) { back.href = course.url; back.textContent = course.title; }
+    const switchLanguage = document.querySelector("[data-lang-switch]");
+    if (switchLanguage) switchLanguage.href = withTopic(switchLanguage.href);
+    const lessonNumber = courseContext.querySelector(".meta-row .chip");
+    if (lessonNumber) lessonNumber.textContent = t(`Lesson ${index + 1}`, `Lección ${index + 1}`);
+    const pager = courseContext.querySelector("[data-course-context-pager] a");
+    if (pager) {
+      const nextLesson = course.lessons[index + 1];
+      pager.href = nextLesson ? withTopic(nextLesson.url) : course.url;
+      pager.querySelector(".eyebrow").textContent = nextLesson ? t("Next lesson", "Siguiente lección") : t("You've reached the end of the course", "Has llegado al final del curso");
+      pager.querySelector(".pager-title").textContent = nextLesson?.title || t("Back to the course", "Volver al curso");
+    }
+    courseContext.querySelectorAll(".steps-banner, .walk-top a, .walk-done a").forEach((link) => {
+      if (link.pathname === location.pathname.replace(/steps\/$/, "") || link.pathname === `${location.pathname}steps/`) link.href = withTopic(link.href);
+      else if (link.pathname.endsWith("/course/foundations/")) link.href = course.url;
+    });
+  }).catch(() => {});
+}
 
 // Course progress: lessons marked complete and first answers to quick questions.
 // Saved in this browser, and in the reader's account when they're signed in (see /account/).
@@ -395,7 +439,9 @@ const updateCompletionUi = () => {
   document.querySelectorAll("[data-course-progress]").forEach((box) => {
     const rows = [...document.querySelectorAll("[data-course-lesson]")];
     const total = Number(box.dataset.total) || rows.length;
-    const slugs = foundations?.contains(box) ? foundationsLessons.map((lesson) => lesson.slug) : rows.map((row) => row.dataset.lessonSlug);
+    const slugs = box.dataset.progressSlugs
+      ? box.dataset.progressSlugs.split(" ")
+      : foundations?.contains(box) ? foundationsLessons.map((lesson) => lesson.slug) : rows.map((row) => row.dataset.lessonSlug);
     const count = slugs.filter((slug) => done.has(slug)).length;
     const label = box.querySelector("[data-course-progress-label]");
     const bar = box.querySelector("[data-course-progress-bar]");
@@ -419,6 +465,7 @@ const updateCompletionUi = () => {
   document.querySelectorAll("[data-progress-where]").forEach((el) => {
     el.textContent = signedIn() ? t("Saved to your account","Guardado en tu cuenta") : account?.enabled ? t("Saved on this device. Sign in to keep it.","Guardado en este dispositivo. Inicia sesión para conservarlo.") : t("Saved on this device","Guardado en este dispositivo");
   });
+  document.dispatchEvent(new Event("vendara-progress-updated"));
 };
 
 document.addEventListener("click", (event) => {
@@ -490,7 +537,7 @@ const loadAccount = () => api("/api/me/").then((r) => applyAccount(r.ok ? r.data
 // The /account/ page.
 let pendingEmail = "";
 const params = new URLSearchParams(location.search);
-const nextUrl = /^\/[a-z0-9\-/]*$/i.test(params.get("next") || "") && !String(params.get("next")).startsWith("//") ? params.get("next") : "";
+const nextUrl = /^\/[a-z0-9\-/]*(?:\?topic=[a-z0-9-]+)?$/i.test(params.get("next") || "") && !String(params.get("next")).startsWith("//") ? params.get("next") : "";
 const show = (state) => acctPage.querySelectorAll("[data-acct]").forEach((s) => { s.hidden = s.dataset.acct !== state; });
 const msg = (state, text, tone) => {
   const el = acctPage.querySelector(`[data-acct="${state}"] [data-acct-msg]`);
