@@ -421,6 +421,7 @@ const updateCompletionUi = () => {
   document.querySelectorAll("[data-progress-where]").forEach((el) => {
     el.textContent = signedIn() ? t("Saved to your account","Guardado en tu cuenta") : account?.enabled ? t("Saved on this device. Sign in to keep it.","Guardado en este dispositivo. Inicia sesión para conservarlo.") : t("Saved on this device","Guardado en este dispositivo");
   });
+  document.dispatchEvent(new Event("vendara-progress-updated"));
 };
 
 document.addEventListener("click", (event) => {

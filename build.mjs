@@ -158,6 +158,7 @@ ${OWNER_GATE ? '<script type="module" src="/owner-sync.js"></script>' : ""}
 ${content.includes("data-anim") ? '<script src="/visuals.js" defer></script>' : ""}
 ${urlPath === "/glossary/" ? '<script type="module" src="/concept-progress.js"></script>' : ""}
 ${urlPath === "/learn/" || urlPath === "/" ? '<script type="module" src="/learn.js"></script>' : ""}
+${urlPath === "/course/" ? '<script type="module" src="/course-suggestions.js"></script>' : ""}
 ${urlPath === "/" || urlPath.startsWith("/briefings/") ? '<script type="module" src="/briefings.js"></script>' : ""}
 </body>
 </html>`;
@@ -474,17 +475,22 @@ ${market}`, { wide: true, description: h.meta.description });
   <a class="btn ghost" href="${course.url}" aria-label="${esc(L.viewCourseNamed(course.title))}">${L.viewCourse} ${icon("arrow", "icon xs")}</a>
 </li>`).join("");
     page("/course/", L.nav.course, `${pageHead("", L.nav.course, L.courseCatalogueLead)}
-<section class="course-option course-option-foundations" aria-labelledby="foundations-heading" data-foundations-catalogue>
-  <p class="eyebrow">${L.courseStartHere}</p>
-  <h2 id="foundations-heading">${L.learningPath}</h2>
-  <p>${L.foundationsSummary}</p>
-  <p class="course-option-meta">${esc([L.stageCount(stages.length), L.modules(mods.length), countLabel(total)].join(" · "))}</p>
-  ${progress(total, { catalogue: true })}
-  <div class="course-option-actions">
-    ${action}
-    <a class="text-button" href="${foundationsUrl}" data-foundations-url data-foundations-modules="${esc(mods.map((m) => m.slug).join(" "))}">${L.viewSyllabus}</a>
-  </div>
+<section class="course-suggestions" aria-label="${esc(L.suggestionsTitle)}" data-foundations-catalogue data-course-suggestions>
+  <article class="course-suggestion" data-daily-suggestion>
+    <p class="eyebrow">${L.suggestedToday}</p>
+    <h2 data-suggestion-title>${L.suggestionLoading}</h2>
+    <p data-suggestion-reason>${L.suggestionProgress}</p>
+    <a class="btn" href="/learn/" data-suggestion-lesson>${L.openToday} ${icon("arrow", "icon xs")}</a>
+  </article>
+  <article class="course-suggestion" data-news-suggestion>
+    <p class="eyebrow">${L.fromRecentNews}</p>
+    <h2 data-suggestion-title>${L.suggestionLoading}</h2>
+    <p data-suggestion-reason role="status">${L.newsFinding}</p>
+    <a class="btn ghost" href="/briefings/" data-suggestion-lesson hidden>${L.viewCourse} ${icon("arrow", "icon xs")}</a>
+    <p class="course-suggestion-source" data-suggestion-source hidden><a data-suggestion-briefing href="/briefings/"></a></p>
+  </article>
   ${lessonData}
+  <p class="course-path-link"><a class="text-button" href="${foundationsUrl}" data-foundations-url data-foundations-modules="${esc(mods.map((m) => m.slug).join(" "))}">${L.viewSyllabus}</a></p>
 </section>
 ${themes.length ? `<section class="course-themes" aria-labelledby="course-themes">
   <h2 id="course-themes">${L.courseThemes}</h2>
@@ -870,7 +876,7 @@ if (OWNER_GATE) {
 </html>`);
 }
 fs.writeFileSync(path.join(out, "robots.txt"), OWNER_GATE ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n");
-for (const f of ["style.css", "vendara-header.css", "site.js", "theme.js", "vendara-logo.png", "vendara-logo-dark.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
+for (const f of ["style.css", "vendara-header.css", "site.js", "theme.js", "vendara-logo.png", "vendara-logo-dark.png", "vendara-icon.png", "explainer.js", "explainer-copy.js", "explainer.css", "concept-progress.js", "concept-state.js", "concept-copy.js", "briefings.js", "briefing-model.js", "learn.js", "learn-model.js", "learn-copy.js", "course-suggestions.js", "course-suggestion-model.js", "owner-sync.js", "progress-merge.js", "migrate-progress.js", "lesson-renames.js", "visuals.css", "visuals.js"]) fs.copyFileSync(path.join(root, "src", f), path.join(out, f));
 // Lesson images (compressed webp/svg, credited in the lesson): src/visuals/ -> /visuals/
 fs.cpSync(path.join(root, "src", "visuals"), path.join(out, "visuals"), { recursive: true });
 fs.cpSync(path.join(root, "src", "course-covers"), path.join(out, "course-covers"), { recursive: true });
