@@ -99,6 +99,12 @@ The yearly cost is called the **expense ratio**. It's a percentage of what you h
 
 ## Try it (no real money)
 
-Pick any ETF on a broker or fund provider website. Write down what index it follows, how many companies it holds, and its yearly fee. Don't buy anything.
+Practise with pretend money and real prices. Open your private [practice ETF portfolio](/desk/trades/practice/etf/). You start with 10,000 euros of pretend money and a short list of ETFs that people in Spain can really buy, priced in euros.
+
+1. Pick one ETF and read what index it follows and its yearly fee.
+2. **Write your plan first:** why this fund, how long you will hold it, and what would make you sell.
+3. "Buy" it at the latest real closing price and watch its value over the next weeks. A loss shows in red.
+
+Nothing here is real money, and no real order is placed. Prices are end-of-day closes, not live.
 
 **Key idea:** An ETF is a basket you buy like a share. It spreads your money out and charges a small yearly fee, but it still rises and falls with the market it tracks.
