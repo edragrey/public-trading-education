@@ -83,7 +83,14 @@
     {
       "slug": "memes-and-narratives",
       "title": "Trading Memes & Narratives",
-      "summary": "Follow a crypto story from first attention to a simulated trade decision. Read liquidity, estimate costs and replay the outcome."
+      "summary": "Follow a crypto story from first attention to a simulated trade decision. Read liquidity, estimate costs and replay the outcome.",
+      "exercise": "Simulated trade replay"
+    },
+    {
+      "slug": "defi-in-practice",
+      "title": "DeFi in Practice",
+      "summary": "Work through wallets, swaps, liquidity pools and lending. Calculate what you would earn, how you could lose money and what it would take to get out.",
+      "exercise": "DeFi stress test"
     }
   ],
   "marketToday": {
@@ -134,7 +141,13 @@
     "themes": {
       "memes-and-narratives": {
         "title": "Trading de memecoins y narrativas",
-        "summary": "Sigue una narrativa cripto desde que empieza a llamar la atención hasta una decisión simulada. Analiza la liquidez, calcula costes y revisa el resultado."
+        "summary": "Sigue una narrativa cripto desde que empieza a llamar la atención hasta una decisión simulada. Analiza la liquidez, calcula costes y revisa el resultado.",
+        "exercise": "Simulación de una operación"
+      },
+      "defi-in-practice": {
+        "title": "DeFi en la práctica",
+        "summary": "Aprende a usar carteras y a entender los intercambios, los pools y los préstamos. Calcula cuánto podrías ganar, cómo podrías perder y qué necesitas para salir.",
+        "exercise": "Simulación de riesgo DeFi"
       }
     },
     "stages": [

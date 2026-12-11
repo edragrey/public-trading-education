@@ -324,6 +324,61 @@ function recordQuiz(q, right) {
   pushProgress();
 }
 
+const foundations = document.querySelector("[data-foundations-catalogue], [data-foundations-syllabus]");
+const foundationsData = foundations?.querySelector("[data-foundations-lessons]");
+const foundationsLessons = foundationsData ? JSON.parse(foundationsData.textContent) : [];
+const syllabusModules = [...document.querySelectorAll("[data-foundations-module]")];
+const syllabusStages = [...document.querySelectorAll("[data-foundations-stage]")];
+let usedSyllabus = false;
+let defaultModule;
+
+function openSyllabusBookmark() {
+  const hash = location.hash.slice(1);
+  if (!hash) return;
+  const syllabusLink = foundations?.querySelector("[data-foundations-url]");
+  if (syllabusLink && (hash === "foundations" || syllabusLink.dataset.foundationsModules.split(" ").includes(hash))) {
+    const destination = new URL(syllabusLink.href);
+    if (hash !== "foundations") destination.hash = hash;
+    location.replace(destination.href);
+    return;
+  }
+  const module = syllabusModules.find((item) => item.id === hash);
+  if (!module) return;
+  usedSyllabus = true;
+  const stage = module.closest("[data-foundations-stage]");
+  if (stage) stage.open = true;
+  module.open = true;
+  requestAnimationFrame(() => module.scrollIntoView({ block: "start", behavior: "instant" }));
+}
+
+if (foundations) {
+  openSyllabusBookmark();
+  addEventListener("hashchange", openSyllabusBookmark);
+  foundations.addEventListener("click", (event) => {
+    if (event.target.closest(".syllabus-summary")) usedSyllabus = true;
+  });
+}
+
+function updateFoundationsAction(done) {
+  const action = foundations?.querySelector("[data-foundations-action]");
+  if (!action || !foundationsLessons.length) return;
+  const next = foundationsLessons.find((lesson) => !done.has(lesson.slug));
+  const started = foundationsLessons.some((lesson) => done.has(lesson.slug));
+  const syllabusUrl = foundations.querySelector("[data-foundations-url]")?.href ?? location.pathname;
+  const label = action.querySelector("[data-foundations-action-label]");
+  action.href = next?.url ?? syllabusUrl + (syllabusModules.length ? "#syllabus" : "");
+  label.textContent = next
+    ? started ? t(`Continue to ${next.title}`, `Continuar con ${next.title}`) : t("Start course", "Empezar el curso")
+    : t("Review syllabus", "Repasar el temario");
+  const moduleId = next?.module ?? foundationsLessons.at(-1).module;
+  if (usedSyllabus || !syllabusModules.length || defaultModule === moduleId) return;
+  defaultModule = moduleId;
+  const activeModule = syllabusModules.find((item) => item.id === moduleId);
+  const activeStage = activeModule?.closest("[data-foundations-stage]");
+  for (const stage of syllabusStages) stage.open = stage === activeStage;
+  for (const item of syllabusModules) item.open = item === activeModule;
+}
+
 const updateCompletionUi = () => {
   const done = completedLessons();
   document.querySelectorAll("[data-lesson-done]").forEach((button) => {
@@ -340,12 +395,15 @@ const updateCompletionUi = () => {
   document.querySelectorAll("[data-course-progress]").forEach((box) => {
     const rows = [...document.querySelectorAll("[data-course-lesson]")];
     const total = Number(box.dataset.total) || rows.length;
-    const count = rows.filter((row) => done.has(row.dataset.lessonSlug)).length;
+    const slugs = foundations?.contains(box) ? foundationsLessons.map((lesson) => lesson.slug) : rows.map((row) => row.dataset.lessonSlug);
+    const count = slugs.filter((slug) => done.has(slug)).length;
     const label = box.querySelector("[data-course-progress-label]");
     const bar = box.querySelector("[data-course-progress-bar]");
     if (label) label.textContent = t(`${count} of ${total} lessons complete`,`${count} de ${total} lecciones completadas`);
     if (bar) bar.style.width = `${total ? (count / total) * 100 : 0}%`;
   });
+
+  updateFoundationsAction(done);
 
   document.querySelectorAll("[data-module-progress]").forEach((box) => {
     const module = box.dataset.module;

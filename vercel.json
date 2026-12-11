@@ -161,7 +161,7 @@
     },
     {
       "source": "/course/thinking-in-probabilities/",
-      "destination": "/course/#the-traders-mind",
+      "destination": "/course/foundations/#the-traders-mind",
       "permanent": true
     },
     {
@@ -301,7 +301,7 @@
     },
     {
       "source": "/es/course/thinking-in-probabilities/",
-      "destination": "/es/course/#the-traders-mind",
+      "destination": "/es/course/foundations/#the-traders-mind",
       "permanent": true
     }
   ],

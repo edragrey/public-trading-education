@@ -97,6 +97,8 @@ Para la mayoría de los principiantes, los NFT son objetos de colección con un 
 
 ## Profundiza
 
+Practica con carteras, intercambios, pools y préstamos en el curso [DeFi en la práctica](/course/defi-in-practice/).
+
 <details><summary>Por qué «auditado» no significa seguro</summary><p>Una auditoría es una revisión del código en un momento, por un equipo. Puede pasar por alto problemas, y el código puede cambiar. Reduce el riesgo sin eliminarlo.</p></details>
 
 ## Compruébalo tú
