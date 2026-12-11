@@ -205,6 +205,11 @@ function buildSite(lang) {
   L = STR[lang];
   const ES = L.code === "es" ? cfg.es || {} : {};
   const mods = cfg.modules.map((m) => ({ ...m, ...(ES.modules?.[m.slug] || {}) }));
+  const themes = (cfg.themes || []).map((course) => ({ ...course, ...ES.themes?.[course.slug] }));
+  const themesBySlug = new Map(themes.map((course) => [course.slug, course]));
+  const moduleOrder = new Map([...mods, ...themes].map((course, i) => [course.slug, i]));
+  const themeUrl = (slug) => `/course/${slug}/`;
+  const moduleUrl = (slug) => themesBySlug.has(slug) ? themeUrl(slug) : `/course/#${slug}`;
   const stages = (cfg.stages || []).map((s, i) => ({ ...s, ...(ES.stages?.[i] || {}) }));
   const secLabel = (m, name) => ES.modules?.[m.slug]?.sectionNames?.[name] || name;
   const modOf = (slug) => mods.find((m) => m.slug === slug);
@@ -216,7 +221,7 @@ function buildSite(lang) {
     const d = read(f);
     const module = d.meta.module || path.basename(f).split("--")[0];
     return { ...d, fallback, module, order: Number(d.meta.order || 99), slug: slugOf(f), url: `/course/${module}/${slugOf(f)}/` };
-  }).sort((a, b) => (cfg.modules.findIndex((m) => m.slug === a.module) - cfg.modules.findIndex((m) => m.slug === b.module)) || (a.order - b.order));
+  }).sort((a, b) => ((moduleOrder.get(a.module) ?? -1) - (moduleOrder.get(b.module) ?? -1)) || (a.order - b.order));
 
   // Articles: content/articles/<slug>.md, newest first
   const articles = dirFiles("articles").map(({ file: f, fallback }) => {
@@ -294,7 +299,7 @@ function buildSite(lang) {
 
   // Warm-ups: two Check-yourself questions from earlier lessons (3 back and about 20 back), so ideas come up again
   // after a gap. Built from the existing questions; a lesson can override with "warmup: slug, slug" in its front matter.
-  const coreAll = lessons.filter(isCore);
+  const coreAll = lessons.filter((l) => isCore(l) && !themesBySlug.has(l.module));
   const questionsOf = (l) => {
     const sec = l.body.split(/^##\s+/m).find((p) => L.checkHeadings.some((h) => p.startsWith(h))) || "";
     return [...sec.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => ({ q: m[1].replace(/^\s*\d+\.\s*/, "").trim(), a: m[2].trim() }));
@@ -324,7 +329,7 @@ function buildSite(lang) {
 </a></li>`;
 
   const pageHead = (eyebrow, title, lead, extra = "") => `<header class="page-head">
-  <p class="eyebrow">${eyebrow}</p>
+${eyebrow ? `  <p class="eyebrow">${eyebrow}</p>` : ""}
   <h1>${title}</h1>
   ${lead ? `<p class="lead">${lead}</p>` : ""}${extra}
 </header>`;
@@ -354,7 +359,7 @@ function buildSite(lang) {
     const h = read(oneFile("pages/home.md").file);
     const hf = oneFile("pages/home.md").fallback;
     const first = lessons[0];
-    const latest = lessons.filter(isCore).slice(0, 3);
+    const latest = coreAll.slice(0, 3);
     const modsHtml = mods.map((m, i) => `<li><a class="step" href="/course/#${m.slug}">
     <span class="step-top"><span class="step-icon">${icon(modIcon(m.slug))}</span><span class="step-num">${L.step} ${i + 1}</span></span>
     <strong>${esc(m.title)}</strong><span class="step-sum">${esc(m.summary)}</span>
@@ -398,41 +403,73 @@ ${market}`, { wide: true, description: h.meta.description });
 
   // Course
   {
-    const total = lessons.filter(isCore).length;
+    const total = coreAll.length;
+    const lessonList = (m, ls) => {
+      const item = (l) => `<li class="lesson-row"${isFreePath(l.url, access) ? "" : " data-gated"}${isCore(l) ? ` data-lesson-row data-course-lesson data-module="${esc(m.slug)}" data-lesson-slug="${esc(l.slug)}"` : ""}><a href="${l.url}"><span class="l-num">${isCore(l) ? ls.filter(isCore).indexOf(l) + 1 : (l.meta.kind === "quiz" ? "?" : "≡")}</span><span class="l-body"><span class="l-title">${esc(l.meta.title)}</span><span class="l-meta">${readTime(l.body)}${l.meta.optional === "true" ? ` · <span class="opt-note">${L.optional}</span>` : ""}${walkFor(l) ? ` · ${L.guidedVersion}` : ""}${isFreePath(l.url, access) ? "" : `<span class="lock-note">${icon("lock", "icon xs")}${L.freeAccount}</span>`}</span></span>${icon("arrow", "icon sm")}</a>${isCore(l) ? `<button class="lesson-check" type="button" data-lesson-done data-lesson-check data-lesson-slug="${esc(l.slug)}" aria-label="${esc(L.markDoneLabel(l.meta.title))}"><span class="check-icon">${icon("check", "icon xs")}</span><span class="check-label">${L.markDone}</span></button>` : ""}</li>`;
+      return ls.length
+        ? groupLessons(m, ls).map((g) => `${g.name ? `<h3 class="lesson-group">${esc(secLabel(m, g.name))}</h3>` : ""}<ol class="lesson-list">${g.ls.map(item).join("")}</ol>`).join("")
+        : `<p class="soon-note">${L.lessonsSoon}</p>`;
+    };
     const moduleHtml = (m) => {
       const i = mods.indexOf(m);
       const ls = lessons.filter((l) => l.module === m.slug);
-      const item = (l) => `<li class="lesson-row"${isFreePath(l.url, access) ? "" : " data-gated"}${isCore(l) ? ` data-lesson-row data-course-lesson data-module="${esc(m.slug)}" data-lesson-slug="${esc(l.slug)}"` : ""}><a href="${l.url}"><span class="l-num">${isCore(l) ? ls.filter(isCore).indexOf(l) + 1 : (l.meta.kind === "quiz" ? "?" : "≡")}</span><span class="l-body"><span class="l-title">${esc(l.meta.title)}</span><span class="l-meta">${readTime(l.body)}${l.meta.optional === "true" ? ` · <span class="opt-note">${L.optional}</span>` : ""}${walkFor(l) ? ` · ${L.guidedVersion}` : ""}${isFreePath(l.url, access) ? "" : `<span class="lock-note">${icon("lock", "icon xs")}${L.freeAccount}</span>`}</span></span>${icon("arrow", "icon sm")}</a>${isCore(l) ? `<button class="lesson-check" type="button" data-lesson-done data-lesson-check data-lesson-slug="${esc(l.slug)}" aria-label="${esc(L.markDoneLabel(l.meta.title))}"><span class="check-icon">${icon("check", "icon xs")}</span><span class="check-label">${L.markDone}</span></button>` : ""}</li>`;
-      const list = ls.length
-        ? groupLessons(m, ls).map((g) => `${g.name ? `<h3 class="lesson-group">${esc(secLabel(m, g.name))}</h3>` : ""}<ol class="lesson-list">${g.ls.map(item).join("")}</ol>`).join("")
-        : `<p class="soon-note">${L.lessonsSoon}</p>`;
       const coreCount = ls.filter(isCore).length;
       return `<section class="module" id="${m.slug}">
   <div class="module-head"><span class="step-icon">${icon(modIcon(m.slug))}</span><div><p class="eyebrow">${L.moduleWord(i + 1)} · ${countLabel(coreCount)}</p><h2>${esc(m.title)}</h2><p class="module-sum">${esc(m.summary)}</p><div class="module-progress" data-module-progress data-module="${esc(m.slug)}" data-total="${coreCount}"><span data-module-progress-label>${L.complete(0, coreCount)}</span><span class="progress-track"><span data-module-progress-bar></span></span></div></div></div>
-  ${list}
+  ${lessonList(m, ls)}
 </section>`;
     };
     const sections = stages.length
       ? stages.map((st) => `<div class="stage"><header class="stage-head"><h2 class="stage-title">${esc(st.title)}</h2><p>${esc(st.summary)}</p></header>${st.modules.map((s) => mods.find((m) => m.slug === s)).filter(Boolean).map(moduleHtml).join("")}</div>`).join("")
       : mods.map(moduleHtml).join("");
-    page("/course/", L.nav.course, `${pageHead(L.courseWord, L.courseTitle, L.courseLead(mods.length),
-      `<ul class="facts"><li>${icon("book", "icon sm")}${L.modules(mods.length)}</li><li>${icon("pen", "icon sm")}${L.lessonsSoFar(total)}</li><li>${icon("check", "icon sm")}${ACCOUNTS ? L.freeAccount : L.freeNoSignup}</li></ul>`)}
-${learnBand()}
-<div class="course-progress" data-course-progress data-total="${total}"><div><strong data-course-progress-label>${L.lessonsComplete(0, total)}</strong><span data-progress-where>${L.savedDevice}</span></div><span class="progress-track"><span data-course-progress-bar></span></span><button type="button" class="text-button" data-reset-progress>${L.resetProgress}</button></div>
-<div class="modules">${sections}</div>`, { wide: true });
+
+    const progress = (lessonTotal, reset = false) => `<div class="course-progress" data-course-progress data-total="${lessonTotal}">
+  <div><strong data-course-progress-label>${L.lessonsComplete(0, lessonTotal)}</strong><span data-progress-where>${L.savedDevice}</span></div>
+  <span class="progress-track"><span data-course-progress-bar></span></span>
+  ${reset ? `<button type="button" class="text-button" data-reset-progress>${L.resetProgress}</button>` : ""}
+</div>`;
+    const themesHtml = themes.map((course) => card({
+      url: themeUrl(course.slug),
+      meta: { title: course.title, summary: course.summary },
+    }, { meta: countLabel(lessonCount(course.slug)) })).join("");
+    page("/course/", L.nav.course, `${pageHead("", L.nav.course, L.courseCatalogueLead,
+      `<p class="cta"><a class="btn ghost" href="#foundations">${L.courseTitle} ${icon("arrow", "icon xs")}</a></p>`)}
+${themes.length ? `<section class="block" aria-labelledby="course-themes">
+  <div class="block-head"><h2 id="course-themes">${L.courseThemes}</h2></div>
+  <ul class="cards${themes.length === 1 ? " solo" : ""}">${themesHtml}</ul>
+</section>` : ""}
+<section class="block" id="foundations" aria-labelledby="foundations-heading">
+  <div class="block-head"><h2 id="foundations-heading">${L.courseTitle}</h2></div>
+  <p>${L.courseLead(mods.length)}</p>
+  <ul class="facts"><li>${icon("book", "icon sm")}${L.modules(mods.length)}</li><li>${icon("pen", "icon sm")}${L.lessonsSoFar(total)}</li><li>${icon("check", "icon sm")}${ACCOUNTS ? L.freeAccount : L.freeNoSignup}</li></ul>
+  ${learnBand()}
+  ${progress(total, true)}
+  <div class="modules">${sections}</div>
+</section>`, { wide: true });
+
+    for (const course of themes) {
+      const ls = lessons.filter((l) => l.module === course.slug);
+      page(themeUrl(course.slug), course.title, `
+<p class="crumb"><a href="/course/">${L.nav.course}</a></p>
+${pageHead("", esc(course.title), esc(course.summary))}
+${progress(lessonCount(course.slug))}
+<div class="modules"><section class="module" aria-label="${esc(course.title)}">${lessonList(course, ls)}</section></div>`, { wide: true, description: course.summary });
+    }
+
     for (const l of lessons) {
       const mi = mods.findIndex((m) => m.slug === l.module);
       const ml = lessons.filter((x) => x.module === l.module);
       const idx = ml.indexOf(l);
       const next = ml[idx + 1];
       const ci = coreAll.indexOf(l);
+      const theme = themesBySlug.get(l.module);
       const needs = csv(l.meta.needs).map(lessonBySlug).filter(Boolean);
       const body = enhanceProse(l.html).replace(new RegExp(`(<h2[^>]*>(?:${L.checkHeadings.join("|")})</h2>)`), `$1<p class="attempt">${L.attempt}</p>`);
-      const nm = next ? null : mods[mi + 1];
+      const nm = next || theme ? null : mods[mi + 1];
       const nf = nm && lessons.find((x) => x.module === nm.slug);
       page(l.url, l.meta.title, `
 <article class="prose">
-  <p class="crumb"><a href="/course/">${L.crumbCourse}</a> / <a href="/course/#${l.module}">${esc(L.crumbModule(mi + 1, mods[mi]?.title || l.module))}</a></p>
+  <p class="crumb"><a href="/course/">${L.crumbCourse}</a> / <a href="${moduleUrl(l.module)}">${esc(theme?.title || L.crumbModule(mi + 1, mods[mi]?.title || l.module))}</a></p>
   <h1>${esc(l.meta.title)}</h1>
   <p class="meta-row"><span class="chip">${icon(modIcon(l.module), "icon xs")}${isCore(l) ? L.lessonN(ml.filter(isCore).indexOf(l) + 1) : KIND_LABEL[l.meta.kind] || L.extra}${l.meta.section ? ` · ${esc(secLabel(mods[mi] || {}, l.meta.section))}` : ""}</span>${l.meta.optional === "true" ? `<span class="chip soft">${L.optional}</span>` : ""}<span>${readTime(l.body)}</span>${l.meta.date ? `<span>${esc(fmtDate(l.meta.date))}</span>` : ""}</p>
   ${l.meta.summary ? `<p class="lead">${esc(l.meta.summary)}</p>` : ""}
@@ -441,13 +478,13 @@ ${learnBand()}
   ${l.meta.video ? `<a class="steps-banner" href="${esc(l.meta.video)}" rel="noopener">${icon("arrow")}<span><strong>${L.watch}</strong></span>${icon("arrow", "icon sm")}</a>` : ""}
   ${walkFor(l) ? `<a class="steps-banner" href="${stepsUrl(l)}">${icon("list")}<span><strong>${L.guidedBanner}</strong><span>${L.guidedScreens(walkFor(l).parts.length, !!steps[l.slug])}</span></span>${icon("arrow", "icon sm")}</a>` : ""}
   ${isCore(l) ? `<div class="completion-row"><button class="completion-toggle" type="button" data-lesson-done data-lesson-slug="${esc(l.slug)}"><span class="check-icon">${icon("check", "icon xs")}</span><span class="completion-label">${L.markLesson}</span></button><span class="completion-note" data-progress-where>${L.savedDevice}</span></div>` : ""}
-  ${isCore(l) ? warmupFor(l, ci) : ""}
+  ${ci >= 0 ? warmupFor(l, ci) : ""}
   ${body}
   <nav class="pager">${next
       ? `<a class="pager-card" href="${next.url}"><span class="eyebrow">${L.nextLesson}</span><span class="pager-title">${esc(next.meta.title)}</span>${icon("arrow")}</a>`
       : (nf
         ? `<a class="pager-card" href="${nf.url}"><span class="eyebrow">${esc(L.nextModule(nm.title))}</span><span class="pager-title">${esc(nf.meta.title)}</span>${icon("arrow")}</a>`
-        : `<a class="pager-card" href="/course/"><span class="eyebrow">${L.endCourse}</span><span class="pager-title">${L.backCourse}</span>${icon("arrow")}</a>`)}</nav>
+        : `<a class="pager-card" href="${theme ? themeUrl(theme.slug) : "/course/"}"><span class="eyebrow">${L.endCourse}</span><span class="pager-title">${L.backCourse}</span>${icon("arrow")}</a>`)}</nav>
 </article>`, { description: l.meta.summary });
     }
   }
@@ -544,7 +581,7 @@ ${learnBand()}
     <li><button class="completion-toggle" type="button" data-lesson-done data-lesson-slug="${esc(l.slug)}"><span class="check-icon">${icon("check", "icon xs")}</span><span class="completion-label">${L.markLesson}</span></button></li>
     <li><a href="${l.url}">${icon("book", "icon sm")}<span>${L.readFull}</span></a></li>
     ${art ? `<li><a href="/articles/${s.meta.article}/">${icon("pen", "icon sm")}<span>${L.readArticle} ${esc(art.meta.title)}</span></a></li>` : ""}
-    <li><a href="/course/#${l.module}">${icon("list", "icon sm")}<span>${L.backToCourse}</span></a></li></ul></div>`;
+    <li><a href="${moduleUrl(l.module)}">${icon("list", "icon sm")}<span>${L.backToCourse}</span></a></li></ul></div>`;
     page(stepsUrl(l), s.meta.title || l.meta.title, `
 <div class="walk prose" data-walk>
   <div class="walk-top"><a class="crumb" href="${l.url}">${icon("back", "icon xs")} ${L.fullLesson}</a><span class="walk-count" aria-live="polite">${L.stepOf(1, n)}</span></div>

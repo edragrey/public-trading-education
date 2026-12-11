@@ -4,7 +4,7 @@ const plural = (n, one, many) => (n === 1 ? one : many);
 export const STR = {
   en: {
     code: "en", prefix: "", locale: "en-GB", contentDir: "content", switchLabel: "ES", switchTitle: "Leer en español",
-    nav: { home: "Home", course: "Course", briefings: "Briefings", articles: "Articles", glossary: "Glossary", about: "About" },
+    nav: { home: "Home", course: "Courses", briefings: "Briefings", articles: "Articles", glossary: "Glossary", about: "About" },
     skip: "Skip to content", signIn: "Sign in", toDark: "Switch to dark theme", privacy: "Privacy",
     disclaimer: "<strong>Educational, not financial advice.</strong> Nothing on this site is a recommendation to buy or sell anything. Trading carries risk, including losing the money you put in. Examples marked hypothetical are made up.",
     theme: "Theme", light: "Light", dark: "Dark", auto: "Match device",
@@ -19,7 +19,8 @@ export const STR = {
     heroTitle: "Right forecast, losing trade", heroDesc: "A hypothetical price line: bought at $100, fell to $65 where the trader sold for a 35% loss, then climbed to $150.",
     heroBought: "Bought at $100", heroSold: "Sold at $65", heroLater: "Price later hits", hypothetical: "Hypothetical",
     heroCaption: "The forecast was right. The trade still lost a third. Survive first explains why.",
-    courseWord: "The course", courseTitle: "Learn the basics, one short lesson at a time",
+    courseTitle: "Trading Foundations", courseThemes: "Browse by theme",
+    courseCatalogueLead: "Follow the beginner course in order, or pick a topic to study on its own.",
     courseLead: (n) => `${n} modules in 3 stages, short lessons, plain words. Start at the top and work down.`,
     modules: (n) => `${n} modules`, lessonsSoFar: (n) => `${n} ${plural(n, "lesson", "lessons")} so far`,
     lessonsComplete: (a, b) => `${a} of ${b} lessons complete`, savedDevice: "Saved on this device", resetProgress: "Reset progress",
@@ -68,7 +69,7 @@ export const STR = {
   },
   es: {
     code: "es", prefix: "/es", locale: "es-ES", contentDir: "content-es", switchLabel: "EN", switchTitle: "Read in English",
-    nav: { home: "Inicio", course: "Curso", briefings: "Informes", articles: "Artículos", glossary: "Glosario", about: "Acerca de" },
+    nav: { home: "Inicio", course: "Cursos", briefings: "Informes", articles: "Artículos", glossary: "Glosario", about: "Acerca de" },
     skip: "Saltar al contenido", signIn: "Iniciar sesión", toDark: "Cambiar al tema oscuro", privacy: "Privacidad",
     disclaimer: "<strong>Contenido educativo, no asesoramiento financiero.</strong> Nada de este sitio es una recomendación para comprar o vender algo. Operar conlleva riesgo, incluida la pérdida del dinero que pongas. Los ejemplos marcados como hipotéticos son inventados.",
     theme: "Tema", light: "Claro", dark: "Oscuro", auto: "Según el dispositivo",
@@ -83,7 +84,8 @@ export const STR = {
     heroTitle: "Pronóstico acertado, operación perdedora", heroDesc: "Una línea de precio hipotética: compra a 100 $, cae a 65 $ donde el trader vende con una pérdida del 35 %, y después sube a 150 $.",
     heroBought: "Compra a 100 $", heroSold: "Venta a 65 $", heroLater: "El precio llega a", hypothetical: "Hipotético",
     heroCaption: "El pronóstico fue correcto. La operación aun así perdió un tercio. «Sobrevive primero» explica por qué.",
-    courseWord: "El curso", courseTitle: "Aprende lo básico, una lección corta cada vez",
+    courseTitle: "Fundamentos del trading", courseThemes: "Explora por tema",
+    courseCatalogueLead: "Sigue el curso para principiantes en orden o elige un tema para estudiarlo por separado.",
     courseLead: (n) => `${n} módulos en 3 etapas, lecciones cortas, palabras sencillas. Empieza por arriba y ve bajando.`,
     modules: (n) => `${n} módulos`, lessonsSoFar: (n) => `${n} ${plural(n, "lección", "lecciones")} hasta ahora`,
     lessonsComplete: (a, b) => `${a} de ${b} lecciones completadas`, savedDevice: "Guardado en este dispositivo", resetProgress: "Reiniciar progreso",

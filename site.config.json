@@ -79,6 +79,13 @@
       "summary": "Write your own trading plan, take the final exam and see what you've learned."
     }
   ],
+  "themes": [
+    {
+      "slug": "memes-and-narratives",
+      "title": "Trading Memes & Narratives",
+      "summary": "Follow a crypto story from first attention to a simulated trade decision. Read liquidity, estimate costs and replay the outcome."
+    }
+  ],
   "marketToday": {
     "enabled": false,
     "note": "A short daily \"Market today\" note is coming later."
@@ -123,6 +130,12 @@
     "description": "Un curso gratuito para principiantes sobre cómo funcionan los mercados, cómo gestionar el riesgo y cómo pensar como un trader prudente. Contenido educativo, no asesoramiento financiero.",
     "marketToday": {
       "note": "Más adelante llegará una breve nota diaria de «El mercado hoy»."
+    },
+    "themes": {
+      "memes-and-narratives": {
+        "title": "Trading de memecoins y narrativas",
+        "summary": "Sigue una narrativa cripto desde que empieza a llamar la atención hasta una decisión simulada. Analiza la liquidez, calcula costes y revisa el resultado."
+      }
     },
     "stages": [
       {
