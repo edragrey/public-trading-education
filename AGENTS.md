@@ -2,6 +2,12 @@
 
 Keep this education site's code and content separate from the private crypto desk. Since 6 Dec 2026 the whole site is private to its owner behind one sign-in, with the Desk served at `/desk/` (see `docs/owner-gate.md`); still never copy Desk data into this repo. Never put private trades, transcripts, credentials, or individual learners' understanding marks in public content files.
 
+## Course changes
+
+- Read `site.config.json` for the stages, modules, and themed courses. Check the lesson frontmatter in `content/course/` and `content-es/course/` for its place in the syllabus and its prerequisites. Follow the [lesson authoring instructions](README.md#add-a-lesson).
+- Teach prerequisites before lessons that depend on them. Keep lesson slugs, URLs, and saved progress stable when changing syllabus placement. Check the generated course pages and lesson links in English and Spanish.
+- Give the learner a practical task they can do independently. For worked exercises, let them make a decision or calculation before revealing the answer and include a way to check their work. Keep trading examples educational and clearly label hypothetical data and simulated trades.
+
 ## Every video/transcript explanation
 
 Read `docs/transcript-learning.md` and `content/concepts.json` before explaining a new transcript. This is a standing user preference, not an optional summary format.
