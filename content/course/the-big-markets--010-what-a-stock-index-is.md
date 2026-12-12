@@ -45,7 +45,7 @@ The index is **not** 500 equal votes, and it is **not** the whole economy. A few
   {"label": "The index (weighted by size)", "value": 0.6, "tone": "gain"},
   {"label": "Plain average of the three", "value": -0.7}
  ],
- "caption": "Weights decide whose move counts. The next lesson shows how to check how many stocks are really taking part.",
+ "caption": "Weights decide whose move counts. Market breadth shows how many stocks are really taking part.",
  "provenance": {"math": true, "text": "Arithmetic on a made-up example."}
 }
 ```
