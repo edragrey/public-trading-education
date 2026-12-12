@@ -630,7 +630,7 @@ ${progress(lessonCount(course.slug))}
       }
       return out;
     };
-    const learnLessons = coreAll.map((l) => {
+    const learnLessons = lessons.filter(isCore).map((l) => {
       const mod = modOf(l.module);
       const recall = questionsOf(l).map((x, n) => ({ id: `${l.slug}#c${n}`, type: "recall", q: enhanceInline(x.q), a: x.a, constructed: NUMBERS.test(x.q + x.a) }));
       const mc = mcOf(l).map((x, n) => ({ id: `${l.slug}#m${n}`, type: "mc", ...x, constructed: NUMBERS.test(x.q + x.opts.join(" ")) }));
@@ -650,10 +650,14 @@ ${progress(lessonCount(course.slug))}
         lessons: x.lessons.map((slug) => { const l = lessonBySlug(slug); if (!l) throw new Error(`Scenario ${x.id}: unknown lesson ${slug}`); return { slug, title: l.meta.title, url: P + l.url }; }),
       };
     });
+    const learnCourses = [
+      ...studyThemes.map((course) => ({ slug: course.slug, title: course.title, url: `${P}/course/topics-${course.slug}/`, context: true, lessonSlugs: studyLessons(course).map((lesson) => lesson.slug) })),
+      ...themes.map((course) => ({ slug: course.slug, title: course.title, url: `${P}${themeUrl(course.slug)}`, lessonSlugs: lessons.filter((lesson) => lesson.module === course.slug && isCore(lesson)).map((lesson) => lesson.slug) })),
+    ];
     const learnData = {
       lessons: learnLessons,
-      modules: mods.map((m) => ({ slug: m.slug, title: m.title, url: `${P}${moduleUrl(m.slug)}` })),
-      stages: stages.map((st) => ({ title: st.title, modules: st.modules })),
+      courses: learnCourses,
+      beginnerPath: coreAll.map((lesson) => lesson.slug),
       scenarios: scen,
     };
     fs.mkdirSync(path.join(out, P), { recursive: true });
@@ -662,6 +666,8 @@ ${progress(lessonCount(course.slug))}
     page("/learn/", LC.title, `${pageHead(LC.eyebrow, LC.title, LC.lead)}
 <div class="learn" data-learn data-src="${P}/learn-data.json">
   <section class="learn-today" data-learn-today>
+    <label class="learn-goal" for="learn-course">${esc(LC.chooseCourse)} <select id="learn-course" data-learn-course><option value="">${esc(LC.beginnerPath)}</option></select></label>
+    <p class="fine">${esc(LC.courseHint)}</p>
     <p class="learn-status" data-learn-status role="status">${esc(LC.loading)}</p>
     <ul class="learn-plan" data-learn-plan hidden></ul>
     <p class="cta"><button type="button" class="btn" data-learn-start hidden>${esc(LC.start)} ${icon("arrow", "icon xs")}</button><button type="button" class="btn ghost" data-learn-again hidden>${esc(LC.again)}</button></p>
