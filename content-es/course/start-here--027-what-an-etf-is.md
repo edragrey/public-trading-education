@@ -99,6 +99,12 @@ El coste anual se llama **ratio de gastos**. Es un porcentaje de lo que tienes, 
 
 ## Pruébalo (sin dinero real)
 
-Elige cualquier ETF en la web de un bróker o de una gestora. Anota qué índice sigue, cuántas empresas contiene y su comisión anual. No compres nada.
+Practica con dinero ficticio y precios reales. Abre tu [cartera de práctica con ETF](/desk/trades/practice/etf/), que es privada. Empiezas con 10.000 euros ficticios y una lista corta de ETF que se pueden comprar de verdad desde España, con precio en euros.
+
+1. Elige un ETF y mira qué índice sigue y cuál es su comisión anual.
+2. **Escribe primero tu plan:** por qué este fondo, cuánto tiempo lo vas a mantener y qué te haría venderlo.
+3. "Cómpralo" al último precio de cierre real y mira cómo cambia su valor en las próximas semanas. Si pierde, se ve en rojo.
+
+Nada de esto es dinero real y no se envía ninguna orden. Los precios son cierres de fin de día, no en directo.
 
 **Idea clave:** Un ETF es una cesta que compras como una acción. Reparte tu dinero y cobra una pequeña comisión anual, pero sigue subiendo y bajando con el mercado que sigue.
