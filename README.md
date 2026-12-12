@@ -34,7 +34,7 @@ Modules are `start-here`, `how-markets-work`, `trading-math`, `how-markets-reall
 
 Set `placement` to its new syllabus module and `placement_order` to its position there. Keep the original filename, `module`, and slug so the lesson URL and saved progress still work. Use `section` for a section in the destination module, and list required lesson slugs in `needs`, separated by commas. Mirror these changes in `content-es/`.
 
-For example, the ETF lesson is listed in **The big markets → Stocks** after the stock-index lesson, while its original `/course/start-here/what-an-etf-is/` URL still serves the lesson.
+For example, the ETF lesson is listed in **The big markets → Stocks** after the stock-index lesson: understanding an index first gives a beginner the context to understand a fund that may track one. Its original `/course/start-here/what-an-etf-is/` URL still serves the lesson so existing links keep working. The `start-here--027` filename records its original location and does not determine its current placement order; the frontmatter does. Leave the filename and slug alone for a move. If a slug must change, plan a working old URL and a progress migration using `src/lesson-renames.js` and its tests before publishing.
 
 ### Group lessons into sections
 
