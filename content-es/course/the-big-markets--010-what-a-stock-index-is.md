@@ -45,7 +45,7 @@ El índice **no** son 500 votos iguales y **no** es toda la economía. Unas poca
   {"label": "El índice (ponderado por tamaño)", "value": 0.6, "tone": "gain"},
   {"label": "Promedio simple de las tres", "value": -0.7}
  ],
- "caption": "Los pesos deciden de quién cuenta el movimiento. La siguiente lección muestra cómo comprobar cuántas acciones participan de verdad.",
+ "caption": "Los pesos deciden de quién cuenta el movimiento. La amplitud del mercado muestra cuántas acciones participan de verdad.",
  "provenance": {"math": true, "text": "Aritmética sobre un ejemplo inventado."}
 }
 ```

@@ -4,7 +4,9 @@ Readers sign in with their email: they type it, get a 6-digit code (and a one-ti
 An account saves the lessons they marked complete and their first answer to each quick question, so progress follows them to any device.
 Progress saved on a device before signing in is added to the account the first time they sign in.
 
-Lessons in the modules listed in `access.config.js` (now: Start here) are free. Every other lesson, and its guided version, needs an account.
+When this optional accounts gate is active, free access is determined by the lesson's **URL module**, not its current syllabus placement. `access.config.js` currently lists `start-here` as a free module, so `/course/start-here/what-an-etf-is/` and its Spanish and guided versions remain free under this gate even though the lesson is now displayed under The big markets. Other lessons require an account unless listed in `freeLessons`. A placement change alone does not change access. This preserves existing behavior; whether the ETF should remain free if the optional accounts system is used is a product decision, not a consequence of its syllabus stage.
+
+The private owner gate, when enabled, takes precedence over this older optional accounts gate and requires the owner's sign-in even for those URLs; see [owner-gate.md](owner-gate.md). Do not change access rules as a side effect of moving a lesson.
 Home, Course list, Articles, Glossary, About and Privacy are always public.
 
 ## Switched off until set up

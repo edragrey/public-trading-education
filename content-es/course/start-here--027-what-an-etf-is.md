@@ -2,40 +2,37 @@
 title: "Qué es un ETF"
 module: start-here
 order: 26
+# Orden histórico; placement_order determina la posición actual en el temario.
 placement: the-big-markets
 placement_order: 15
 section: Stocks
 needs: what-a-stock-index-is
-summary: Un ETF reúne muchas inversiones en un producto que compras como una acción. Aprende qué son un índice y un ETF, cuánto cuestan las comisiones y de qué no te protege un fondo.
+summary: Aprende cómo cotiza un ETF, cómo algunos siguen un índice, cuánto cuestan las comisiones y por qué un fondo no está diversificado automáticamente.
 date: 2026-12-06
 ---
 
-En lugar de elegir una sola empresa, mucha gente compra una cesta entera de una vez. La forma más habitual es un ETF. Esta lección explica qué es y qué revisar antes de comprar uno.
-
-## Qué es un índice
-
-Un **índice** es una lista de muchas empresas, por ejemplo las 500 mayores de un país. No se puede comprar por sí solo. Es una forma de medir el mercado, como un marcador.
+En [la lección anterior](/course/the-big-markets/what-a-stock-index-is/) aprendiste que un índice es un cálculo que no puedes comprar directamente. Ahora veremos un fondo que sí puedes negociar y qué revisar antes de comprarlo.
 
 ## Qué son un fondo indexado y un ETF
 
-Un **fondo indexado** contiene todas las empresas de un índice en un solo producto, así que posees un trocito minúsculo de cada una. Un **ETF** (fondo cotizado) es un fondo que compras y vendes en un mercado como si fuera una acción, mientras el mercado está abierto.
+Un **fondo indexado** intenta seguir un índice. Puede contener todas las inversiones del índice o una muestra representativa. Un **ETF** (fondo cotizado) es un fondo cuyas participaciones se compran y venden en un mercado durante la sesión. Algunos ETF siguen un índice; otros son de gestión activa.
 
 ```viz
 {
  "type": "flow",
- "title": "Un ETF, muchas empresas",
+ "title": "Ejemplo: un ETF que sigue un índice bursátil",
  "arrows": true,
  "items": [
   {
    "title": "El índice",
    "tone": "ink",
-   "text": "Una lista de empresas, por ejemplo las 500 mayores de un país.",
+   "text": "Un índice bursátil mide un grupo seleccionado de empresas.",
    "label": "1. La lista"
   },
   {
    "title": "El fondo",
    "tone": "blue",
-   "text": "Contiene un trocito de cada empresa de la lista.",
+   "text": "Un ETF indexado intenta seguirlo con sus inversiones o una muestra.",
    "label": "2. La cesta"
   },
   {
@@ -45,13 +42,13 @@ Un **fondo indexado** contiene todas las empresas de un índice en un solo produ
    "label": "3. Tu operación"
   }
  ],
- "caption": "Una sola compra te da un trocito de todas. Obtienes la rentabilidad del mercado, menos la comisión del fondo."
+ "caption": "Este ejemplo sigue un índice bursátil. El resultado del fondo puede diferir del índice por las comisiones y el error de seguimiento."
 }
 ```
 
-- Repartes tu dinero entre muchas empresas de una sola vez.
-- Las comisiones suelen ser bajas.
-- Obtienes la rentabilidad del mercado, menos la comisión del fondo, no más.
+- Un fondo amplio puede repartir el dinero entre muchas inversiones, pero un ETF muy concentrado puede no estar bien diversificado.
+- Las comisiones varían: compara los costes reales del fondo.
+- Un fondo indexado intenta seguir su índice; las comisiones, los costes de negociación y el error de seguimiento pueden crear diferencias.
 
 > **Ejemplo hipotético.** En lugar de elegir una empresa, compras un ETF que contiene cientos. Si una quiebra, es un trozo pequeño del conjunto. Si cae todo el mercado, caes tú también.
 
@@ -76,7 +73,7 @@ El coste anual se llama **ratio de gastos**. Es un porcentaje de lo que tienes, 
 ## Cosas que debes saber sobre los fondos
 
 - **Importa lo que hay dentro.** «Diversificado» significa cosas distintas en fondos distintos. Revisa lo que contiene.
-- **Aun así pueden caer mucho.** Un fondo que sigue al mercado cae cuando cae el mercado.
+- **Aun así pueden caer mucho.** Un fondo que sigue un mercado generalmente caerá cuando caiga ese mercado.
 - **Algunos productos son complejos o apalancados.** Lee lo que contienen antes de comprar.
 
 ## Errores comunes
@@ -87,15 +84,15 @@ El coste anual se llama **ratio de gastos**. Es un porcentaje de lo que tienes, 
 
 ## Profundiza
 
-<details><summary>ETF o fondo indexado: ¿cuál es la diferencia?</summary><p>Ambos pueden seguir el mismo índice. Un ETF cotiza en un mercado durante todo el día a un precio que cambia, como una acción. Muchos fondos indexados se compran a la gestora una vez al día a un solo precio. Para un principiante lo esencial es lo mismo: una cesta, comisiones bajas y los altibajos del mercado.</p></details>
+<details><summary>ETF o fondo indexado: ¿cuál es la diferencia?</summary><p>ETF describe cómo se negocia un fondo. Fondo indexado describe una estrategia de inversión. Un fondo puede ser ambas cosas; algunos ETF son de gestión activa y algunos fondos indexados no cotizan como ETF. Las comisiones y las inversiones varían.</p></details>
 
 ## Compruébalo tú
 
-<details><summary>1. ¿Qué es un índice?</summary><p>Una lista de muchas empresas que sirve para medir un mercado. No se puede comprar directamente.</p></details>
+<details><summary>1. ¿Puedes comprar directamente un índice?</summary><p>No. Un índice es un cálculo; un fondo indexado es una forma de intentar seguirlo.</p></details>
 
-<details><summary>2. ¿Qué te permite hacer un ETF?</summary><p>Comprar una cesta de muchos activos en una sola operación, en un mercado.</p></details>
+<details><summary>2. ¿Qué te permite hacer un ETF?</summary><p>Comprar o vender participaciones de un fondo en un mercado durante la sesión. Lo que contiene depende del fondo.</p></details>
 
-<details><summary>3. ¿Por qué un fondo diversificado puede perder dinero?</summary><p>Si cae el mercado que sigue, cae también.</p></details>
+<details><summary>3. ¿Por qué un fondo diversificado puede perder dinero?</summary><p>Muchas de sus inversiones pueden perder valor a la vez, por ejemplo cuando cae un mercado amplio.</p></details>
 
 <details><summary>4. ¿Qué es el ratio de gastos?</summary><p>La comisión anual, como porcentaje de lo que tienes.</p></details>
 
@@ -103,6 +100,8 @@ El coste anual se llama **ratio de gastos**. Es un porcentaje de lo que tienes, 
 
 ## Pruébalo (sin dinero real)
 
-Elige cualquier ETF en la web de un bróker o de una gestora. Anota qué índice sigue, cuántas empresas contiene y su comisión anual. No compres nada.
+Busca un ETF indexado en la web de un bróker o de una gestora. Anota su índice, sus principales inversiones y su comisión anual. Comprueba tus respuestas en la ficha del fondo. No compres nada.
 
-**Idea clave:** Un ETF es una cesta que compras como una acción. Reparte tu dinero y cobra una pequeña comisión anual, pero sigue subiendo y bajando con el mercado que sigue.
+**Idea clave:** Un ETF es un fondo que puedes negociar en un mercado. Algunos siguen un índice, pero su contenido, diversificación, comisiones y riesgos varían.
+
+Fuentes: [Investor.gov: fondos cotizados (ETF)](https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-2) y [fondos indexados](https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-4) (en inglés).
