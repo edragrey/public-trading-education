@@ -30,6 +30,12 @@ Lesson text in markdown...
 
 Modules are `start-here`, `how-markets-work`, `trading-math`, `how-markets-really-work`, `survive-first`, `read-the-market`, `build-a-system`, `the-traders-mind`, `going-further`, `finish-line` (capstone, completion page and a 20-question final exam, labelled not accredited) (three stages: Foundations, Skills, Mind and world) (listed in `site.config.json`). Use `order` in steps of 10 so new lessons can slot in between. A module with `sections` in `site.config.json` groups lessons by their `section:` frontmatter.
 
+### Move a published lesson within the syllabus
+
+Set `placement` to its new syllabus module and `placement_order` to its position there. Keep the original filename, `module`, and slug so the lesson URL and saved progress still work. Use `section` for a section in the destination module, and list required lesson slugs in `needs`, separated by commas. Mirror these changes in `content-es/`.
+
+For example, the ETF lesson is listed in **The big markets → Stocks** after the stock-index lesson: understanding an index first gives a beginner the context to understand a fund that may track one. Its original `/course/start-here/what-an-etf-is/` URL still serves the lesson so existing links keep working. The `start-here--027` filename records its original location and does not determine its current placement order; the frontmatter does. Leave the filename and slug alone for a move. If a slug must change, plan a working old URL and a progress migration using `src/lesson-renames.js` and its tests before publishing.
+
 ### Group lessons into sections
 
 A module can list `"sections"` in `site.config.json` (for example `["The basics", "Leverage"]`). Put `section: Leverage` in a lesson's frontmatter; lessons without one go in the first section. Use `order` to keep the reading order (for example basics 1–9, leverage 10+).
