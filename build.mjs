@@ -92,7 +92,7 @@ const OTHER = { en: "es", es: "en" };
 
 function page(urlPath, title, content, { description = siteDesc(), wide = false } = {}) {
   const fullTitle = title ? `${title} · ${cfg.name}` : `${cfg.name}: ${tagline()}`;
-  const links = nav().map(([href, label]) => {
+  const links = nav().filter(([href]) => !["/learn/", "/explain/", "/glossary/", "/about/"].includes(href)).map(([href, label]) => {
     const cur = href === "/" ? urlPath === "/" : urlPath.startsWith(href);
     if (href === "/desk/") return `<a href="/desk/" aria-haspopup="menu" aria-expanded="false" data-desk-menu>${label}${icon("chevron")}</a>`;
     return `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${label}</a>`;
