@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { emptyState, cleanState, answer, lessonStats, lessonStatus, buildSession, finishSession, weekSummary, weakSpots, addDays, INTERVALS } from '../src/learn-model.js';
+import { emptyState, cleanState, answer, lessonStats, lessonStatus, buildSession, lessonsForCourse, topicMastery, finishSession, weekSummary, weakSpots, addDays, INTERVALS } from '../src/learn-model.js';
 
 const lessons = ['a', 'b', 'c', 'd'].map((slug, i) => ({ slug, module: i < 2 ? 'm1' : 'm2', title: slug, url: `/course/x/${slug}/`, cards: [0, 1, 2].map(n => ({ id: `${slug}#c${n}`, type: 'recall' })) }));
 const scenarios = [{ id: 's1', lessons: ['a'] }, { id: 's2', lessons: ['c'] }];
@@ -54,6 +54,20 @@ test('weekly view and weak spots', () => {
   assert.equal(w.count, 2); assert.equal(w.days[0].day, D); assert.equal(w.days.length, 7);
   answer(s, 'b#c0', false, D);
   assert.deepEqual(weakSpots(s, lessonStats(s), lessons).map(x => x.lesson.slug), ['b']);
+});
+
+test('the selected course supplies the next idea while reviews keep progress from other courses', () => {
+  const data = { lessons, beginnerPath: ['a', 'b'], courses: [{ slug: 'new-course', lessonSlugs: ['d', 'c'] }] };
+  assert.deepEqual(lessonsForCourse(data).map(l => l.slug), ['a', 'b']);
+  assert.deepEqual(lessonsForCourse(data, 'new-course').map(l => l.slug), ['d', 'c']);
+  assert.deepEqual(lessonsForCourse(data, 'unknown').map(l => l.slug), ['a', 'b']);
+  const state = emptyState();
+  state.intro.a = addDays(D, -1);
+  const plan = buildSession({ lessons, ideaLessons: lessonsForCourse(data, 'new-course'), scenarios: [{ id: 'related', lessons: [{ slug: 'd' }] }, { id: 'other', lessons: [{ slug: 'b' }] }], state, today: D });
+  assert.equal(plan.idea.slug, 'd');
+  assert.ok(plan.reviews.some(review => review.lesson.slug === 'a'));
+  assert.equal(plan.scenario.id, 'related');
+  assert.equal(topicMastery(data.courses, lessons, state, lessonStats(state), new Set())[0].total, 2);
 });
 
 test('cleanState drops junk from old or edited storage', () => {

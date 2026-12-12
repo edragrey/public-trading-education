@@ -9,6 +9,7 @@
 //   with the most recent answer right. Opening or ticking a lesson only makes it "in progress".
 
 export const STATE_KEY = "tb-learn-v1";
+export const COURSE_KEY = "tb-learn-course-v1";
 export const INTERVALS = [1, 2, 4, 8, 16, 32]; // days until a card comes back, by box
 export const REVIEWS_PER_SESSION = 4;
 export const DEFAULT_GOAL = 4; // sessions a week; soft, the learner can change it
@@ -94,10 +95,22 @@ export function nextLesson(lessons, state, stats, done = new Set()) {
   return lessons.find((l) => !done.has(l.slug) && !state.intro[l.slug] && lessonStatus(l.slug, state, stats, done) !== "mastered") || null;
 }
 
+// Preserve the original beginner sequence as the default; courses can opt into their own order.
+export function lessonsForCourse(data, courseSlug = "") {
+  const slugs = data.courses?.find((course) => course.slug === courseSlug)?.lessonSlugs || data.beginnerPath;
+  if (!slugs) return data.lessons;
+  const bySlug = new Map(data.lessons.map((lesson) => [lesson.slug, lesson]));
+  return slugs.map((slug) => bySlug.get(slug)).filter(Boolean);
+}
+
+export function lessonUrlForCourse(url, course) {
+  return course?.context ? `${url}?topic=${encodeURIComponent(course.slug)}` : url;
+}
+
 // Build today's session. Returns { idea, reviews, scenario }.
-export function buildSession({ lessons, scenarios, state, today, done = new Set(), extra = false }) {
+export function buildSession({ lessons, ideaLessons = lessons, scenarios, state, today, done = new Set(), extra = false }) {
   const stats = lessonStats(state);
-  const idea = extra ? null : nextLesson(lessons, state, stats, done);
+  const idea = extra ? null : nextLesson(ideaLessons, state, stats, done);
   const ideaIndex = idea ? lessons.indexOf(idea) : lessons.length;
 
   // Lessons you have met: introduced before today, ticked as done, or earlier in the course than today's new idea
@@ -138,7 +151,7 @@ export function buildSession({ lessons, scenarios, state, today, done = new Set(
   // Scenario: one that is due and was answered wrong, else an unseen one linked to lessons you've met,
   // else any unseen one, else the one due soonest.
   const sstate = (s) => state.cards["s:" + s.id];
-  const linked = (s) => s.lessons.some((x) => metSet.has(x) || (idea && x === idea.slug));
+  const linked = (s) => s.lessons.some((x) => { const slug = typeof x === "string" ? x : x.slug; return metSet.has(slug) || (idea && slug === idea.slug); });
   const dueWrong = scenarios.filter((s) => sstate(s) && sstate(s).box === 0 && sstate(s).due <= today);
   const unseenLinked = scenarios.filter((s) => !sstate(s) && linked(s));
   const unseenAny = scenarios.filter((s) => !sstate(s));
@@ -161,7 +174,7 @@ export function weekSummary(state, today) {
 
 export function topicMastery(modules, lessons, state, stats, done) {
   return modules.map((m) => {
-    const ls = lessons.filter((l) => l.module === m.slug && l.cards.length);
+    const ls = lessons.filter((l) => (m.lessonSlugs ? m.lessonSlugs.includes(l.slug) : l.module === m.slug) && l.cards.length);
     const mastered = ls.filter((l) => lessonStatus(l.slug, state, stats, done) === "mastered").length;
     return { ...m, total: ls.length, mastered, pct: ls.length ? Math.round((mastered / ls.length) * 100) : 0 };
   });

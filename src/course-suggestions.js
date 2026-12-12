@@ -1,4 +1,4 @@
-import { STATE_KEY, cleanState, dayOf, buildSession } from './learn-model.js';
+import { STATE_KEY, COURSE_KEY, cleanState, dayOf, buildSession, lessonsForCourse, lessonUrlForCourse } from './learn-model.js';
 
 const root = document.querySelector('[data-course-suggestions]');
 const spanish = document.documentElement.lang === 'es';
@@ -30,11 +30,13 @@ function renderDaily() {
   const completed = readLocal('tb-course-completed-v1', []);
   const done = new Set(Array.isArray(completed) ? completed : []);
   const state = cleanState(readLocal(STATE_KEY, null));
-  const plan = buildSession({ lessons: learningData.lessons, scenarios: learningData.scenarios, state, today: dayOf(), done });
+  let course = '';
+  try { course = localStorage.getItem(COURSE_KEY) || ''; } catch {}
+  const plan = buildSession({ lessons: learningData.lessons, ideaLessons: lessonsForCourse(learningData, course), scenarios: learningData.scenarios, state, today: dayOf(), done });
   const link = field(daily, 'lesson');
   field(daily, 'title').textContent = plan.idea?.title || copy.complete;
   field(daily, 'reason').textContent = copy.progress;
-  link.href = plan.idea?.url || `${prefix}/learn/`;
+  link.href = plan.idea ? lessonUrlForCourse(plan.idea.url, learningData.courses?.find((item) => item.slug === course)) : `${prefix}/learn/`;
   link.textContent = plan.idea ? copy.open : (spanish ? 'Abrir Hoy' : 'Open Today');
 }
 

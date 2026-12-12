@@ -1,7 +1,7 @@
 // Daily session + progress map on /learn/. Logic lives in learn-model.js; text in learn-copy.js.
 // Progress is saved in this browser (localStorage) until accounts are switched on.
 import { LEARN } from "./learn-copy.js";
-import { STATE_KEY, cleanState, dayOf, buildSession, answer, finishSession, lessonStats, lessonStatus, weakSpots, weakScenarios, weekSummary, topicMastery } from "./learn-model.js";
+import { STATE_KEY, COURSE_KEY, cleanState, dayOf, buildSession, lessonsForCourse, lessonUrlForCourse, answer, finishSession, lessonStats, lessonStatus, weakSpots, weakScenarios, weekSummary, topicMastery } from "./learn-model.js";
 
 const root = document.querySelector("[data-learn]");
 const band = document.querySelector("[data-learn-band]");
@@ -20,6 +20,7 @@ const ICON = {
 
 let data = null;
 let state = load();
+let selectedCourse = (() => { try { return localStorage.getItem(COURSE_KEY) || ""; } catch { return ""; } })();
 const today = () => dayOf();
 
 async function getData(src) {
@@ -41,6 +42,18 @@ async function init() {
   const status = root.querySelector("[data-learn-status]");
   try { data = await getData(root.dataset.src); }
   catch (e) { status.textContent = T.loadError; return; }
+  const courseSelect = root.querySelector("[data-learn-course]");
+  for (const course of data.courses) {
+    const option = document.createElement("option");
+    option.value = course.slug; option.textContent = course.title; courseSelect.append(option);
+  }
+  if (!data.courses.some((course) => course.slug === selectedCourse)) selectedCourse = "";
+  courseSelect.value = selectedCourse;
+  courseSelect.addEventListener("change", () => {
+    selectedCourse = courseSelect.value;
+    try { localStorage.setItem(COURSE_KEY, selectedCourse); } catch (e) {}
+    renderHub();
+  });
   renderHub();
   root.querySelector("[data-learn-start]").addEventListener("click", () => runSession(false));
   root.querySelector("[data-learn-again]").addEventListener("click", () => runSession(true));
@@ -52,7 +65,7 @@ function renderHub() {
   const done = doneSet();
   const stats = lessonStats(state);
   const day = today();
-  const plan = buildSession({ lessons: data.lessons, scenarios: data.scenarios, state, today: day, done });
+  const plan = buildSession({ lessons: data.lessons, ideaLessons: lessonsForCourse(data, selectedCourse), scenarios: data.scenarios, state, today: day, done });
   const finished = Boolean(state.sessions[day]);
 
   const status = root.querySelector("[data-learn-status]");
@@ -77,7 +90,7 @@ function renderHub() {
   goalSel.onchange = () => { state.goal = Number(goalSel.value); save(state); renderHub(); };
 
   // Topics
-  const topics = topicMastery(data.modules, data.lessons, state, stats, done);
+  const topics = topicMastery(data.courses, data.lessons, state, stats, done);
   root.querySelector("[data-learn-topics]").innerHTML = topics.map((m) => `<li><div class="topic-top"><a href="${esc(m.url)}">${esc(m.title)}</a><span class="topic-pct">${m.total ? `${m.pct}%` : ""}</span></div>
 <span class="progress-track" aria-hidden="true"><span style="width:${m.pct}%"></span></span><span class="topic-line">${esc(m.total ? T.topicLine(m.mastered, m.total) : T.noQuestions)}</span></li>`).join("");
 
@@ -91,23 +104,22 @@ function renderHub() {
 
   // Map
   const counts = { new: 0, progress: 0, mastered: 0 };
-  root.querySelector("[data-learn-map]").innerHTML = data.stages.map((st) => `<div class="map-stage"><h3>${esc(st.title)}</h3>${st.modules.map((slug) => {
-    const m = data.modules.find((x) => x.slug === slug);
-    if (!m) return "";
-    const ls = data.lessons.filter((l) => l.module === slug);
-    return `<div class="map-module"><p class="map-mod-title">${esc(m.title)}</p><ol class="map-tiles">${ls.map((l, i) => {
+  const counted = new Set();
+  root.querySelector("[data-learn-map]").innerHTML = data.courses.map((course) => {
+    const ls = lessonsForCourse(data, course.slug);
+    return `<div class="map-module"><p class="map-mod-title"><a href="${esc(course.url)}">${esc(course.title)}</a></p><ol class="map-tiles">${ls.map((l, i) => {
       const s = lessonStatus(l.slug, state, stats, done);
-      counts[s]++;
-      return `<li><a class="tile is-${s}" href="${esc(l.url)}" title="${esc(`${i + 1}. ${l.title} · ${T.status[s]}`)}" aria-label="${esc(`${l.title}: ${T.status[s]}`)}">${s === "mastered" ? ICON.check : `<span>${i + 1}</span>`}</a></li>`;
+      if (!counted.has(l.slug)) { counts[s]++; counted.add(l.slug); }
+      return `<li><a class="tile is-${s}" href="${esc(lessonUrlForCourse(l.url, course))}" title="${esc(`${i + 1}. ${l.title} · ${T.status[s]}`)}" aria-label="${esc(`${l.title}: ${T.status[s]}`)}">${s === "mastered" ? ICON.check : `<span>${i + 1}</span>`}</a></li>`;
     }).join("")}</ol></div>`;
-  }).join("")}</div>`).join("");
+  }).join("");
   root.querySelector("[data-learn-legend]").innerHTML = `<li><span class="tile is-new" aria-hidden="true"></span>${esc(T.legendNew)} · ${counts.new}</li><li><span class="tile is-progress" aria-hidden="true"></span>${esc(T.legendProgress)} · ${counts.progress}</li><li><span class="tile is-mastered" aria-hidden="true">${ICON.check}</span>${esc(T.legendMastered)} · ${counts.mastered}</li>`;
 }
 
 // ---------- Session ----------
 function runSession(extra) {
   const day = today();
-  const plan = buildSession({ lessons: data.lessons, scenarios: data.scenarios, state, today: day, done: doneSet(), extra });
+  const plan = buildSession({ lessons: data.lessons, ideaLessons: lessonsForCourse(data, selectedCourse), scenarios: data.scenarios, state, today: day, done: doneSet(), extra });
   const steps = [];
   if (plan.idea) steps.push({ kind: "idea", lesson: plan.idea });
   for (const c of plan.reviews) steps.push({ kind: c.type, card: c });
@@ -156,10 +168,11 @@ function runSession(extra) {
     const st = steps[i];
     if (st.kind === "idea") {
       const l = st.lesson;
-      frame(`<p class="eyebrow">${esc(T.newIdea)} · ${esc(l.moduleTitle)}</p><h2>${esc(l.title)}</h2>
+      const course = data.courses.find((item) => item.slug === selectedCourse);
+      frame(`<p class="eyebrow">${esc(T.newIdea)} · ${esc(course?.title || l.moduleTitle)}</p><h2>${esc(l.title)}</h2>
 ${l.summary ? `<p class="lead">${esc(l.summary)}</p>` : ""}
 ${l.key ? `<div class="key-idea">${ICON.check}<p><strong>${esc(T.keyIdea)}:</strong> ${l.key}</p></div>` : ""}
-<ul class="sess-links"><li><a href="${esc(l.url)}">${esc(T.readFull(l.mins))} ${ICON.arrow}</a></li>${l.guided ? `<li><a href="${esc(l.guided)}">${esc(T.guided)} ${ICON.arrow}</a></li>` : ""}</ul>
+<ul class="sess-links"><li><a href="${esc(lessonUrlForCourse(l.url, course))}">${esc(T.readFull(l.mins))} ${ICON.arrow}</a></li>${l.guided ? `<li><a href="${esc(lessonUrlForCourse(l.guided, course))}">${esc(T.guided)} ${ICON.arrow}</a></li>` : ""}</ul>
 <p class="fine">${esc(T.ideaNote)}</p>
 <p class="sess-actions"><button type="button" class="btn" data-sess-got>${esc(T.gotIt)} ${ICON.arrow}</button></p>`);
       box.querySelector("[data-sess-got]").onclick = () => { state.intro[l.slug] = day; save(state); i++; show(); };
