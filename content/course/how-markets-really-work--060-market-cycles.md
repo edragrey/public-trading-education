@@ -4,7 +4,7 @@ module: how-markets-really-work
 order: 60
 summary: Bull and bear phases, the four-stage cycle, the halving and money-supply cycles, and what a cycle can and cannot tell you.
 date: 2026-11-26
-needs: sentiment-and-market-cycles
+needs: what-a-price-is
 ---
 
 Markets rarely rise forever or fall forever. They move in **waves**, from optimism to fear and back. Knowing the shape helps you stay calm, but it is not a timetable.

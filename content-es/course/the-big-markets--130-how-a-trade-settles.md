@@ -2,9 +2,10 @@
 title: "Cómo se liquida una operación: de la orden a la propiedad"
 module: the-big-markets
 order: 130
+placement: how-markets-work
+placement_order: 45
 summary: Qué ocurre después de pulsar comprar: cruce, compensación, liquidación y custodia, y por qué importa el sistema entre tu clic y tu propiedad.
 date: 2026-12-07
-section: Gauges and plumbing
 needs: order-types
 ---
 

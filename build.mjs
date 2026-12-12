@@ -226,8 +226,9 @@ function buildSite(lang) {
   // Lessons: content/course/<module>--<NN>-<slug>.md (module also in frontmatter)
   const lessons = dirFiles("course").map(({ file: f, fallback }) => {
     const d = read(f);
-    const module = d.meta.module || path.basename(f).split("--")[0];
-    return { ...d, fallback, module, order: Number(d.meta.order || 99), slug: slugOf(f), url: `/course/${module}/${slugOf(f)}/` };
+    const originalModule = d.meta.module || path.basename(f).split("--")[0];
+    const module = d.meta.placement || originalModule;
+    return { ...d, fallback, module, order: Number(d.meta.placement_order || d.meta.order || 99), slug: slugOf(f), url: `/course/${originalModule}/${slugOf(f)}/` };
   }).sort((a, b) => ((moduleOrder.get(a.module) ?? -1) - (moduleOrder.get(b.module) ?? -1)) || (a.order - b.order));
 
   // Articles: content/articles/<slug>.md, newest first
@@ -303,6 +304,15 @@ function buildSite(lang) {
     return names.map((name) => ({ name, ls: ls.filter((l) => sectionOf(m, l) === name) })).filter((g) => g.ls.length);
   };
   const lessonCount = (slug) => lessons.filter((l) => l.module === slug && isCore(l)).length;
+  const preparation = (selected) => {
+    const included = new Set(selected.filter(isCore).map((lesson) => lesson.slug));
+    const seen = new Set();
+    const needs = selected.flatMap((lesson) => csv(lesson.meta.needs)).filter((slug) => !included.has(slug) && !seen.has(slug) && seen.add(slug)).map(lessonBySlug).filter(Boolean);
+    if (!needs.length) return "";
+    const title = L.code === "es" ? "Antes de empezar: lecciones recomendadas" : "Before you start: recommended lessons";
+    const note = L.code === "es" ? "Estas lecciones de otros cursos explican conceptos que necesitarás aquí. Puedes volver a ellas cuando las necesites." : "These lessons from other courses explain ideas used here. You can return to them whenever you need them.";
+    return `<details class="module"><summary>${esc(title)}</summary><p>${esc(note)}</p><ul>${needs.map((lesson) => `<li><a href="${lesson.url}">${esc(lesson.meta.title)}</a></li>`).join("")}</ul></details>`;
+  };
 
   // Warm-ups: two Check-yourself questions from earlier lessons (3 back and about 20 back), so ideas come up again
   // after a gap. Built from the existing questions; a lesson can override with "warmup: slug, slug" in its front matter.
@@ -550,6 +560,7 @@ ${pageHead("", L.courseTitle, L.courseLead(mods.length))}
       page(`/course/topics-${course.slug}/`, course.title, `
 <p class="crumb"><a href="/course/">${L.nav.course}</a></p>
 ${pageHead("", esc(course.title), esc(course.summary))}
+${preparation(selected)}
 ${progress(selected.length, { slugs: selected.map((lesson) => lesson.slug) })}
 <div class="modules">${sections}</div>`, { wide: true, description: course.summary });
     }
@@ -559,6 +570,7 @@ ${progress(selected.length, { slugs: selected.map((lesson) => lesson.slug) })}
       page(themeUrl(course.slug), course.title, `
 <p class="crumb"><a href="/course/">${L.nav.course}</a></p>
 ${pageHead("", esc(course.title), esc(course.summary))}
+${preparation(ls)}
 ${progress(lessonCount(course.slug))}
 <div class="modules"><section class="module" aria-label="${esc(course.title)}">${lessonList(course, ls)}</section></div>`, { wide: true, description: course.summary });
     }

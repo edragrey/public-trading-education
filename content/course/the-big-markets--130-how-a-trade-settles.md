@@ -2,9 +2,10 @@
 title: "How a trade settles: from order to ownership"
 module: the-big-markets
 order: 130
+placement: how-markets-work
+placement_order: 45
 summary: What happens after you press buy: matching, clearing, settlement and custody, and why the system between your click and your ownership matters.
 date: 2026-12-07
-section: Gauges and plumbing
 needs: order-types
 ---
 

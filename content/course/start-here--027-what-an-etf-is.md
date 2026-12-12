@@ -2,6 +2,10 @@
 title: "What an ETF is"
 module: start-here
 order: 26
+placement: the-big-markets
+placement_order: 15
+section: Stocks
+needs: what-a-stock-index-is
 summary: An ETF holds many investments in one product you buy like a share. Learn what an index and an ETF are, what fees cost and what a fund can't protect you from.
 date: 2026-12-06
 ---

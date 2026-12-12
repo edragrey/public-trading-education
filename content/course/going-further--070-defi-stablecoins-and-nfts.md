@@ -1,7 +1,7 @@
 ---
 title: "DeFi, stablecoins and NFTs: a safety-first tour"
 module: going-further
-order: 70
+order: 15
 summary: Three crypto terms you'll meet often. What each is, how it works, and the main ways beginners lose money.
 date: 2026-11-22
 optional: true

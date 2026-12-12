@@ -2,12 +2,15 @@
 title: "Money flows: where the money comes from and goes"
 module: how-markets-really-work
 order: 50
+placement: the-big-markets
+placement_order: 16
+section: Stocks
 summary: Prices need money to push them. A plain look at stablecoins, ETF and exchange flows, and why flow data is a clue and not a crystal ball.
 date: 2026-11-26
-needs: defi-stablecoins-and-nfts
+needs: what-an-etf-is
 ---
 
-A market can only go up if more money comes in than goes out. So traders try to follow the **flow of money**. This lesson shows what that means and how little certainty it gives.
+Prices change when buyers and sellers agree to trade at different prices. Traders also follow **flows** into and out of funds and platforms for clues about demand, but those flows do not mechanically determine the price.
 
 ## Two words first
 
@@ -18,7 +21,7 @@ A market can only go up if more money comes in than goes out. So traders try to 
 ## Where money enters crypto
 
 - **From banks and cards:** people buying coins with ordinary money.
-- **From stablecoins:** dollar-pegged tokens already inside crypto, waiting to be used to buy other coins.
+- **From stablecoins:** tokens designed to track a currency such as the dollar, which people may use to buy other coins or hold for other reasons.
 - **From funds:** exchange-traded funds (ETFs) that hold coins on behalf of investors.
 - **From new coins** being created and sold.
 

@@ -2,10 +2,11 @@
 title: "Tipos de interés, inflación y el dólar"
 module: read-the-market
 order: 110
+placement: how-markets-really-work
+placement_order: 65
 summary: Tres grandes fuerzas que mueven casi todos los mercados a la vez, explicadas sin jerga, y por qué es difícil operar sobre ellas.
 date: 2026-11-21
-section: The story
-needs: news-and-big-events
+needs: what-a-market-is
 ---
 
 A veces todo se mueve junto: acciones, cripto, bonos. A menudo la causa no es una empresa ni una moneda, sino la economía. Tres ideas explican mucho.
