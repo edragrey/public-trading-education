@@ -5,7 +5,7 @@ order: 130
 summary: Los mercados oscilan entre el miedo y la codicia. Aprende qué es el sentimiento, cómo verlo y por qué «ten cuidado cuando los demás son codiciosos» es más fácil de decir que de hacer.
 date: 2026-11-21
 section: The story
-needs: narratives-and-hype-cycles
+needs: narratives-and-hype-cycles, market-cycles
 ---
 
 Los precios reflejan los hechos, pero también **cómo se sienten las personas** al respecto. Ese estado de ánimo se llama **sentimiento**.

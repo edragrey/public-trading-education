@@ -65,7 +65,7 @@ Pregúntate:
 1. **¿Tengo tiempo e interés para operar como es debido?** Se parece más a una afición o un trabajo con habilidad que a unos ingresos pasivos.
 2. **¿Es dinero que puedo permitirme perder?** El dinero que necesitas para los próximos años de tu vida no debería operarse.
 3. **¿Tengo ya un fondo de emergencia?** Constrúyelo primero.
-4. **¿Estaría contento si mis resultados solo igualaran al mercado?** Si es así, invertir puede bastar. La siguiente lección explica una forma habitual de hacerlo, el ETF.
+4. **¿Estaría contento si mis resultados solo igualaran al mercado?** Si es así, invertir puede bastar. Más adelante, después de aprender qué es un índice, puedes descubrir [qué es un ETF](/course/start-here/what-an-etf-is/).
 
 Mucha gente hace ambas cosas: un **núcleo a largo plazo** de inversiones y una **pequeña cuenta de trading** para aprender y practicar con una cantidad que puede permitirse perder.
 

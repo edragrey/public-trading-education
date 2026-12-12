@@ -2,6 +2,10 @@
 title: "Qué es un ETF"
 module: start-here
 order: 26
+placement: the-big-markets
+placement_order: 15
+section: Stocks
+needs: what-a-stock-index-is
 summary: Un ETF reúne muchas inversiones en un producto que compras como una acción. Aprende qué son un índice y un ETF, cuánto cuestan las comisiones y de qué no te protege un fondo.
 date: 2026-12-06
 ---

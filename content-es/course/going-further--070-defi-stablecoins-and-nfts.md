@@ -1,7 +1,7 @@
 ---
 title: "DeFi, stablecoins y NFT: un recorrido con la seguridad primero"
 module: going-further
-order: 70
+order: 15
 summary: Tres términos de cripto que encontrarás a menudo. Qué es cada uno, cómo funciona y las principales formas en que los principiantes pierden dinero.
 date: 2026-11-22
 optional: true

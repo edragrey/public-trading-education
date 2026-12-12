@@ -2,12 +2,15 @@
 title: "Flujos de dinero: de dónde viene y adónde va"
 module: how-markets-really-work
 order: 50
+placement: the-big-markets
+placement_order: 16
+section: Stocks
 summary: Los precios necesitan dinero que los empuje. Una mirada sencilla a las stablecoins y los flujos de ETF y exchanges, y por qué los datos de flujos son una pista y no una bola de cristal.
 date: 2026-11-26
-needs: defi-stablecoins-and-nfts
+needs: what-an-etf-is
 ---
 
-Un mercado solo puede subir si entra más dinero del que sale. Por eso los traders intentan seguir el **flujo de dinero**. Esta lección muestra qué significa eso y qué poca certeza da.
+Los precios cambian cuando compradores y vendedores acuerdan operar a precios distintos. Los traders también siguen las **entradas y salidas** de fondos y plataformas para buscar pistas sobre la demanda, pero esos flujos no determinan el precio de forma mecánica.
 
 ## Primero, dos palabras
 
@@ -18,7 +21,7 @@ El **flujo neto** son las entradas menos las salidas en un periodo.
 ## De dónde entra el dinero en la cripto
 
 - **De bancos y tarjetas:** gente que compra monedas con dinero normal.
-- **De stablecoins:** tokens ligados al dólar que ya están dentro de la cripto, esperando usarse para comprar otras monedas.
+- **De stablecoins:** tokens diseñados para seguir una moneda como el dólar, que pueden usarse para comprar otras monedas o mantenerse por otros motivos.
 - **De fondos:** fondos cotizados (ETF) que guardan monedas en nombre de inversores.
 - **De monedas nuevas** que se crean y se venden.
 

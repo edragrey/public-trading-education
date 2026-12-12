@@ -65,7 +65,7 @@ Ask yourself:
 1. **Do I have the time and interest to trade properly?** It's closer to a skilled hobby or job than passive income.
 2. **Is it money I can afford to lose?** Money for the next few years of your life shouldn't be traded.
 3. **Do I already have an emergency fund?** Build that first.
-4. **Would I be happy if my results just matched the market?** If so, investing may be enough. The next lesson explains one common way to do it, the ETF.
+4. **Would I be happy if my results just matched the market?** If so, investing may be enough. Later, after learning what an index is, you can explore [what an ETF is](/course/start-here/what-an-etf-is/).
 
 Many people do both: a **long-term core** of investments, and a **small trading account** to learn and practise with an amount they can afford to lose.
 

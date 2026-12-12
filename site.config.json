@@ -298,14 +298,8 @@
           "module": "how-markets-really-work",
           "max": 50,
           "exclude": [
-            "leverage-as-a-price-force"
-          ]
-        },
-        {
-          "module": "going-further",
-          "min": 50,
-          "include": [
-            "defi-stablecoins-and-nfts"
+            "leverage-as-a-price-force",
+            "where-the-money-comes-from-and-goes"
           ]
         }
       ]
@@ -391,12 +385,6 @@
         },
         {
           "module": "the-big-markets"
-        },
-        {
-          "module": "read-the-market",
-          "include": [
-            "interest-rates-inflation-and-the-dollar"
-          ]
         }
       ],
       "firstLessons": [
@@ -459,7 +447,8 @@
       "selectors": [
         {
           "module": "going-further",
-          "max": 40
+          "max": 40,
+          "exclude": ["defi-stablecoins-and-nfts"]
         }
       ],
       "relatedLessons": [

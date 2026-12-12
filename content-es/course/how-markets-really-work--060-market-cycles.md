@@ -4,7 +4,7 @@ module: how-markets-really-work
 order: 60
 summary: Fases alcistas y bajistas, el ciclo de cuatro etapas, el halving y los ciclos del dinero, y qué puede y qué no puede decirte un ciclo.
 date: 2026-11-26
-needs: sentiment-and-market-cycles
+needs: what-a-price-is
 ---
 
 Los mercados rara vez suben para siempre o caen para siempre. Se mueven en **olas**, del optimismo al miedo y vuelta. Conocer la forma ayuda a mantener la calma, pero no es un calendario.

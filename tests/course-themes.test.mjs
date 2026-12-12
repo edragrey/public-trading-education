@@ -15,7 +15,8 @@ function curriculum(language) {
     const field = (key) => frontmatter.match(new RegExp(`^${key}:\\s*(.*)$`, 'm'))?.[1];
     return {
       slug: path.basename(name, '.md').replace(/^.*--/, '').replace(/^\d+-/, ''),
-      module: field('module'), order: Number(field('order') || 99), kind: field('kind'),
+      module: field('placement') || field('module'), order: Number(field('placement_order') || field('order') || 99), kind: field('kind'),
+      needs: (field('needs') || '').split(',').map((s) => s.trim()).filter(Boolean),
     };
   }).filter((lesson) => curriculumModules.has(lesson.module) && !lesson.kind);
 }
@@ -34,13 +35,36 @@ test('lessons are assigned to themes in both languages, with deliberate overlaps
   assert.deepEqual(es.map((lesson) => lesson.slug).sort(), en.map((lesson) => lesson.slug).sort());
   for (const lesson of [...en, ...es]) {
     const themes = config.studyThemes.filter((theme) => theme.selectors.some((selector) => selected(lesson, selector)));
-    const pathConclusions = ['where-to-go-from-here', 'you-finished-what-now'];
-    const expected = pathConclusions.includes(lesson.slug) ? 0 : lesson.slug === 'leverage-in-plain-words' ? 2 : 1;
+    const onlyInFullPathOrRelated = ['where-to-go-from-here', 'you-finished-what-now', 'defi-stablecoins-and-nfts'];
+    const expected = onlyInFullPathOrRelated.includes(lesson.slug) ? 0 : lesson.slug === 'leverage-in-plain-words' ? 2 : 1;
     assert.equal(themes.length, expected, `${lesson.slug} belongs to ${themes.length} themes`);
   }
   for (const theme of config.studyThemes) {
     assert.ok(config.es.studyThemes[theme.slug]?.title, `${theme.slug} needs a Spanish title`);
     assert.ok(en.some((lesson) => theme.selectors.some((selector) => selected(lesson, selector))), `${theme.slug} is empty`);
+  }
+});
+
+test('declared beginner-path prerequisites do not appear later in the path', () => {
+  const moduleOrder = new Map(config.modules.map((module, index) => [module.slug, index]));
+  for (const language of ['content', 'content-es']) {
+    const lessons = curriculum(language).sort((a, b) => moduleOrder.get(a.module) - moduleOrder.get(b.module) || a.order - b.order);
+    const positions = new Map(lessons.map((lesson, index) => [lesson.slug, index]));
+    for (const lesson of lessons) for (const need of lesson.needs) {
+      if (positions.has(need)) assert.ok(positions.get(need) < positions.get(lesson.slug), `${language}: ${lesson.slug} comes before ${need}`);
+    }
+  }
+});
+
+test('introductory course placements follow the concepts they build on in both languages', () => {
+  for (const language of ['content', 'content-es']) {
+    const bySlug = Object.fromEntries(curriculum(language).map((lesson) => [lesson.slug, lesson]));
+    assert.equal(bySlug['what-an-etf-is'].module, 'the-big-markets');
+    assert.ok(bySlug['what-an-etf-is'].order > bySlug['what-a-stock-index-is'].order);
+    assert.equal(bySlug['how-a-trade-settles'].module, 'how-markets-work');
+    assert.ok(bySlug['how-a-trade-settles'].order > bySlug['order-types'].order);
+    assert.equal(bySlug['where-the-money-comes-from-and-goes'].module, 'the-big-markets');
+    assert.ok(bySlug['where-the-money-comes-from-and-goes'].order > bySlug['what-an-etf-is'].order);
   }
 });
 
